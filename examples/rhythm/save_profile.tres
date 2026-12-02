@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_au4sv"]
+
+[resource]
+script = ExtResource("1_au4sv")
+game_id = "rhythm_8864777a640e"
+currency_id = &"score"
+currency_title = "Score"
+menu_title = "STAGE RECORDS"

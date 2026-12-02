@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_weapon.gd" id="1_s3eja"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_vrwec"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_we0sm"]
+
+[sub_resource type="Resource" id="Resource_6pgnt"]
+script = ExtResource("1_s3eja")
+mode = 1
+cooldown = 0.18
+
+[resource]
+script = ExtResource("3_we0sm")
+id = &"trail_gun"
+display_name = "Pulse Carbine"
+description = "Hold J / X to fire. Aim with directions, including diagonals."
+icon = ExtResource("2_vrwec")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_6pgnt")

@@ -1,0 +1,272 @@
+[gd_resource type="Resource" script_class="PSXSequence" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/sequence.gd" id="1_viphj"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/segment.gd" id="2_ji0c2"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/clip.gd" id="3_xbe51"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/transition.gd" id="4_u0fqf"]
+[ext_resource type="Texture2D" path="res://examples/timeline/astral_key.svg" id="5_ppub1"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_20g74"]
+[ext_resource type="PackedScene" path="res://examples/timeline/key_presentation.tscn" id="7_guec3"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/step.gd" id="8_qy1kc"]
+
+[sub_resource type="Resource" id="Resource_r0052"]
+script = ExtResource("3_xbe51")
+duration = 2.5
+target_id = &"hero"
+from_2d = Transform2D(1, 0, 0, 1, 160, 174)
+to_2d = Transform2D(1, 0, 0, 1, 155, 121)
+
+[sub_resource type="Resource" id="Resource_sv5nm"]
+script = ExtResource("3_xbe51")
+duration = 3.0
+target_id = &"guide"
+from_2d = Transform2D(1, 0, 0, 1, 220, 130)
+to_2d = Transform2D(1, 0, 0, 1, 194, 114)
+
+[sub_resource type="Resource" id="Resource_qo8cq"]
+script = ExtResource("3_xbe51")
+kind = 0
+duration = 3.0
+target_id = &"room_camera"
+from_2d = Transform2D(1, 0, 0, 1, 160, 120)
+to_2d = Transform2D(1, 0, 0, 1, 160, 109)
+to_zoom = Vector2(1.1, 1.1)
+
+[sub_resource type="Resource" id="Resource_yqjrb"]
+script = ExtResource("3_xbe51")
+kind = 2
+start = 0.7
+text = "GUIDE: The atlas points to the old observatory. Watch the northern door."
+
+[sub_resource type="Resource" id="Resource_igh1h"]
+script = ExtResource("3_xbe51")
+kind = 3
+start = 2.9
+event_name = &"archive_open"
+
+[sub_resource type="Resource" id="Resource_d4ra7"]
+script = ExtResource("3_xbe51")
+kind = 2
+start = 3.5
+duration = 1.3
+text = "The seal yields. We can continue the same cutscene in the next room."
+
+[sub_resource type="Resource" id="Resource_rin01"]
+script = ExtResource("3_xbe51")
+kind = 4
+start = 4.9
+flag_name = &"archive_opened"
+
+[sub_resource type="Resource" id="Resource_iqfq0"]
+script = ExtResource("4_u0fqf")
+duration = 1.2
+
+[sub_resource type="Resource" id="Resource_t0vqx"]
+script = ExtResource("2_ji0c2")
+title = "Archive / 2D"
+room_path = "res://examples/timeline/archive.tscn"
+gameplay_camera_id = &"room_camera"
+transition = SubResource("Resource_iqfq0")
+minimum_duration = 5.0
+clips = Array[ExtResource("3_xbe51")]([SubResource("Resource_r0052"), SubResource("Resource_sv5nm"), SubResource("Resource_qo8cq"), SubResource("Resource_yqjrb"), SubResource("Resource_igh1h"), SubResource("Resource_d4ra7"), SubResource("Resource_rin01")])
+
+[sub_resource type="Resource" id="Resource_hjy4g"]
+script = ExtResource("3_xbe51")
+duration = 2.8
+target_id = &"hero"
+from_2d = Transform2D(1, 0, 0, 1, 90, 172)
+to_2d = Transform2D(1, 0, 0, 1, 135, 131)
+
+[sub_resource type="Resource" id="Resource_8edje"]
+script = ExtResource("3_xbe51")
+duration = 2.5
+target_id = &"guide"
+from_2d = Transform2D(1, 0, 0, 1, 220, 130)
+to_2d = Transform2D(1, 0, 0, 1, 203, 111)
+
+[sub_resource type="Resource" id="Resource_ysxvu"]
+script = ExtResource("3_xbe51")
+kind = 0
+duration = 3.0
+target_id = &"room_camera"
+from_2d = Transform2D(1, 0, 0, 1, 160, 120)
+to_2d = Transform2D(1, 0, 0, 1, 174, 119)
+to_zoom = Vector2(1.08, 1.08)
+
+[sub_resource type="Resource" id="Resource_fye7h"]
+script = ExtResource("3_xbe51")
+kind = 3
+start = 1.8
+event_name = &"starmap_on"
+
+[sub_resource type="Resource" id="Resource_laqx6"]
+script = ExtResource("3_xbe51")
+kind = 2
+start = 2.0
+duration = 2.4
+text = "GUIDE: There. The star map names a gallery, and a vault beyond it."
+
+[sub_resource type="Resource" id="Resource_uypo2"]
+script = ExtResource("3_xbe51")
+kind = 4
+start = 4.5
+flag_name = &"starmap_read"
+
+[sub_resource type="Resource" id="Resource_v5bou"]
+script = ExtResource("4_u0fqf")
+style = 1
+duration = 1.2
+
+[sub_resource type="Resource" id="Resource_1y4x5"]
+script = ExtResource("2_ji0c2")
+title = "Observatory / 2D"
+room_path = "res://examples/timeline/observatory.tscn"
+gameplay_camera_id = &"room_camera"
+transition = SubResource("Resource_v5bou")
+minimum_duration = 5.0
+clips = Array[ExtResource("3_xbe51")]([SubResource("Resource_hjy4g"), SubResource("Resource_8edje"), SubResource("Resource_ysxvu"), SubResource("Resource_fye7h"), SubResource("Resource_laqx6"), SubResource("Resource_uypo2")])
+
+[sub_resource type="Resource" id="Resource_r2qv1"]
+script = ExtResource("3_xbe51")
+duration = 3.0
+target_id = &"hero"
+is_3d = true
+from_3d = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2)
+to_3d = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.8)
+
+[sub_resource type="Resource" id="Resource_yry0o"]
+script = ExtResource("3_xbe51")
+duration = 2.8
+target_id = &"guide"
+is_3d = true
+from_3d = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.05, -0.5)
+to_3d = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.05, -1)
+
+[sub_resource type="Resource" id="Resource_teemj"]
+script = ExtResource("3_xbe51")
+kind = 0
+duration = 3.5
+target_id = &"wide_camera"
+is_3d = true
+from_3d = Transform3D(0.8, -0.26832816, 0.5366563, 0, 0.8944272, 0.4472136, -0.6, -0.3577709, 0.7155418, 9, 8, 12)
+to_3d = Transform3D(0.8137334, -0.19892652, 0.54613745, 0, 0.93961036, 0.34224612, -0.5812382, -0.2784971, 0.7645924, 7.5, 5.5, 10)
+to_fov = 45.0
+
+[sub_resource type="Resource" id="Resource_d7jca"]
+script = ExtResource("3_xbe51")
+kind = 2
+start = 0.8
+duration = 1.7
+text = "GUIDE: New dimensions, same timeline. The gallery door is responding to the key."
+
+[sub_resource type="Resource" id="Resource_xulwd"]
+script = ExtResource("3_xbe51")
+kind = 3
+start = 2.7
+event_name = &"gallery_open"
+
+[sub_resource type="Resource" id="Resource_25xq7"]
+script = ExtResource("3_xbe51")
+kind = 4
+start = 4.4
+flag_name = &"gallery_unsealed"
+
+[sub_resource type="Resource" id="Resource_18w31"]
+script = ExtResource("4_u0fqf")
+style = 2
+duration = 1.2
+
+[sub_resource type="Resource" id="Resource_gxd0p"]
+script = ExtResource("2_ji0c2")
+title = "Gallery / 3D"
+room_path = "res://examples/timeline/gallery.tscn"
+gameplay_camera_id = &"wide_camera"
+transition = SubResource("Resource_18w31")
+minimum_duration = 5.0
+clips = Array[ExtResource("3_xbe51")]([SubResource("Resource_r2qv1"), SubResource("Resource_yry0o"), SubResource("Resource_teemj"), SubResource("Resource_d7jca"), SubResource("Resource_xulwd"), SubResource("Resource_25xq7")])
+
+[sub_resource type="Resource" id="Resource_dp8ah"]
+script = ExtResource("3_xbe51")
+duration = 2.8
+target_id = &"hero"
+is_3d = true
+from_3d = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 2)
+to_3d = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.05, 0.4)
+
+[sub_resource type="Resource" id="Resource_ibf32"]
+script = ExtResource("3_xbe51")
+duration = 3.0
+target_id = &"guide"
+is_3d = true
+from_3d = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.05, -0.5)
+to_3d = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.05, -0.5)
+
+[sub_resource type="Resource" id="Resource_6bxpa"]
+script = ExtResource("3_xbe51")
+kind = 0
+duration = 3.5
+target_id = &"wide_camera"
+is_3d = true
+from_3d = Transform3D(0.8, -0.26832816, 0.5366563, 0, 0.8944272, 0.4472136, -0.6, -0.3577709, 0.7155418, 9, 8, 12)
+to_3d = Transform3D(0.88235295, -0.15195322, 0.44538015, 0, 0.9464328, 0.32290062, -0.4705882, -0.28491232, 0.83508784, 5, 3.8, 7)
+to_fov = 43.0
+
+[sub_resource type="Resource" id="Resource_0i6hy"]
+script = ExtResource("3_xbe51")
+kind = 3
+start = 2.0
+event_name = &"relic_reveal"
+
+[sub_resource type="Resource" id="Resource_soy3x"]
+script = ExtResource("3_xbe51")
+kind = 2
+start = 2.2
+duration = 2.3
+text = "GUIDE: The Astral Key is yours. Take it; the next door awaits."
+
+[sub_resource type="Resource" id="Resource_b7n7b"]
+script = ExtResource("6_20g74")
+id = &"astral_key"
+display_name = "Astral Key"
+description = "A star-forged key to the sealed passage."
+icon = ExtResource("5_ppub1")
+
+[sub_resource type="Resource" id="Resource_u7iw3"]
+script = ExtResource("3_xbe51")
+kind = 5
+start = 4.6
+item = SubResource("Resource_b7n7b")
+grant_key = &"vault_astral_key"
+presentation_scene = ExtResource("7_guec3")
+
+[sub_resource type="Resource" id="Resource_ptds2"]
+script = ExtResource("3_xbe51")
+kind = 4
+start = 4.7
+flag_name = &"astral_key_found"
+
+[sub_resource type="Resource" id="Resource_orvbr"]
+script = ExtResource("3_xbe51")
+kind = 2
+start = 4.8
+duration = 1.5
+text = "GUIDE: Keep it safe. Now, let us open that passage."
+
+[sub_resource type="Resource" id="Resource_evwbj"]
+script = ExtResource("4_u0fqf")
+style = 1
+duration = 1.2
+
+[sub_resource type="Resource" id="Resource_jt5jn"]
+script = ExtResource("2_ji0c2")
+title = "Vault / 3D"
+room_path = "res://examples/timeline/vault.tscn"
+gameplay_camera_id = &"wide_camera"
+transition = SubResource("Resource_evwbj")
+minimum_duration = 6.5
+clips = Array[ExtResource("3_xbe51")]([SubResource("Resource_dp8ah"), SubResource("Resource_ibf32"), SubResource("Resource_6bxpa"), SubResource("Resource_0i6hy"), SubResource("Resource_soy3x"), SubResource("Resource_u7iw3"), SubResource("Resource_ptds2"), SubResource("Resource_orvbr")])
+
+[resource]
+script = ExtResource("1_viphj")
+title = "The Astral Key / four-room cutscene"
+segments = Array[ExtResource("2_ji0c2")]([SubResource("Resource_t0vqx"), SubResource("Resource_1y4x5"), SubResource("Resource_gxd0p"), SubResource("Resource_jt5jn")])

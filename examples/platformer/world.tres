@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="PSXStageWorld" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_node.gd" id="1_j1p54"]
+[ext_resource type="Resource" path="res://examples/platformer/preset.tres" id="2_jcqx7"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_route.gd" id="3_nmt4d"]
+[ext_resource type="Resource" path="res://examples/platformer/save_profile.tres" id="4_a0lqf"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_world.gd" id="5_pfmff"]
+
+[sub_resource type="Resource" id="Resource_75ceu"]
+script = ExtResource("1_j1p54")
+id = &"camp"
+title = "Trail camp / Save"
+position = Vector2(50, 174)
+save_point = true
+
+[sub_resource type="Resource" id="Resource_802rt"]
+script = ExtResource("1_j1p54")
+id = &"meadow"
+title = "Fernway"
+position = Vector2(140, 174)
+scene_path = "res://examples/platformer/meadow.tscn"
+
+[sub_resource type="Resource" id="Resource_kjuoa"]
+script = ExtResource("1_j1p54")
+id = &"ridge"
+title = "Cloudstep Ridge"
+position = Vector2(242, 139)
+scene_path = "res://examples/platformer/ridge.tscn"
+required_flags = Array[StringName]([&"world:side_73ea1f569e89:meadow:clear"])
+
+[sub_resource type="Resource" id="Resource_gq6gn"]
+script = ExtResource("1_j1p54")
+id = &"tower"
+title = "Windbell Tower"
+position = Vector2(351, 98)
+scene_path = "res://examples/platformer/tower.tscn"
+required_flags = Array[StringName]([&"world:side_73ea1f569e89:ridge:clear"])
+
+[sub_resource type="Resource" id="Resource_05yvq"]
+script = ExtResource("1_j1p54")
+id = &"grove"
+title = "Hidden Orchard"
+position = Vector2(155, 77)
+scene_path = "res://examples/platformer/grove.tscn"
+required_flags = Array[StringName]([&"world:side_73ea1f569e89:meadow:secret"])
+
+[sub_resource type="Resource" id="Resource_gtvrl"]
+script = ExtResource("3_nmt4d")
+from = &"camp"
+to = &"meadow"
+
+[sub_resource type="Resource" id="Resource_tu3oa"]
+script = ExtResource("3_nmt4d")
+from = &"meadow"
+to = &"ridge"
+required_flags = Array[StringName]([&"world:side_73ea1f569e89:meadow:clear"])
+
+[sub_resource type="Resource" id="Resource_xqmru"]
+script = ExtResource("3_nmt4d")
+from = &"ridge"
+to = &"tower"
+required_flags = Array[StringName]([&"world:side_73ea1f569e89:ridge:clear"])
+
+[sub_resource type="Resource" id="Resource_fm2up"]
+script = ExtResource("3_nmt4d")
+from = &"meadow"
+to = &"grove"
+required_flags = Array[StringName]([&"world:side_73ea1f569e89:meadow:secret"])
+hidden_until_unlocked = true
+
+[resource]
+script = ExtResource("5_pfmff")
+id = &"side_73ea1f569e89"
+map_scene = "res://examples/platformer/world_map.tscn"
+save_profile = ExtResource("4_a0lqf")
+preset = ExtResource("2_jcqx7")
+nodes = Array[ExtResource("1_j1p54")]([SubResource("Resource_75ceu"), SubResource("Resource_802rt"), SubResource("Resource_kjuoa"), SubResource("Resource_gq6gn"), SubResource("Resource_05yvq")])
+routes = Array[ExtResource("3_nmt4d")]([SubResource("Resource_gtvrl"), SubResource("Resource_tu3oa"), SubResource("Resource_xqmru"), SubResource("Resource_fm2up")])

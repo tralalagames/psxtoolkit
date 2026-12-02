@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_lyek5"]
+
+[resource]
+script = ExtResource("1_lyek5")
+game_id = "side_87880ae28bd2"
+currency_id = &"trail_coins"
+menu_title = "MISSION RECORD"

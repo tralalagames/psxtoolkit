@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/rail_shooter/stage.gd" id="1_d45du"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/rail_shooter_profile.tres" id="2_t2jcm"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rail_target.gd" id="3_q4lei"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/route_target_0.tres" id="4_l3jrh"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/route_target_1.tres" id="5_aiaox"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/route_target_2.tres" id="6_0ygct"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/route_target_3.tres" id="7_rnp18"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/route_target_4.tres" id="8_xrk10"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/route_target_5.tres" id="9_1lmb3"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/route_target_6.tres" id="10_4lybb"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/route_target_7.tres" id="11_d7qi8"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/route_target_8.tres" id="12_xj4yy"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/score.tres" id="13_lk5cx"]
+[ext_resource type="PackedScene" path="res://examples/rail_shooter_2d/player.tscn" id="14_qoxcj"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/session/player.gd" id="15_vnuh5"]
+
+[sub_resource type="Curve2D" id="Curve2D_5w3sl"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 600, 0, 0, 0, 0, 0, 1200, -120)
+}
+point_count = 3
+
+[node name="Route" type="Node2D" unique_id=917675233]
+script = ExtResource("1_d45du")
+profile = ExtResource("2_t2jcm")
+targets = Array[ExtResource("3_q4lei")]([ExtResource("4_l3jrh"), ExtResource("5_aiaox"), ExtResource("6_0ygct"), ExtResource("7_rnp18"), ExtResource("8_xrk10"), ExtResource("9_1lmb3"), ExtResource("10_4lybb"), ExtResource("11_d7qi8"), ExtResource("12_xj4yy")])
+score_item = ExtResource("13_lk5cx")
+next_scene = "res://examples/rail_shooter_2d/tower.tscn"
+
+[node name="Player" type="Node2D" parent="." unique_id=982910341 node_paths=PackedStringArray("health", "inventory", "equipment", "input_source") instance=ExtResource("14_qoxcj")]
+script = ExtResource("15_vnuh5")
+profile = ExtResource("2_t2jcm")
+health = NodePath("Health")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=389360044]
+metadata/psx_id = "entry"
+
+[node name="CameraPath" type="Path2D" parent="." unique_id=158406628]
+curve = SubResource("Curve2D_5w3sl")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1988685779]
+position = Vector2(213, 120)
+metadata/psx_id = "room_camera"

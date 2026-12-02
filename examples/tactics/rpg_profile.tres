@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="PSXRPGProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/tactics/skill_attack.tres" id="1_5u1oh"]
+[ext_resource type="Resource" path="res://examples/tactics/controls.tres" id="2_btnpp"]
+[ext_resource type="Resource" path="res://examples/tactics/rpg_gold.tres" id="3_3igdb"]
+[ext_resource type="Resource" path="res://examples/tactics/skill_guard.tres" id="4_e1kof"]
+[ext_resource type="Resource" path="res://examples/tactics/inventory_layout.tres" id="5_l7abg"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_p8g3r"]
+[ext_resource type="Resource" path="res://examples/tactics/tonic.tres" id="7_fgqqq"]
+[ext_resource type="Resource" path="res://examples/tactics/ether.tres" id="8_tuney"]
+[ext_resource type="Resource" path="res://examples/tactics/revival_seed.tres" id="9_2w7x7"]
+[ext_resource type="Resource" path="res://examples/tactics/copper_sabre.tres" id="10_oxm82"]
+[ext_resource type="Resource" path="res://examples/tactics/willow_staff.tres" id="11_dk3h7"]
+[ext_resource type="Resource" path="res://examples/tactics/ranger_bow.tres" id="12_8k2hj"]
+[ext_resource type="Resource" path="res://examples/tactics/woven_cloak.tres" id="13_6m10h"]
+[ext_resource type="Resource" path="res://examples/tactics/layout_0.tres" id="14_t0f3q"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="15_hcdsk"]
+[ext_resource type="Resource" path="res://examples/tactics/character_arin.tres" id="16_jrsgx"]
+[ext_resource type="Resource" path="res://examples/tactics/character_mira.tres" id="17_gma3a"]
+[ext_resource type="Resource" path="res://examples/tactics/character_tavi.tres" id="18_l2q7x"]
+[ext_resource type="Resource" path="res://examples/tactics/rules.tres" id="19_dvb6b"]
+[ext_resource type="Resource" path="res://examples/tactics/save_profile.tres" id="20_x63rq"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_profile.gd" id="21_oks6g"]
+[ext_resource type="Resource" path="res://examples/tactics/battle_transition.tres" id="22_i5gxt"]
+
+[resource]
+script = ExtResource("21_oks6g")
+party = Array[ExtResource("15_hcdsk")]([ExtResource("16_jrsgx"), ExtResource("17_gma3a"), ExtResource("18_l2q7x")])
+rules = ExtResource("19_dvb6b")
+attack = ExtResource("1_5u1oh")
+guard = ExtResource("4_e1kof")
+layout = ExtResource("14_t0f3q")
+transition = ExtResource("22_i5gxt")
+save_profile = ExtResource("20_x63rq")
+currency = ExtResource("3_3igdb")
+controls = ExtResource("2_btnpp")
+items = Array[ExtResource("6_p8g3r")]([ExtResource("3_3igdb"), ExtResource("7_fgqqq"), ExtResource("8_tuney"), ExtResource("9_2w7x7"), ExtResource("10_oxm82"), ExtResource("11_dk3h7"), ExtResource("12_8k2hj"), ExtResource("13_6m10h")])
+quantities = Array[int]([25, 5, 3, 2, 1, 1, 1, 3])
+inventory_layout = ExtResource("5_l7abg")
+entry_scene = "res://examples/tactics/hamlet.tscn"

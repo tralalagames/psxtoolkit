@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PSXRPGCharacter" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_ei381"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="2_rl013"]
+
+[resource]
+script = ExtResource("1_ei381")
+id = &"bramble"
+title = "Bramble"
+role = ""
+health = 25
+mana = 0
+attack = 6
+defense = 2
+magic = 3
+speed = 5
+color = Color(0.5686275, 0.67058825, 0.4509804, 1)
+monster = true
+weakness = &"fire"

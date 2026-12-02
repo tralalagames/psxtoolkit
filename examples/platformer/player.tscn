@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/player.gd" id="1_qyuk3"]
+[ext_resource type="Resource" path="res://examples/platformer/preset.tres" id="2_qnov0"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="3_qh55h"]
+[ext_resource type="Resource" path="res://examples/platformer/controls.tres" id="4_nllat"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/motor.gd" id="5_w2a8m"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/combat.gd" id="6_wgogp"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="7_xx3ra"]
+[ext_resource type="Resource" path="res://examples/platformer/inventory_layout.tres" id="8_172aa"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="9_vtk50"]
+[ext_resource type="Resource" path="res://examples/platformer/trail_coins.tres" id="10_kf45i"]
+[ext_resource type="Resource" path="res://examples/platformer/trail_tonic.tres" id="11_4103t"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="12_wse5j"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="13_b7hpb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20hvr"]
+size = Vector2(12, 25)
+
+[node name="Player" type="CharacterBody2D" unique_id=1410016953 node_paths=PackedStringArray("input_source", "movement", "combat", "inventory", "equipment", "health")]
+collision_layer = 2
+floor_snap_length = 4.0
+script = ExtResource("1_qyuk3")
+preset = ExtResource("2_qnov0")
+input_source = NodePath("InputSource")
+movement = NodePath("Movement")
+combat = NodePath("Combat")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+health = NodePath("Health")
+metadata/psx_id = "hero"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=514453760]
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_20hvr")
+
+[node name="InputSource" type="Node" parent="." unique_id=1261163782]
+script = ExtResource("3_qh55h")
+profile = ExtResource("4_nllat")
+
+[node name="Movement" type="Node" parent="." unique_id=477337712]
+script = ExtResource("5_w2a8m")
+
+[node name="Combat" type="Node" parent="." unique_id=1347737768]
+script = ExtResource("6_wgogp")
+
+[node name="Inventory" type="Node" parent="." unique_id=2041815145]
+script = ExtResource("7_xx3ra")
+layout = ExtResource("8_172aa")
+starting_items = Array[ExtResource("9_vtk50")]([ExtResource("10_kf45i"), ExtResource("11_4103t")])
+starting_quantities = Array[int]([1, 2])
+starter_grant_key = &"side_starter:73ea1f569e89"
+
+[node name="Equipment" type="Node" parent="." unique_id=1763157395]
+script = ExtResource("12_wse5j")
+
+[node name="Health" type="Node" parent="." unique_id=500315694]
+script = ExtResource("13_b7hpb")

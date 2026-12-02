@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_mu86n"]
+
+[resource]
+script = ExtResource("1_mu86n")
+game_id = "horror_0880470b5877"
+currency_id = &"handgun_ammo"
+currency_title = "Rounds"
+menu_title = "WARD RECORDS"

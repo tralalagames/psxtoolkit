@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_8jwyr"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_whidj"]
+
+[resource]
+script = ExtResource("2_whidj")
+id = &"ward_key"
+display_name = "Ward key"
+description = "Unlock the research ward after restoring power."
+icon = ExtResource("1_8jwyr")

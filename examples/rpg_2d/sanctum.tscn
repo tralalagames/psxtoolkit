@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/field_room.gd" id="1_6crv0"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/rpg_profile.tres" id="2_oq3g6"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/field_art_2d.gd" id="3_xvkbv"]
+[ext_resource type="PackedScene" path="res://examples/rpg_2d/player.tscn" id="4_4umor"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/player_2d.gd" id="5_naa0p"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/marker.gd" id="6_jme7y"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/boss.tres" id="7_4e6ng"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/actor_2d.gd" id="8_c8x7p"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/character_guardian.tres" id="9_10hpk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8bfkc"]
+size = Vector2(426, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndtfd"]
+size = Vector2(426, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lavaw"]
+size = Vector2(12, 195)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xc2u5"]
+size = Vector2(12, 195)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bnppw"]
+size = Vector2(16, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pwncf"]
+size = Vector2(16, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ilxc6"]
+size = Vector2(16, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvrfa"]
+size = Vector2(16, 20)
+
+[node name="StarwellSanctum" type="Node2D" unique_id=821105956]
+script = ExtResource("1_6crv0")
+rpg_profile = ExtResource("2_oq3g6")
+title = "STARWELL SANCTUM"
+
+[node name="GroundArt" type="Node2D" parent="." unique_id=1398085424]
+script = ExtResource("3_xvkbv")
+ruins = true
+
+[node name="@StaticBody2D@36" type="StaticBody2D" parent="." unique_id=2017865971]
+position = Vector2(213, 25)
+
+[node name="@CollisionShape2D@35" type="CollisionShape2D" parent="@StaticBody2D@36" unique_id=319575687]
+shape = SubResource("RectangleShape2D_8bfkc")
+
+[node name="@StaticBody2D@38" type="StaticBody2D" parent="." unique_id=298159041]
+position = Vector2(213, 210)
+
+[node name="@CollisionShape2D@37" type="CollisionShape2D" parent="@StaticBody2D@38" unique_id=1287550977]
+shape = SubResource("RectangleShape2D_ndtfd")
+
+[node name="@StaticBody2D@40" type="StaticBody2D" parent="." unique_id=984241755]
+position = Vector2(6, 117.5)
+
+[node name="@CollisionShape2D@39" type="CollisionShape2D" parent="@StaticBody2D@40" unique_id=1990500783]
+shape = SubResource("RectangleShape2D_lavaw")
+
+[node name="@StaticBody2D@42" type="StaticBody2D" parent="." unique_id=1559811663]
+position = Vector2(420, 117.5)
+
+[node name="@CollisionShape2D@41" type="CollisionShape2D" parent="@StaticBody2D@42" unique_id=1314512415]
+shape = SubResource("RectangleShape2D_xc2u5")
+
+[node name="@StaticBody2D@44" type="StaticBody2D" parent="." unique_id=2003953157]
+position = Vector2(40, 116)
+
+[node name="@CollisionShape2D@43" type="CollisionShape2D" parent="@StaticBody2D@44" unique_id=1365957183]
+shape = SubResource("RectangleShape2D_bnppw")
+
+[node name="@Polygon2D@45" type="Polygon2D" parent="." unique_id=1528349888]
+position = Vector2(40, 116)
+color = Color(0.6431373, 0.6313726, 0.54509807, 1)
+polygon = PackedVector2Array(-13, -6, -10, -25, 0, -34, 12, -23, 15, -6)
+
+[node name="@StaticBody2D@47" type="StaticBody2D" parent="." unique_id=1132477893]
+position = Vector2(150, 115)
+
+[node name="@CollisionShape2D@46" type="CollisionShape2D" parent="@StaticBody2D@47" unique_id=1915751349]
+shape = SubResource("RectangleShape2D_pwncf")
+
+[node name="@Polygon2D@48" type="Polygon2D" parent="." unique_id=2059494221]
+position = Vector2(150, 115)
+color = Color(0.6431373, 0.6313726, 0.54509807, 1)
+polygon = PackedVector2Array(-13, -6, -10, -25, 0, -34, 12, -23, 15, -6)
+
+[node name="@StaticBody2D@50" type="StaticBody2D" parent="." unique_id=692944569]
+position = Vector2(280, 115)
+
+[node name="@CollisionShape2D@49" type="CollisionShape2D" parent="@StaticBody2D@50" unique_id=1907532753]
+shape = SubResource("RectangleShape2D_ilxc6")
+
+[node name="@Polygon2D@51" type="Polygon2D" parent="." unique_id=419840292]
+position = Vector2(280, 115)
+color = Color(0.6431373, 0.6313726, 0.54509807, 1)
+polygon = PackedVector2Array(-13, -6, -10, -25, 0, -34, 12, -23, 15, -6)
+
+[node name="@StaticBody2D@53" type="StaticBody2D" parent="." unique_id=1891877527]
+position = Vector2(390, 116)
+
+[node name="@CollisionShape2D@52" type="CollisionShape2D" parent="@StaticBody2D@53" unique_id=368661379]
+shape = SubResource("RectangleShape2D_lvrfa")
+
+[node name="@Polygon2D@54" type="Polygon2D" parent="." unique_id=1790501219]
+position = Vector2(390, 116)
+color = Color(0.6431373, 0.6313726, 0.54509807, 1)
+polygon = PackedVector2Array(-13, -6, -10, -25, 0, -34, 12, -23, 15, -6)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=683817878 node_paths=PackedStringArray("party", "inventory", "health", "equipment", "input_source", "explorer") instance=ExtResource("4_4umor")]
+position = Vector2(210, 175)
+collision_layer = 2
+script = ExtResource("5_naa0p")
+profile = ExtResource("2_oq3g6")
+party = NodePath("Party")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+explorer = NodePath("Explorer")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1716217566]
+position = Vector2(210, 175)
+metadata/psx_id = "entry"
+
+[node name="Warden" type="Node2D" parent="." unique_id=673834384]
+position = Vector2(212, 96)
+script = ExtResource("6_jme7y")
+caption = "Warden"
+encounter = ExtResource("7_4e6ng")
+
+[node name="@Node2D@55" type="Node2D" parent="Warden" unique_id=2038748522]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("8_c8x7p")
+definition = ExtResource("9_10hpk")
+
+[node name="@Label@56" type="Label" parent="Warden" unique_id=1660303519]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Warden"
+horizontal_alignment = 1
+
+[node name="Savecrystal" type="Node2D" parent="." unique_id=898098531]
+position = Vector2(42, 166)
+script = ExtResource("6_jme7y")
+kind = 1
+caption = "Save crystal"
+
+[node name="@Polygon2D@57" type="Polygon2D" parent="Savecrystal" unique_id=974017866]
+color = Color(0.5529412, 0.84313726, 0.827451, 1)
+polygon = PackedVector2Array(0, -19, 7, -10, 0, -1, -7, -10)
+
+[node name="@Label@58" type="Label" parent="Savecrystal" unique_id=1149011192]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Save crystal"
+horizontal_alignment = 1
+
+[node name="Rest" type="Node2D" parent="." unique_id=96298142]
+position = Vector2(112, 166)
+script = ExtResource("6_jme7y")
+kind = 2
+caption = "Rest"
+
+[node name="@Polygon2D@59" type="Polygon2D" parent="Rest" unique_id=1605618321]
+color = Color(0.8666667, 0.7294118, 0.49411765, 1)
+polygon = PackedVector2Array(0, -19, 7, -10, 0, -1, -7, -10)
+
+[node name="@Label@60" type="Label" parent="Rest" unique_id=235542061]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Rest"
+horizontal_alignment = 1
+
+[node name="Hamlet" type="Node2D" parent="." unique_id=1239213081]
+position = Vector2(381, 166)
+script = ExtResource("6_jme7y")
+kind = 3
+caption = "Hamlet"
+destination = "res://examples/rpg_2d/hamlet.tscn"
+
+[node name="@Polygon2D@61" type="Polygon2D" parent="Hamlet" unique_id=1521644813]
+color = Color(0.8666667, 0.7294118, 0.49411765, 1)
+polygon = PackedVector2Array(0, -19, 7, -10, 0, -1, -7, -10)
+
+[node name="@Label@62" type="Label" parent="Hamlet" unique_id=142775881]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Hamlet"
+horizontal_alignment = 1

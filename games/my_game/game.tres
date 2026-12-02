@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PSXGameDefinition" format=3 uid="uid://c1gxul0y8x4un"]
+
+[ext_resource type="Resource" uid="uid://rrnturjuuxfq" path="res://games/my_game/player_settings.tres" id="1_psa04"]
+[ext_resource type="Script" uid="uid://cisjqqgl01j1v" path="res://addons/psx_toolkit/resources/game_definition.gd" id="2_5yt8q"]
+
+[resource]
+script = ExtResource("2_5yt8q")
+title = "My Game"
+genre = "fps"
+folder = "res://games/my_game"
+content_folder = "res://games/my_game/content"
+entry_scene = "res://games/my_game/content/outpost.tscn"
+player_settings = ExtResource("1_psa04")
+options = {
+"camera": 0,
+"examples": true,
+"formation": 0,
+"inventory": true
+}

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="PSXInventoryLayout" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/inventory_layout.gd" id="1_ienul"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/inventory_section.gd" id="2_kdg3e"]
+
+[sub_resource type="Resource" id="Resource_7j8fb"]
+script = ExtResource("2_kdg3e")
+title = "WEAPONS / ARMOR"
+filter = 8
+position = Vector2i(8, 22)
+slot_count = 8
+columns = 8
+cell_size = 24
+
+[sub_resource type="Resource" id="Resource_7mmdo"]
+script = ExtResource("2_kdg3e")
+title = "ITEMS"
+position = Vector2i(8, 84)
+slot_count = 16
+columns = 8
+cell_size = 24
+
+[sub_resource type="Resource" id="Resource_rpe06"]
+script = ExtResource("2_kdg3e")
+title = "ABILITIES"
+filter = 7
+position = Vector2i(8, 173)
+slot_count = 8
+columns = 8
+cell_size = 24
+
+[sub_resource type="Resource" id="Resource_p0gu5"]
+script = ExtResource("2_kdg3e")
+title = "SELECTED"
+kind = 1
+position = Vector2i(236, 22)
+panel_size = Vector2i(182, 108)
+
+[sub_resource type="Resource" id="Resource_bpgqa"]
+script = ExtResource("2_kdg3e")
+title = "COINS"
+kind = 3
+position = Vector2i(236, 135)
+panel_size = Vector2i(182, 19)
+counter_item = &"trail_coins"
+
+[sub_resource type="Resource" id="Resource_3gujd"]
+script = ExtResource("2_kdg3e")
+title = "EQUIPPED"
+kind = 2
+filter = 0
+position = Vector2i(258, 175)
+slot_count = 4
+columns = 4
+cell_size = 30
+
+[resource]
+script = ExtResource("1_ienul")
+sections = Array[ExtResource("2_kdg3e")]([SubResource("Resource_7j8fb"), SubResource("Resource_7mmdo"), SubResource("Resource_rpe06"), SubResource("Resource_p0gu5"), SubResource("Resource_bpgqa"), SubResource("Resource_3gujd")])

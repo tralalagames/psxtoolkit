@@ -1,0 +1,66 @@
+{
+  "results": [
+    {
+      "view": "overview",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "wizard",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "rooms",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "cutscenes",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "items",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "inventory",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "player",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "controls",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "systems",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "saves",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "rhythm",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    },
+    {
+      "view": "icons",
+      "bodyOverflow": false,
+      "screenOverflow": false
+    }
+  ],
+  "interactions": "genre selection, wizard steps, clip inspector, transitions, add/remove room and undo, inventory drag/slot count, button swap, contextual navigation, overwrite confirmation, contextual item fields, compact wizard footer",
+  "pageErrors": []
+}

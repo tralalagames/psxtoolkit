@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="PSXTacticsProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/tactics/skill_attack.tres" id="1_ocybx"]
+[ext_resource type="Resource" path="res://examples/tactics/controls.tres" id="2_eej8u"]
+[ext_resource type="Resource" path="res://examples/tactics/rpg_gold.tres" id="3_pmkev"]
+[ext_resource type="Resource" path="res://examples/tactics/enemy_job.tres" id="4_gny2p"]
+[ext_resource type="Resource" path="res://examples/tactics/skill_guard.tres" id="5_l1evs"]
+[ext_resource type="Resource" path="res://examples/tactics/inventory_layout.tres" id="6_wprfi"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="7_yeeqf"]
+[ext_resource type="Resource" path="res://examples/tactics/tonic.tres" id="8_vp23i"]
+[ext_resource type="Resource" path="res://examples/tactics/ether.tres" id="9_dbw62"]
+[ext_resource type="Resource" path="res://examples/tactics/revival_seed.tres" id="10_pbq7g"]
+[ext_resource type="Resource" path="res://examples/tactics/copper_sabre.tres" id="11_xujgt"]
+[ext_resource type="Resource" path="res://examples/tactics/willow_staff.tres" id="12_fl3qx"]
+[ext_resource type="Resource" path="res://examples/tactics/ranger_bow.tres" id="13_aihmb"]
+[ext_resource type="Resource" path="res://examples/tactics/woven_cloak.tres" id="14_qhij0"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/tactics_job.gd" id="15_ilmej"]
+[ext_resource type="Resource" path="res://examples/tactics/job_0.tres" id="16_gv0ce"]
+[ext_resource type="Resource" path="res://examples/tactics/job_1.tres" id="17_xvk1g"]
+[ext_resource type="Resource" path="res://examples/tactics/job_2.tres" id="18_ie3q3"]
+[ext_resource type="Resource" path="res://examples/tactics/layout_0.tres" id="19_ix2y4"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="20_t1wtm"]
+[ext_resource type="Resource" path="res://examples/tactics/character_arin.tres" id="21_pd04h"]
+[ext_resource type="Resource" path="res://examples/tactics/character_mira.tres" id="22_2snat"]
+[ext_resource type="Resource" path="res://examples/tactics/character_tavi.tres" id="23_5rxrb"]
+[ext_resource type="Resource" path="res://examples/tactics/rules.tres" id="24_8l5m7"]
+[ext_resource type="Resource" path="res://examples/tactics/save_profile.tres" id="25_36ceo"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/tactics_profile.gd" id="26_i2ly5"]
+[ext_resource type="Resource" path="res://examples/tactics/battle_transition.tres" id="27_eev2k"]
+
+[resource]
+script = ExtResource("26_i2ly5")
+jobs = Array[ExtResource("15_ilmej")]([ExtResource("16_gv0ce"), ExtResource("17_xvk1g"), ExtResource("18_ie3q3")])
+enemy_job = ExtResource("4_gny2p")
+menu_scene = "res://examples/timeline/workshop.tscn"
+title = "Ashen Standard"
+party = Array[ExtResource("20_t1wtm")]([ExtResource("21_pd04h"), ExtResource("22_2snat"), ExtResource("23_5rxrb")])
+rules = ExtResource("24_8l5m7")
+attack = ExtResource("1_ocybx")
+guard = ExtResource("5_l1evs")
+layout = ExtResource("19_ix2y4")
+transition = ExtResource("27_eev2k")
+save_profile = ExtResource("25_36ceo")
+currency = ExtResource("3_pmkev")
+controls = ExtResource("2_eej8u")
+items = Array[ExtResource("7_yeeqf")]([ExtResource("3_pmkev"), ExtResource("8_vp23i"), ExtResource("9_dbw62"), ExtResource("10_pbq7g"), ExtResource("11_xujgt"), ExtResource("12_fl3qx"), ExtResource("13_aihmb"), ExtResource("14_qhij0")])
+quantities = Array[int]([25, 5, 3, 2, 1, 1, 1, 3])
+inventory_layout = ExtResource("6_wprfi")
+entry_scene = "res://examples/tactics/crossing.tscn"

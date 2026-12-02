@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="PSXInventoryLayout" format=3 uid="uid://cwms832ngmvyi"]
+
+[ext_resource type="Script" uid="uid://b3mim0fe7r2m5" path="res://addons/psx_toolkit/resources/inventory_layout.gd" id="1_vucqo"]
+[ext_resource type="Script" uid="uid://d1g47e2wnvcb4" path="res://addons/psx_toolkit/resources/inventory_section.gd" id="2_afcx6"]
+
+[sub_resource type="Resource" id="Resource_dyt31"]
+script = ExtResource("2_afcx6")
+title = "WEAPONS / ARMOR"
+filter = 8
+position = Vector2i(8, 22)
+slot_count = 8
+columns = 8
+cell_size = 24
+
+[sub_resource type="Resource" id="Resource_fnsgq"]
+script = ExtResource("2_afcx6")
+title = "ITEMS"
+position = Vector2i(8, 84)
+slot_count = 16
+columns = 8
+cell_size = 24
+
+[sub_resource type="Resource" id="Resource_awkln"]
+script = ExtResource("2_afcx6")
+title = "ABILITIES"
+filter = 7
+position = Vector2i(8, 173)
+slot_count = 8
+columns = 8
+cell_size = 24
+
+[sub_resource type="Resource" id="Resource_q2dss"]
+script = ExtResource("2_afcx6")
+title = "SELECTED"
+kind = 1
+position = Vector2i(236, 22)
+panel_size = Vector2i(182, 108)
+
+[sub_resource type="Resource" id="Resource_yeqd3"]
+script = ExtResource("2_afcx6")
+title = "COINS"
+kind = 3
+position = Vector2i(236, 135)
+panel_size = Vector2i(182, 19)
+
+[sub_resource type="Resource" id="Resource_eshen"]
+script = ExtResource("2_afcx6")
+title = "EQUIPPED"
+kind = 2
+filter = 0
+position = Vector2i(258, 175)
+slot_count = 4
+columns = 4
+cell_size = 30
+
+[resource]
+script = ExtResource("1_vucqo")
+title = "PILGRIM'S PACK"
+sections = Array[ExtResource("2_afcx6")]([SubResource("Resource_dyt31"), SubResource("Resource_fnsgq"), SubResource("Resource_awkln"), SubResource("Resource_q2dss"), SubResource("Resource_yeqd3"), SubResource("Resource_eshen")])

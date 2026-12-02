@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/rhythm/stage.gd" id="1_4ur2l"]
+[ext_resource type="Resource" path="res://examples/rhythm/rhythm_profile.tres" id="2_12t1m"]
+[ext_resource type="Resource" path="res://examples/rhythm/pulse_chart.tres" id="3_1kkrs"]
+[ext_resource type="Resource" path="res://examples/rhythm/score.tres" id="4_rfk2d"]
+[ext_resource type="PackedScene" path="res://examples/rhythm/player.tscn" id="5_1hwkw"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/session/player.gd" id="6_b4cao"]
+
+[node name="Pulse" type="Node2D" unique_id=683780932]
+script = ExtResource("1_4ur2l")
+profile = ExtResource("2_12t1m")
+chart = ExtResource("3_1kkrs")
+score_item = ExtResource("4_rfk2d")
+next_scene = "res://examples/rhythm/afterglow.tscn"
+
+[node name="Player" type="Node2D" parent="." unique_id=1761340540 node_paths=PackedStringArray("health", "inventory", "equipment", "input_source") instance=ExtResource("5_1hwkw")]
+script = ExtResource("6_b4cao")
+profile = ExtResource("2_12t1m")
+health = NodePath("Health")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1032059485]
+metadata/psx_id = "entry"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1116840250]
+position = Vector2(213, 120)
+metadata/psx_id = "room_camera"

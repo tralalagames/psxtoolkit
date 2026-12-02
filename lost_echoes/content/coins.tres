@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://djfs7coaidirb"]
+
+[ext_resource type="Texture2D" uid="uid://6dxm75c4jn8m" path="res://addons/psx_toolkit/primers/action_adventure/art/coin.svg" id="1_06ope"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="2_rawy0"]
+
+[resource]
+script = ExtResource("2_rawy0")
+id = &"coins"
+display_name = "Moon Coins"
+description = "Currency. Counted separately from equipment and consumables."
+icon = ExtResource("1_06ope")
+category = 2

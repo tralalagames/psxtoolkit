@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="PSXSequence" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/sequence.gd" id="1_uky46"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/segment.gd" id="2_0btw7"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/clip.gd" id="3_2qekc"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/transition.gd" id="4_f24i7"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/step.gd" id="5_t7na6"]
+
+[sub_resource type="Resource" id="Resource_r0052"]
+script = ExtResource("3_2qekc")
+duration = 2.5
+target_id = &"hero"
+from_2d = Transform2D(1, 0, 0, 1, 160, 174)
+to_2d = Transform2D(1, 0, 0, 1, 155, 121)
+
+[sub_resource type="Resource" id="Resource_sv5nm"]
+script = ExtResource("3_2qekc")
+duration = 3.0
+target_id = &"guide"
+from_2d = Transform2D(1, 0, 0, 1, 220, 130)
+to_2d = Transform2D(1, 0, 0, 1, 194, 114)
+
+[sub_resource type="Resource" id="Resource_qo8cq"]
+script = ExtResource("3_2qekc")
+kind = 0
+duration = 3.0
+target_id = &"room_camera"
+from_2d = Transform2D(1, 0, 0, 1, 160, 120)
+to_2d = Transform2D(1, 0, 0, 1, 160, 109)
+to_zoom = Vector2(1.1, 1.1)
+
+[sub_resource type="Resource" id="Resource_yqjrb"]
+script = ExtResource("3_2qekc")
+kind = 2
+start = 0.7
+text = "GUIDE: The atlas points to the old observatory. Watch the northern door."
+
+[sub_resource type="Resource" id="Resource_igh1h"]
+script = ExtResource("3_2qekc")
+kind = 3
+start = 2.9
+event_name = &"archive_open"
+
+[sub_resource type="Resource" id="Resource_d4ra7"]
+script = ExtResource("3_2qekc")
+kind = 2
+start = 3.5
+duration = 1.3
+text = "The seal yields. We can continue the same cutscene in the next room."
+
+[sub_resource type="Resource" id="Resource_rin01"]
+script = ExtResource("3_2qekc")
+kind = 4
+start = 4.9
+flag_name = &"archive_opened"
+
+[sub_resource type="Resource" id="Resource_iqfq0"]
+script = ExtResource("4_f24i7")
+duration = 1.2
+
+[sub_resource type="Resource" id="Resource_t0vqx"]
+script = ExtResource("2_0btw7")
+title = "Archive / 2D"
+room_path = "res://examples/timeline/archive.tscn"
+gameplay_camera_id = &"room_camera"
+transition = SubResource("Resource_iqfq0")
+minimum_duration = 5.0
+clips = Array[ExtResource("3_2qekc")]([SubResource("Resource_r0052"), SubResource("Resource_sv5nm"), SubResource("Resource_qo8cq"), SubResource("Resource_yqjrb"), SubResource("Resource_igh1h"), SubResource("Resource_d4ra7"), SubResource("Resource_rin01")])
+
+[sub_resource type="Resource" id="Resource_hjy4g"]
+script = ExtResource("3_2qekc")
+duration = 2.8
+target_id = &"hero"
+from_2d = Transform2D(1, 0, 0, 1, 90, 172)
+to_2d = Transform2D(1, 0, 0, 1, 135, 131)
+
+[sub_resource type="Resource" id="Resource_8edje"]
+script = ExtResource("3_2qekc")
+duration = 2.5
+target_id = &"guide"
+from_2d = Transform2D(1, 0, 0, 1, 220, 130)
+to_2d = Transform2D(1, 0, 0, 1, 203, 111)
+
+[sub_resource type="Resource" id="Resource_ysxvu"]
+script = ExtResource("3_2qekc")
+kind = 0
+duration = 3.0
+target_id = &"room_camera"
+from_2d = Transform2D(1, 0, 0, 1, 160, 120)
+to_2d = Transform2D(1, 0, 0, 1, 174, 119)
+to_zoom = Vector2(1.08, 1.08)
+
+[sub_resource type="Resource" id="Resource_fye7h"]
+script = ExtResource("3_2qekc")
+kind = 3
+start = 1.8
+event_name = &"starmap_on"
+
+[sub_resource type="Resource" id="Resource_laqx6"]
+script = ExtResource("3_2qekc")
+kind = 2
+start = 2.0
+duration = 2.4
+text = "GUIDE: There. The star map names a gallery, and a vault beyond it."
+
+[sub_resource type="Resource" id="Resource_uypo2"]
+script = ExtResource("3_2qekc")
+kind = 4
+start = 4.5
+flag_name = &"starmap_read"
+
+[sub_resource type="Resource" id="Resource_v5bou"]
+script = ExtResource("4_f24i7")
+style = 1
+duration = 1.2
+
+[sub_resource type="Resource" id="Resource_1y4x5"]
+script = ExtResource("2_0btw7")
+title = "Observatory / 2D"
+room_path = "res://examples/timeline/observatory.tscn"
+gameplay_camera_id = &"room_camera"
+transition = SubResource("Resource_v5bou")
+minimum_duration = 5.0
+clips = Array[ExtResource("3_2qekc")]([SubResource("Resource_hjy4g"), SubResource("Resource_8edje"), SubResource("Resource_ysxvu"), SubResource("Resource_fye7h"), SubResource("Resource_laqx6"), SubResource("Resource_uypo2")])
+
+[resource]
+script = ExtResource("1_uky46")
+title = "The Astral Key / 2D pair"
+segments = Array[ExtResource("2_0btw7")]([SubResource("Resource_t0vqx"), SubResource("Resource_1y4x5")])

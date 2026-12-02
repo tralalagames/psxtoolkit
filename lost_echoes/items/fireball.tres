@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://dxn7oxq0mcabl"]
+
+[ext_resource type="Script" uid="uid://dex8iccb86cbd" path="res://addons/psx_toolkit/primers/action_adventure/projectile_action.gd" id="1_2ul7r"]
+[ext_resource type="Texture2D" uid="uid://cu5eg1lwgga2i" path="res://lost_echoes/content/art/icons/abilities/ico_ability_fireball.png" id="2_xupdr"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_mjpxp"]
+
+[sub_resource type="Resource" id="Resource_0baau"]
+script = ExtResource("1_2ul7r")
+cooldown_seconds = 0.3
+item_id = &"fireball"
+title = "Fireball"
+
+[resource]
+script = ExtResource("3_mjpxp")
+id = &"fireball"
+display_name = "Fireball"
+description = "A fireball"
+icon = ExtResource("2_xupdr")
+category = 3
+equipment_kind = 3
+behavior = SubResource("Resource_0baau")

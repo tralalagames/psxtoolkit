@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXRPGCharacter" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_lrero"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="2_tgfa3"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/skill_starfall.tres" id="3_amtib"]
+
+[resource]
+script = ExtResource("1_lrero")
+id = &"guardian"
+title = "Starwell Warden"
+role = ""
+health = 125
+mana = 20
+attack = 12
+defense = 5
+magic = 10
+speed = 6
+skills = Array[ExtResource("2_tgfa3")]([ExtResource("3_amtib")])
+color = Color(0.5176471, 0.6117647, 0.7607843, 1)
+monster = true
+weakness = &"ice"

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/tactics/board.gd" id="1_nir2x"]
+[ext_resource type="Resource" path="res://examples/tactics/tactics_profile.tres" id="2_eqcmn"]
+[ext_resource type="Resource" path="res://examples/tactics/board_citadel.tres" id="3_gau50"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/editor/tactics_preview.gd" id="4_6ujwb"]
+[ext_resource type="PackedScene" path="res://examples/tactics/player.tscn" id="5_x6jgc"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/tactics/player.gd" id="6_ai2w8"]
+
+[sub_resource type="Environment" id="Environment_lwjxa"]
+background_mode = 1
+background_color = Color(0.10980392, 0.14901961, 0.22352941, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.7
+
+[node name="Citadel" type="Node3D" unique_id=127664441]
+script = ExtResource("1_nir2x")
+profile = ExtResource("2_eqcmn")
+board = ExtResource("3_gau50")
+title = "ASHEN CITADEL"
+battle_id = "citadel"
+
+[node name="BoardPreview" type="Node3D" parent="." unique_id=1662618132]
+script = ExtResource("4_6ujwb")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1736641478 node_paths=PackedStringArray("party", "inventory", "health", "equipment", "input_source", "explorer", "visual") instance=ExtResource("5_x6jgc")]
+collision_layer = 2
+floor_snap_length = 0.2
+safe_margin = 0.02
+script = ExtResource("6_ai2w8")
+profile = ExtResource("2_eqcmn")
+party = NodePath("Party")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+explorer = NodePath("Explorer")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker3D" parent="." unique_id=1933528165]
+metadata/psx_id = "entry"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1823382434]
+transform = Transform3D(0.8221922, -0.37734026, 0.42616233, 0, 0.7486909, 0.6629192, -0.56921, -0.545047, 0.6155678, 10, 14, 13)
+h_offset = 2.0
+projection = 1
+size = 17.0
+metadata/psx_id = "room_camera"
+
+[node name="@WorldEnvironment@74" type="WorldEnvironment" parent="." unique_id=1394294117]
+environment = SubResource("Environment_lwjxa")
+
+[node name="@DirectionalLight3D@75" type="DirectionalLight3D" parent="." unique_id=2019092500]
+transform = Transform3D(0.90630776, 0.36599818, -0.21130912, 0, 0.49999997, 0.86602545, 0.42261827, -0.7848856, 0.45315385, 0, 0, 0)

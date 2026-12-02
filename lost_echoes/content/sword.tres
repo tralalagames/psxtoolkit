@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://5xtxrkk01qpa"]
+
+[ext_resource type="Script" uid="uid://d357cipgfxhbp" path="res://addons/psx_toolkit/primers/action_adventure/weapon.gd" id="1_4gljk"]
+[ext_resource type="Texture2D" uid="uid://xhsu54wao2rl" path="res://addons/psx_toolkit/primers/action_adventure/art/sword.svg" id="2_td54e"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_tljlj"]
+
+[sub_resource type="Resource" id="Resource_res6i"]
+script = ExtResource("1_4gljk")
+
+[resource]
+script = ExtResource("3_tljlj")
+id = &"sword"
+display_name = "Bronze Sword"
+description = "Equip as weapon. Hold primary for a charged strike."
+icon = ExtResource("2_td54e")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_res6i")

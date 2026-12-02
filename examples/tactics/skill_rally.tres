@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PSXRPGSkill" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="1_3l01v"]
+
+[resource]
+script = ExtResource("1_3l01v")
+id = &"rally"
+effect = 3
+target = 5
+magic = true
+mp_cost = 6
+power = 18
+learn_level = 3
+tint = Color(0.627451, 0.9098039, 0.70980394, 1)
+melee_motion = false
+title = "Rally"

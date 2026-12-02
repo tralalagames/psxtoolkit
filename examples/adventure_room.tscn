@@ -1,0 +1,1403 @@
+[gd_scene format=3 uid="uid://5yjshd2jl06p"]
+
+[ext_resource type="Script" uid="uid://b8jdyupw28gvr" path="res://addons/psx_toolkit/runtime/player_2d.gd" id="1_g75p0"]
+[ext_resource type="Script" uid="uid://8dmj5hxagtak" path="res://addons/psx_toolkit/runtime/sequence_trigger.gd" id="2_tfgcs"]
+[ext_resource type="Resource" uid="uid://bgbupwbcnxlsj" path="res://examples/visit_gallery.tres" id="3_1m06l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m8y76"]
+size = Vector2(426, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_usf8r"]
+size = Vector2(426, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7vud"]
+size = Vector2(16, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kbv8l"]
+size = Vector2(16, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ueirc"]
+size = Vector2(32, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p2r0y"]
+size = Vector2(32, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m81rl"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w8eer"]
+radius = 29.0
+
+[node name="AdventureRoom" type="Node2D" unique_id=1417075722]
+
+[node name="Floor" type="Polygon2D" parent="." unique_id=815041313]
+color = Color(0.14901961, 0.23921569, 0.23137255, 1)
+polygon = PackedVector2Array(-53, 0, 373, 0, 373, 240, -53, 240)
+
+[node name="FloorTiles" type="Node2D" parent="." unique_id=70089650]
+
+[node name="Tile_-37_32" type="Polygon2D" parent="FloorTiles" unique_id=985126897]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 32, -22, 32, -22, 47, -37, 47)
+
+[node name="Tile_-37_48" type="Polygon2D" parent="FloorTiles" unique_id=20842312]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 48, -22, 48, -22, 63, -37, 63)
+
+[node name="Tile_-37_64" type="Polygon2D" parent="FloorTiles" unique_id=1443380118]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 64, -22, 64, -22, 79, -37, 79)
+
+[node name="Tile_-37_80" type="Polygon2D" parent="FloorTiles" unique_id=614213611]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 80, -22, 80, -22, 95, -37, 95)
+
+[node name="Tile_-37_96" type="Polygon2D" parent="FloorTiles" unique_id=561541383]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 96, -22, 96, -22, 111, -37, 111)
+
+[node name="Tile_-37_112" type="Polygon2D" parent="FloorTiles" unique_id=1665744338]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 112, -22, 112, -22, 127, -37, 127)
+
+[node name="Tile_-37_128" type="Polygon2D" parent="FloorTiles" unique_id=1565166848]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 128, -22, 128, -22, 143, -37, 143)
+
+[node name="Tile_-37_144" type="Polygon2D" parent="FloorTiles" unique_id=619667180]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 144, -22, 144, -22, 159, -37, 159)
+
+[node name="Tile_-37_160" type="Polygon2D" parent="FloorTiles" unique_id=842244990]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 160, -22, 160, -22, 175, -37, 175)
+
+[node name="Tile_-37_176" type="Polygon2D" parent="FloorTiles" unique_id=726277192]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 176, -22, 176, -22, 191, -37, 191)
+
+[node name="Tile_-37_192" type="Polygon2D" parent="FloorTiles" unique_id=1182332228]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 192, -22, 192, -22, 207, -37, 207)
+
+[node name="Tile_-37_208" type="Polygon2D" parent="FloorTiles" unique_id=1485581144]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-37, 208, -22, 208, -22, 223, -37, 223)
+
+[node name="Tile_-21_32" type="Polygon2D" parent="FloorTiles" unique_id=1800897707]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 32, -6, 32, -6, 47, -21, 47)
+
+[node name="Tile_-21_48" type="Polygon2D" parent="FloorTiles" unique_id=1745322351]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 48, -6, 48, -6, 63, -21, 63)
+
+[node name="Tile_-21_64" type="Polygon2D" parent="FloorTiles" unique_id=597007023]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 64, -6, 64, -6, 79, -21, 79)
+
+[node name="Tile_-21_80" type="Polygon2D" parent="FloorTiles" unique_id=265072849]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 80, -6, 80, -6, 95, -21, 95)
+
+[node name="Tile_-21_96" type="Polygon2D" parent="FloorTiles" unique_id=83571839]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 96, -6, 96, -6, 111, -21, 111)
+
+[node name="Tile_-21_112" type="Polygon2D" parent="FloorTiles" unique_id=1602006163]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 112, -6, 112, -6, 127, -21, 127)
+
+[node name="Tile_-21_128" type="Polygon2D" parent="FloorTiles" unique_id=709151727]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 128, -6, 128, -6, 143, -21, 143)
+
+[node name="Tile_-21_144" type="Polygon2D" parent="FloorTiles" unique_id=1345812855]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 144, -6, 144, -6, 159, -21, 159)
+
+[node name="Tile_-21_160" type="Polygon2D" parent="FloorTiles" unique_id=1954262449]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 160, -6, 160, -6, 175, -21, 175)
+
+[node name="Tile_-21_176" type="Polygon2D" parent="FloorTiles" unique_id=794363092]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 176, -6, 176, -6, 191, -21, 191)
+
+[node name="Tile_-21_192" type="Polygon2D" parent="FloorTiles" unique_id=1836776879]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 192, -6, 192, -6, 207, -21, 207)
+
+[node name="Tile_-21_208" type="Polygon2D" parent="FloorTiles" unique_id=1209839370]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-21, 208, -6, 208, -6, 223, -21, 223)
+
+[node name="Tile_-5_32" type="Polygon2D" parent="FloorTiles" unique_id=1593648829]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 32, 10, 32, 10, 47, -5, 47)
+
+[node name="Tile_-5_48" type="Polygon2D" parent="FloorTiles" unique_id=381791226]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 48, 10, 48, 10, 63, -5, 63)
+
+[node name="Tile_-5_64" type="Polygon2D" parent="FloorTiles" unique_id=980256033]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 64, 10, 64, 10, 79, -5, 79)
+
+[node name="Tile_-5_80" type="Polygon2D" parent="FloorTiles" unique_id=1368208623]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 80, 10, 80, 10, 95, -5, 95)
+
+[node name="Tile_-5_96" type="Polygon2D" parent="FloorTiles" unique_id=556385814]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 96, 10, 96, 10, 111, -5, 111)
+
+[node name="Tile_-5_112" type="Polygon2D" parent="FloorTiles" unique_id=1014472930]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 112, 10, 112, 10, 127, -5, 127)
+
+[node name="Tile_-5_128" type="Polygon2D" parent="FloorTiles" unique_id=1687311001]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 128, 10, 128, 10, 143, -5, 143)
+
+[node name="Tile_-5_144" type="Polygon2D" parent="FloorTiles" unique_id=1366286852]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 144, 10, 144, 10, 159, -5, 159)
+
+[node name="Tile_-5_160" type="Polygon2D" parent="FloorTiles" unique_id=1151546706]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 160, 10, 160, 10, 175, -5, 175)
+
+[node name="Tile_-5_176" type="Polygon2D" parent="FloorTiles" unique_id=290677816]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 176, 10, 176, 10, 191, -5, 191)
+
+[node name="Tile_-5_192" type="Polygon2D" parent="FloorTiles" unique_id=1683850372]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 192, 10, 192, 10, 207, -5, 207)
+
+[node name="Tile_-5_208" type="Polygon2D" parent="FloorTiles" unique_id=1067747681]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(-5, 208, 10, 208, 10, 223, -5, 223)
+
+[node name="Tile_11_32" type="Polygon2D" parent="FloorTiles" unique_id=1808388627]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 32, 26, 32, 26, 47, 11, 47)
+
+[node name="Tile_11_48" type="Polygon2D" parent="FloorTiles" unique_id=1145475062]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 48, 26, 48, 26, 63, 11, 63)
+
+[node name="Tile_11_64" type="Polygon2D" parent="FloorTiles" unique_id=1733791300]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 64, 26, 64, 26, 79, 11, 79)
+
+[node name="Tile_11_80" type="Polygon2D" parent="FloorTiles" unique_id=204264091]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 80, 26, 80, 26, 95, 11, 95)
+
+[node name="Tile_11_96" type="Polygon2D" parent="FloorTiles" unique_id=441745839]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 96, 26, 96, 26, 111, 11, 111)
+
+[node name="Tile_11_112" type="Polygon2D" parent="FloorTiles" unique_id=1600735]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 112, 26, 112, 26, 127, 11, 127)
+
+[node name="Tile_11_128" type="Polygon2D" parent="FloorTiles" unique_id=254343902]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 128, 26, 128, 26, 143, 11, 143)
+
+[node name="Tile_11_144" type="Polygon2D" parent="FloorTiles" unique_id=1060844956]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 144, 26, 144, 26, 159, 11, 159)
+
+[node name="Tile_11_160" type="Polygon2D" parent="FloorTiles" unique_id=620189278]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 160, 26, 160, 26, 175, 11, 175)
+
+[node name="Tile_11_176" type="Polygon2D" parent="FloorTiles" unique_id=1153728310]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 176, 26, 176, 26, 191, 11, 191)
+
+[node name="Tile_11_192" type="Polygon2D" parent="FloorTiles" unique_id=837171689]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 192, 26, 192, 26, 207, 11, 207)
+
+[node name="Tile_11_208" type="Polygon2D" parent="FloorTiles" unique_id=997195691]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(11, 208, 26, 208, 26, 223, 11, 223)
+
+[node name="Tile_27_32" type="Polygon2D" parent="FloorTiles" unique_id=1807760193]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 32, 42, 32, 42, 47, 27, 47)
+
+[node name="Tile_27_48" type="Polygon2D" parent="FloorTiles" unique_id=1005523563]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 48, 42, 48, 42, 63, 27, 63)
+
+[node name="Tile_27_64" type="Polygon2D" parent="FloorTiles" unique_id=1960477342]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 64, 42, 64, 42, 79, 27, 79)
+
+[node name="Tile_27_80" type="Polygon2D" parent="FloorTiles" unique_id=1639728253]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 80, 42, 80, 42, 95, 27, 95)
+
+[node name="Tile_27_96" type="Polygon2D" parent="FloorTiles" unique_id=1426556459]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 96, 42, 96, 42, 111, 27, 111)
+
+[node name="Tile_27_112" type="Polygon2D" parent="FloorTiles" unique_id=245382399]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 112, 42, 112, 42, 127, 27, 127)
+
+[node name="Tile_27_128" type="Polygon2D" parent="FloorTiles" unique_id=844426915]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 128, 42, 128, 42, 143, 27, 143)
+
+[node name="Tile_27_144" type="Polygon2D" parent="FloorTiles" unique_id=1794772620]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 144, 42, 144, 42, 159, 27, 159)
+
+[node name="Tile_27_160" type="Polygon2D" parent="FloorTiles" unique_id=1832655185]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 160, 42, 160, 42, 175, 27, 175)
+
+[node name="Tile_27_176" type="Polygon2D" parent="FloorTiles" unique_id=950903332]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 176, 42, 176, 42, 191, 27, 191)
+
+[node name="Tile_27_192" type="Polygon2D" parent="FloorTiles" unique_id=1624057917]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 192, 42, 192, 42, 207, 27, 207)
+
+[node name="Tile_27_208" type="Polygon2D" parent="FloorTiles" unique_id=592523544]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(27, 208, 42, 208, 42, 223, 27, 223)
+
+[node name="Tile_43_32" type="Polygon2D" parent="FloorTiles" unique_id=1528076130]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 32, 58, 32, 58, 47, 43, 47)
+
+[node name="Tile_43_48" type="Polygon2D" parent="FloorTiles" unique_id=1118558992]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 48, 58, 48, 58, 63, 43, 63)
+
+[node name="Tile_43_64" type="Polygon2D" parent="FloorTiles" unique_id=1454479260]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 64, 58, 64, 58, 79, 43, 79)
+
+[node name="Tile_43_80" type="Polygon2D" parent="FloorTiles" unique_id=534497402]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 80, 58, 80, 58, 95, 43, 95)
+
+[node name="Tile_43_96" type="Polygon2D" parent="FloorTiles" unique_id=1009745378]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 96, 58, 96, 58, 111, 43, 111)
+
+[node name="Tile_43_112" type="Polygon2D" parent="FloorTiles" unique_id=1286367036]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 112, 58, 112, 58, 127, 43, 127)
+
+[node name="Tile_43_128" type="Polygon2D" parent="FloorTiles" unique_id=465968648]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 128, 58, 128, 58, 143, 43, 143)
+
+[node name="Tile_43_144" type="Polygon2D" parent="FloorTiles" unique_id=1904984188]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 144, 58, 144, 58, 159, 43, 159)
+
+[node name="Tile_43_160" type="Polygon2D" parent="FloorTiles" unique_id=1954258562]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 160, 58, 160, 58, 175, 43, 175)
+
+[node name="Tile_43_176" type="Polygon2D" parent="FloorTiles" unique_id=1820626465]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 176, 58, 176, 58, 191, 43, 191)
+
+[node name="Tile_43_192" type="Polygon2D" parent="FloorTiles" unique_id=1316316874]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 192, 58, 192, 58, 207, 43, 207)
+
+[node name="Tile_43_208" type="Polygon2D" parent="FloorTiles" unique_id=1197372821]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(43, 208, 58, 208, 58, 223, 43, 223)
+
+[node name="Tile_59_32" type="Polygon2D" parent="FloorTiles" unique_id=1291484084]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 32, 74, 32, 74, 47, 59, 47)
+
+[node name="Tile_59_48" type="Polygon2D" parent="FloorTiles" unique_id=1525762692]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 48, 74, 48, 74, 63, 59, 63)
+
+[node name="Tile_59_64" type="Polygon2D" parent="FloorTiles" unique_id=469985297]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 64, 74, 64, 74, 79, 59, 79)
+
+[node name="Tile_59_80" type="Polygon2D" parent="FloorTiles" unique_id=1204015025]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 80, 74, 80, 74, 95, 59, 95)
+
+[node name="Tile_59_96" type="Polygon2D" parent="FloorTiles" unique_id=1000023409]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 96, 74, 96, 74, 111, 59, 111)
+
+[node name="Tile_59_112" type="Polygon2D" parent="FloorTiles" unique_id=2036791237]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 112, 74, 112, 74, 127, 59, 127)
+
+[node name="Tile_59_128" type="Polygon2D" parent="FloorTiles" unique_id=668173692]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 128, 74, 128, 74, 143, 59, 143)
+
+[node name="Tile_59_144" type="Polygon2D" parent="FloorTiles" unique_id=1182856980]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 144, 74, 144, 74, 159, 59, 159)
+
+[node name="Tile_59_160" type="Polygon2D" parent="FloorTiles" unique_id=966528979]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 160, 74, 160, 74, 175, 59, 175)
+
+[node name="Tile_59_176" type="Polygon2D" parent="FloorTiles" unique_id=665385476]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 176, 74, 176, 74, 191, 59, 191)
+
+[node name="Tile_59_192" type="Polygon2D" parent="FloorTiles" unique_id=1163173889]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 192, 74, 192, 74, 207, 59, 207)
+
+[node name="Tile_59_208" type="Polygon2D" parent="FloorTiles" unique_id=1847876414]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(59, 208, 74, 208, 74, 223, 59, 223)
+
+[node name="Tile_75_32" type="Polygon2D" parent="FloorTiles" unique_id=623972865]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 32, 90, 32, 90, 47, 75, 47)
+
+[node name="Tile_75_48" type="Polygon2D" parent="FloorTiles" unique_id=1809908162]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 48, 90, 48, 90, 63, 75, 63)
+
+[node name="Tile_75_64" type="Polygon2D" parent="FloorTiles" unique_id=1204206814]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 64, 90, 64, 90, 79, 75, 79)
+
+[node name="Tile_75_80" type="Polygon2D" parent="FloorTiles" unique_id=356210610]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 80, 90, 80, 90, 95, 75, 95)
+
+[node name="Tile_75_96" type="Polygon2D" parent="FloorTiles" unique_id=1831466276]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 96, 90, 96, 90, 111, 75, 111)
+
+[node name="Tile_75_112" type="Polygon2D" parent="FloorTiles" unique_id=2059353407]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 112, 90, 112, 90, 127, 75, 127)
+
+[node name="Tile_75_128" type="Polygon2D" parent="FloorTiles" unique_id=1544787767]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 128, 90, 128, 90, 143, 75, 143)
+
+[node name="Tile_75_144" type="Polygon2D" parent="FloorTiles" unique_id=134912916]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 144, 90, 144, 90, 159, 75, 159)
+
+[node name="Tile_75_160" type="Polygon2D" parent="FloorTiles" unique_id=194270759]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 160, 90, 160, 90, 175, 75, 175)
+
+[node name="Tile_75_176" type="Polygon2D" parent="FloorTiles" unique_id=2140257654]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 176, 90, 176, 90, 191, 75, 191)
+
+[node name="Tile_75_192" type="Polygon2D" parent="FloorTiles" unique_id=2108018563]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 192, 90, 192, 90, 207, 75, 207)
+
+[node name="Tile_75_208" type="Polygon2D" parent="FloorTiles" unique_id=851854538]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(75, 208, 90, 208, 90, 223, 75, 223)
+
+[node name="Tile_91_32" type="Polygon2D" parent="FloorTiles" unique_id=2146892571]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 32, 106, 32, 106, 47, 91, 47)
+
+[node name="Tile_91_48" type="Polygon2D" parent="FloorTiles" unique_id=366709993]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 48, 106, 48, 106, 63, 91, 63)
+
+[node name="Tile_91_64" type="Polygon2D" parent="FloorTiles" unique_id=1502914818]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 64, 106, 64, 106, 79, 91, 79)
+
+[node name="Tile_91_80" type="Polygon2D" parent="FloorTiles" unique_id=640632078]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 80, 106, 80, 106, 95, 91, 95)
+
+[node name="Tile_91_96" type="Polygon2D" parent="FloorTiles" unique_id=425009294]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 96, 106, 96, 106, 111, 91, 111)
+
+[node name="Tile_91_112" type="Polygon2D" parent="FloorTiles" unique_id=2023315634]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 112, 106, 112, 106, 127, 91, 127)
+
+[node name="Tile_91_128" type="Polygon2D" parent="FloorTiles" unique_id=1916849274]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 128, 106, 128, 106, 143, 91, 143)
+
+[node name="Tile_91_144" type="Polygon2D" parent="FloorTiles" unique_id=577577128]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 144, 106, 144, 106, 159, 91, 159)
+
+[node name="Tile_91_160" type="Polygon2D" parent="FloorTiles" unique_id=233740625]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 160, 106, 160, 106, 175, 91, 175)
+
+[node name="Tile_91_176" type="Polygon2D" parent="FloorTiles" unique_id=1043190888]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 176, 106, 176, 106, 191, 91, 191)
+
+[node name="Tile_91_192" type="Polygon2D" parent="FloorTiles" unique_id=1268685789]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 192, 106, 192, 106, 207, 91, 207)
+
+[node name="Tile_91_208" type="Polygon2D" parent="FloorTiles" unique_id=1566479598]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(91, 208, 106, 208, 106, 223, 91, 223)
+
+[node name="Tile_107_32" type="Polygon2D" parent="FloorTiles" unique_id=2040409645]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 32, 122, 32, 122, 47, 107, 47)
+
+[node name="Tile_107_48" type="Polygon2D" parent="FloorTiles" unique_id=213031368]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 48, 122, 48, 122, 63, 107, 63)
+
+[node name="Tile_107_64" type="Polygon2D" parent="FloorTiles" unique_id=610459447]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 64, 122, 64, 122, 79, 107, 79)
+
+[node name="Tile_107_80" type="Polygon2D" parent="FloorTiles" unique_id=1412072797]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 80, 122, 80, 122, 95, 107, 95)
+
+[node name="Tile_107_96" type="Polygon2D" parent="FloorTiles" unique_id=1456279209]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 96, 122, 96, 122, 111, 107, 111)
+
+[node name="Tile_107_112" type="Polygon2D" parent="FloorTiles" unique_id=961023713]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 112, 122, 112, 122, 127, 107, 127)
+
+[node name="Tile_107_128" type="Polygon2D" parent="FloorTiles" unique_id=1667404331]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 128, 122, 128, 122, 143, 107, 143)
+
+[node name="Tile_107_144" type="Polygon2D" parent="FloorTiles" unique_id=74717768]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 144, 122, 144, 122, 159, 107, 159)
+
+[node name="Tile_107_160" type="Polygon2D" parent="FloorTiles" unique_id=915022729]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 160, 122, 160, 122, 175, 107, 175)
+
+[node name="Tile_107_176" type="Polygon2D" parent="FloorTiles" unique_id=1576053616]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 176, 122, 176, 122, 191, 107, 191)
+
+[node name="Tile_107_192" type="Polygon2D" parent="FloorTiles" unique_id=846135732]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 192, 122, 192, 122, 207, 107, 207)
+
+[node name="Tile_107_208" type="Polygon2D" parent="FloorTiles" unique_id=1900878444]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(107, 208, 122, 208, 122, 223, 107, 223)
+
+[node name="Tile_123_32" type="Polygon2D" parent="FloorTiles" unique_id=425460323]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 32, 138, 32, 138, 47, 123, 47)
+
+[node name="Tile_123_48" type="Polygon2D" parent="FloorTiles" unique_id=281587079]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 48, 138, 48, 138, 63, 123, 63)
+
+[node name="Tile_123_64" type="Polygon2D" parent="FloorTiles" unique_id=1687009783]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 64, 138, 64, 138, 79, 123, 79)
+
+[node name="Tile_123_80" type="Polygon2D" parent="FloorTiles" unique_id=706693367]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 80, 138, 80, 138, 95, 123, 95)
+
+[node name="Tile_123_96" type="Polygon2D" parent="FloorTiles" unique_id=240429027]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 96, 138, 96, 138, 111, 123, 111)
+
+[node name="Tile_123_112" type="Polygon2D" parent="FloorTiles" unique_id=646845554]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 112, 138, 112, 138, 127, 123, 127)
+
+[node name="Tile_123_128" type="Polygon2D" parent="FloorTiles" unique_id=2034908276]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 128, 138, 128, 138, 143, 123, 143)
+
+[node name="Tile_123_144" type="Polygon2D" parent="FloorTiles" unique_id=376177909]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 144, 138, 144, 138, 159, 123, 159)
+
+[node name="Tile_123_160" type="Polygon2D" parent="FloorTiles" unique_id=1995157282]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 160, 138, 160, 138, 175, 123, 175)
+
+[node name="Tile_123_176" type="Polygon2D" parent="FloorTiles" unique_id=1865604947]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 176, 138, 176, 138, 191, 123, 191)
+
+[node name="Tile_123_192" type="Polygon2D" parent="FloorTiles" unique_id=269367664]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 192, 138, 192, 138, 207, 123, 207)
+
+[node name="Tile_123_208" type="Polygon2D" parent="FloorTiles" unique_id=724252060]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(123, 208, 138, 208, 138, 223, 123, 223)
+
+[node name="Tile_139_32" type="Polygon2D" parent="FloorTiles" unique_id=188445712]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 32, 154, 32, 154, 47, 139, 47)
+
+[node name="Tile_139_48" type="Polygon2D" parent="FloorTiles" unique_id=1529136053]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 48, 154, 48, 154, 63, 139, 63)
+
+[node name="Tile_139_64" type="Polygon2D" parent="FloorTiles" unique_id=1378713790]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 64, 154, 64, 154, 79, 139, 79)
+
+[node name="Tile_139_80" type="Polygon2D" parent="FloorTiles" unique_id=176774327]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 80, 154, 80, 154, 95, 139, 95)
+
+[node name="Tile_139_96" type="Polygon2D" parent="FloorTiles" unique_id=1678627073]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 96, 154, 96, 154, 111, 139, 111)
+
+[node name="Tile_139_112" type="Polygon2D" parent="FloorTiles" unique_id=1853172997]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 112, 154, 112, 154, 127, 139, 127)
+
+[node name="Tile_139_128" type="Polygon2D" parent="FloorTiles" unique_id=471551197]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 128, 154, 128, 154, 143, 139, 143)
+
+[node name="Tile_139_144" type="Polygon2D" parent="FloorTiles" unique_id=473283262]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 144, 154, 144, 154, 159, 139, 159)
+
+[node name="Tile_139_160" type="Polygon2D" parent="FloorTiles" unique_id=965356517]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 160, 154, 160, 154, 175, 139, 175)
+
+[node name="Tile_139_176" type="Polygon2D" parent="FloorTiles" unique_id=971032112]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 176, 154, 176, 154, 191, 139, 191)
+
+[node name="Tile_139_192" type="Polygon2D" parent="FloorTiles" unique_id=457866118]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 192, 154, 192, 154, 207, 139, 207)
+
+[node name="Tile_139_208" type="Polygon2D" parent="FloorTiles" unique_id=1138897955]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(139, 208, 154, 208, 154, 223, 139, 223)
+
+[node name="Tile_155_32" type="Polygon2D" parent="FloorTiles" unique_id=1456263003]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 32, 170, 32, 170, 47, 155, 47)
+
+[node name="Tile_155_48" type="Polygon2D" parent="FloorTiles" unique_id=1368793970]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 48, 170, 48, 170, 63, 155, 63)
+
+[node name="Tile_155_64" type="Polygon2D" parent="FloorTiles" unique_id=475921173]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 64, 170, 64, 170, 79, 155, 79)
+
+[node name="Tile_155_80" type="Polygon2D" parent="FloorTiles" unique_id=542188324]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 80, 170, 80, 170, 95, 155, 95)
+
+[node name="Tile_155_96" type="Polygon2D" parent="FloorTiles" unique_id=1275439376]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 96, 170, 96, 170, 111, 155, 111)
+
+[node name="Tile_155_112" type="Polygon2D" parent="FloorTiles" unique_id=275449992]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 112, 170, 112, 170, 127, 155, 127)
+
+[node name="Tile_155_128" type="Polygon2D" parent="FloorTiles" unique_id=669793055]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 128, 170, 128, 170, 143, 155, 143)
+
+[node name="Tile_155_144" type="Polygon2D" parent="FloorTiles" unique_id=1760497369]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 144, 170, 144, 170, 159, 155, 159)
+
+[node name="Tile_155_160" type="Polygon2D" parent="FloorTiles" unique_id=1752188127]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 160, 170, 160, 170, 175, 155, 175)
+
+[node name="Tile_155_176" type="Polygon2D" parent="FloorTiles" unique_id=688680158]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 176, 170, 176, 170, 191, 155, 191)
+
+[node name="Tile_155_192" type="Polygon2D" parent="FloorTiles" unique_id=76672338]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 192, 170, 192, 170, 207, 155, 207)
+
+[node name="Tile_155_208" type="Polygon2D" parent="FloorTiles" unique_id=601411653]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(155, 208, 170, 208, 170, 223, 155, 223)
+
+[node name="Tile_171_32" type="Polygon2D" parent="FloorTiles" unique_id=363841765]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 32, 186, 32, 186, 47, 171, 47)
+
+[node name="Tile_171_48" type="Polygon2D" parent="FloorTiles" unique_id=1979248645]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 48, 186, 48, 186, 63, 171, 63)
+
+[node name="Tile_171_64" type="Polygon2D" parent="FloorTiles" unique_id=452035612]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 64, 186, 64, 186, 79, 171, 79)
+
+[node name="Tile_171_80" type="Polygon2D" parent="FloorTiles" unique_id=1610499765]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 80, 186, 80, 186, 95, 171, 95)
+
+[node name="Tile_171_96" type="Polygon2D" parent="FloorTiles" unique_id=1286212155]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 96, 186, 96, 186, 111, 171, 111)
+
+[node name="Tile_171_112" type="Polygon2D" parent="FloorTiles" unique_id=329763432]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 112, 186, 112, 186, 127, 171, 127)
+
+[node name="Tile_171_128" type="Polygon2D" parent="FloorTiles" unique_id=410083779]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 128, 186, 128, 186, 143, 171, 143)
+
+[node name="Tile_171_144" type="Polygon2D" parent="FloorTiles" unique_id=1026414666]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 144, 186, 144, 186, 159, 171, 159)
+
+[node name="Tile_171_160" type="Polygon2D" parent="FloorTiles" unique_id=309638679]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 160, 186, 160, 186, 175, 171, 175)
+
+[node name="Tile_171_176" type="Polygon2D" parent="FloorTiles" unique_id=1207501141]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 176, 186, 176, 186, 191, 171, 191)
+
+[node name="Tile_171_192" type="Polygon2D" parent="FloorTiles" unique_id=1333649844]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 192, 186, 192, 186, 207, 171, 207)
+
+[node name="Tile_171_208" type="Polygon2D" parent="FloorTiles" unique_id=1476121535]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(171, 208, 186, 208, 186, 223, 171, 223)
+
+[node name="Tile_187_32" type="Polygon2D" parent="FloorTiles" unique_id=1725071614]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 32, 202, 32, 202, 47, 187, 47)
+
+[node name="Tile_187_48" type="Polygon2D" parent="FloorTiles" unique_id=396544379]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 48, 202, 48, 202, 63, 187, 63)
+
+[node name="Tile_187_64" type="Polygon2D" parent="FloorTiles" unique_id=2057435644]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 64, 202, 64, 202, 79, 187, 79)
+
+[node name="Tile_187_80" type="Polygon2D" parent="FloorTiles" unique_id=250062154]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 80, 202, 80, 202, 95, 187, 95)
+
+[node name="Tile_187_96" type="Polygon2D" parent="FloorTiles" unique_id=2082535647]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 96, 202, 96, 202, 111, 187, 111)
+
+[node name="Tile_187_112" type="Polygon2D" parent="FloorTiles" unique_id=2040231976]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 112, 202, 112, 202, 127, 187, 127)
+
+[node name="Tile_187_128" type="Polygon2D" parent="FloorTiles" unique_id=246474135]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 128, 202, 128, 202, 143, 187, 143)
+
+[node name="Tile_187_144" type="Polygon2D" parent="FloorTiles" unique_id=2033299141]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 144, 202, 144, 202, 159, 187, 159)
+
+[node name="Tile_187_160" type="Polygon2D" parent="FloorTiles" unique_id=1511437308]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 160, 202, 160, 202, 175, 187, 175)
+
+[node name="Tile_187_176" type="Polygon2D" parent="FloorTiles" unique_id=1789910848]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 176, 202, 176, 202, 191, 187, 191)
+
+[node name="Tile_187_192" type="Polygon2D" parent="FloorTiles" unique_id=2081972843]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 192, 202, 192, 202, 207, 187, 207)
+
+[node name="Tile_187_208" type="Polygon2D" parent="FloorTiles" unique_id=2089128892]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(187, 208, 202, 208, 202, 223, 187, 223)
+
+[node name="Tile_203_32" type="Polygon2D" parent="FloorTiles" unique_id=1251005974]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 32, 218, 32, 218, 47, 203, 47)
+
+[node name="Tile_203_48" type="Polygon2D" parent="FloorTiles" unique_id=1170653176]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 48, 218, 48, 218, 63, 203, 63)
+
+[node name="Tile_203_64" type="Polygon2D" parent="FloorTiles" unique_id=176430306]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 64, 218, 64, 218, 79, 203, 79)
+
+[node name="Tile_203_80" type="Polygon2D" parent="FloorTiles" unique_id=438229490]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 80, 218, 80, 218, 95, 203, 95)
+
+[node name="Tile_203_96" type="Polygon2D" parent="FloorTiles" unique_id=38333424]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 96, 218, 96, 218, 111, 203, 111)
+
+[node name="Tile_203_112" type="Polygon2D" parent="FloorTiles" unique_id=1379956524]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 112, 218, 112, 218, 127, 203, 127)
+
+[node name="Tile_203_128" type="Polygon2D" parent="FloorTiles" unique_id=365702365]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 128, 218, 128, 218, 143, 203, 143)
+
+[node name="Tile_203_144" type="Polygon2D" parent="FloorTiles" unique_id=1225985975]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 144, 218, 144, 218, 159, 203, 159)
+
+[node name="Tile_203_160" type="Polygon2D" parent="FloorTiles" unique_id=2026877872]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 160, 218, 160, 218, 175, 203, 175)
+
+[node name="Tile_203_176" type="Polygon2D" parent="FloorTiles" unique_id=2054745549]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 176, 218, 176, 218, 191, 203, 191)
+
+[node name="Tile_203_192" type="Polygon2D" parent="FloorTiles" unique_id=1511067424]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 192, 218, 192, 218, 207, 203, 207)
+
+[node name="Tile_203_208" type="Polygon2D" parent="FloorTiles" unique_id=674280701]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(203, 208, 218, 208, 218, 223, 203, 223)
+
+[node name="Tile_219_32" type="Polygon2D" parent="FloorTiles" unique_id=948688478]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 32, 234, 32, 234, 47, 219, 47)
+
+[node name="Tile_219_48" type="Polygon2D" parent="FloorTiles" unique_id=966279985]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 48, 234, 48, 234, 63, 219, 63)
+
+[node name="Tile_219_64" type="Polygon2D" parent="FloorTiles" unique_id=1821401893]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 64, 234, 64, 234, 79, 219, 79)
+
+[node name="Tile_219_80" type="Polygon2D" parent="FloorTiles" unique_id=1683361486]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 80, 234, 80, 234, 95, 219, 95)
+
+[node name="Tile_219_96" type="Polygon2D" parent="FloorTiles" unique_id=67389182]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 96, 234, 96, 234, 111, 219, 111)
+
+[node name="Tile_219_112" type="Polygon2D" parent="FloorTiles" unique_id=854110079]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 112, 234, 112, 234, 127, 219, 127)
+
+[node name="Tile_219_128" type="Polygon2D" parent="FloorTiles" unique_id=302559380]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 128, 234, 128, 234, 143, 219, 143)
+
+[node name="Tile_219_144" type="Polygon2D" parent="FloorTiles" unique_id=194091204]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 144, 234, 144, 234, 159, 219, 159)
+
+[node name="Tile_219_160" type="Polygon2D" parent="FloorTiles" unique_id=851217044]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 160, 234, 160, 234, 175, 219, 175)
+
+[node name="Tile_219_176" type="Polygon2D" parent="FloorTiles" unique_id=814401901]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 176, 234, 176, 234, 191, 219, 191)
+
+[node name="Tile_219_192" type="Polygon2D" parent="FloorTiles" unique_id=1302714823]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 192, 234, 192, 234, 207, 219, 207)
+
+[node name="Tile_219_208" type="Polygon2D" parent="FloorTiles" unique_id=961837]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(219, 208, 234, 208, 234, 223, 219, 223)
+
+[node name="Tile_235_32" type="Polygon2D" parent="FloorTiles" unique_id=971215159]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 32, 250, 32, 250, 47, 235, 47)
+
+[node name="Tile_235_48" type="Polygon2D" parent="FloorTiles" unique_id=405942583]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 48, 250, 48, 250, 63, 235, 63)
+
+[node name="Tile_235_64" type="Polygon2D" parent="FloorTiles" unique_id=1612096479]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 64, 250, 64, 250, 79, 235, 79)
+
+[node name="Tile_235_80" type="Polygon2D" parent="FloorTiles" unique_id=2123728242]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 80, 250, 80, 250, 95, 235, 95)
+
+[node name="Tile_235_96" type="Polygon2D" parent="FloorTiles" unique_id=1048703463]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 96, 250, 96, 250, 111, 235, 111)
+
+[node name="Tile_235_112" type="Polygon2D" parent="FloorTiles" unique_id=983608215]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 112, 250, 112, 250, 127, 235, 127)
+
+[node name="Tile_235_128" type="Polygon2D" parent="FloorTiles" unique_id=1991752306]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 128, 250, 128, 250, 143, 235, 143)
+
+[node name="Tile_235_144" type="Polygon2D" parent="FloorTiles" unique_id=2052074429]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 144, 250, 144, 250, 159, 235, 159)
+
+[node name="Tile_235_160" type="Polygon2D" parent="FloorTiles" unique_id=565627860]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 160, 250, 160, 250, 175, 235, 175)
+
+[node name="Tile_235_176" type="Polygon2D" parent="FloorTiles" unique_id=1903374365]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 176, 250, 176, 250, 191, 235, 191)
+
+[node name="Tile_235_192" type="Polygon2D" parent="FloorTiles" unique_id=208446151]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 192, 250, 192, 250, 207, 235, 207)
+
+[node name="Tile_235_208" type="Polygon2D" parent="FloorTiles" unique_id=1836262205]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(235, 208, 250, 208, 250, 223, 235, 223)
+
+[node name="Tile_251_32" type="Polygon2D" parent="FloorTiles" unique_id=41994544]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 32, 266, 32, 266, 47, 251, 47)
+
+[node name="Tile_251_48" type="Polygon2D" parent="FloorTiles" unique_id=1594702728]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 48, 266, 48, 266, 63, 251, 63)
+
+[node name="Tile_251_64" type="Polygon2D" parent="FloorTiles" unique_id=778021835]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 64, 266, 64, 266, 79, 251, 79)
+
+[node name="Tile_251_80" type="Polygon2D" parent="FloorTiles" unique_id=1540271039]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 80, 266, 80, 266, 95, 251, 95)
+
+[node name="Tile_251_96" type="Polygon2D" parent="FloorTiles" unique_id=832737671]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 96, 266, 96, 266, 111, 251, 111)
+
+[node name="Tile_251_112" type="Polygon2D" parent="FloorTiles" unique_id=479699168]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 112, 266, 112, 266, 127, 251, 127)
+
+[node name="Tile_251_128" type="Polygon2D" parent="FloorTiles" unique_id=602046792]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 128, 266, 128, 266, 143, 251, 143)
+
+[node name="Tile_251_144" type="Polygon2D" parent="FloorTiles" unique_id=1913411276]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 144, 266, 144, 266, 159, 251, 159)
+
+[node name="Tile_251_160" type="Polygon2D" parent="FloorTiles" unique_id=1519140256]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 160, 266, 160, 266, 175, 251, 175)
+
+[node name="Tile_251_176" type="Polygon2D" parent="FloorTiles" unique_id=1250480147]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 176, 266, 176, 266, 191, 251, 191)
+
+[node name="Tile_251_192" type="Polygon2D" parent="FloorTiles" unique_id=1658131048]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 192, 266, 192, 266, 207, 251, 207)
+
+[node name="Tile_251_208" type="Polygon2D" parent="FloorTiles" unique_id=2135841507]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(251, 208, 266, 208, 266, 223, 251, 223)
+
+[node name="Tile_267_32" type="Polygon2D" parent="FloorTiles" unique_id=537763467]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 32, 282, 32, 282, 47, 267, 47)
+
+[node name="Tile_267_48" type="Polygon2D" parent="FloorTiles" unique_id=1133567967]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 48, 282, 48, 282, 63, 267, 63)
+
+[node name="Tile_267_64" type="Polygon2D" parent="FloorTiles" unique_id=2081895587]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 64, 282, 64, 282, 79, 267, 79)
+
+[node name="Tile_267_80" type="Polygon2D" parent="FloorTiles" unique_id=1477199605]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 80, 282, 80, 282, 95, 267, 95)
+
+[node name="Tile_267_96" type="Polygon2D" parent="FloorTiles" unique_id=1867973692]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 96, 282, 96, 282, 111, 267, 111)
+
+[node name="Tile_267_112" type="Polygon2D" parent="FloorTiles" unique_id=1371658919]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 112, 282, 112, 282, 127, 267, 127)
+
+[node name="Tile_267_128" type="Polygon2D" parent="FloorTiles" unique_id=252318893]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 128, 282, 128, 282, 143, 267, 143)
+
+[node name="Tile_267_144" type="Polygon2D" parent="FloorTiles" unique_id=421250121]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 144, 282, 144, 282, 159, 267, 159)
+
+[node name="Tile_267_160" type="Polygon2D" parent="FloorTiles" unique_id=243192784]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 160, 282, 160, 282, 175, 267, 175)
+
+[node name="Tile_267_176" type="Polygon2D" parent="FloorTiles" unique_id=75963785]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 176, 282, 176, 282, 191, 267, 191)
+
+[node name="Tile_267_192" type="Polygon2D" parent="FloorTiles" unique_id=1668526589]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 192, 282, 192, 282, 207, 267, 207)
+
+[node name="Tile_267_208" type="Polygon2D" parent="FloorTiles" unique_id=509641832]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(267, 208, 282, 208, 282, 223, 267, 223)
+
+[node name="Tile_283_32" type="Polygon2D" parent="FloorTiles" unique_id=1246210109]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 32, 298, 32, 298, 47, 283, 47)
+
+[node name="Tile_283_48" type="Polygon2D" parent="FloorTiles" unique_id=1630444229]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 48, 298, 48, 298, 63, 283, 63)
+
+[node name="Tile_283_64" type="Polygon2D" parent="FloorTiles" unique_id=2003899815]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 64, 298, 64, 298, 79, 283, 79)
+
+[node name="Tile_283_80" type="Polygon2D" parent="FloorTiles" unique_id=1893266905]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 80, 298, 80, 298, 95, 283, 95)
+
+[node name="Tile_283_96" type="Polygon2D" parent="FloorTiles" unique_id=1143899347]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 96, 298, 96, 298, 111, 283, 111)
+
+[node name="Tile_283_112" type="Polygon2D" parent="FloorTiles" unique_id=1639654138]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 112, 298, 112, 298, 127, 283, 127)
+
+[node name="Tile_283_128" type="Polygon2D" parent="FloorTiles" unique_id=1311771650]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 128, 298, 128, 298, 143, 283, 143)
+
+[node name="Tile_283_144" type="Polygon2D" parent="FloorTiles" unique_id=1462627454]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 144, 298, 144, 298, 159, 283, 159)
+
+[node name="Tile_283_160" type="Polygon2D" parent="FloorTiles" unique_id=1335209938]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 160, 298, 160, 298, 175, 283, 175)
+
+[node name="Tile_283_176" type="Polygon2D" parent="FloorTiles" unique_id=1084841206]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 176, 298, 176, 298, 191, 283, 191)
+
+[node name="Tile_283_192" type="Polygon2D" parent="FloorTiles" unique_id=1278922122]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 192, 298, 192, 298, 207, 283, 207)
+
+[node name="Tile_283_208" type="Polygon2D" parent="FloorTiles" unique_id=1778428159]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(283, 208, 298, 208, 298, 223, 283, 223)
+
+[node name="Tile_299_32" type="Polygon2D" parent="FloorTiles" unique_id=1808267765]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 32, 314, 32, 314, 47, 299, 47)
+
+[node name="Tile_299_48" type="Polygon2D" parent="FloorTiles" unique_id=1956695367]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 48, 314, 48, 314, 63, 299, 63)
+
+[node name="Tile_299_64" type="Polygon2D" parent="FloorTiles" unique_id=1949660095]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 64, 314, 64, 314, 79, 299, 79)
+
+[node name="Tile_299_80" type="Polygon2D" parent="FloorTiles" unique_id=466089958]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 80, 314, 80, 314, 95, 299, 95)
+
+[node name="Tile_299_96" type="Polygon2D" parent="FloorTiles" unique_id=1198073331]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 96, 314, 96, 314, 111, 299, 111)
+
+[node name="Tile_299_112" type="Polygon2D" parent="FloorTiles" unique_id=1830675427]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 112, 314, 112, 314, 127, 299, 127)
+
+[node name="Tile_299_128" type="Polygon2D" parent="FloorTiles" unique_id=1097184039]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 128, 314, 128, 314, 143, 299, 143)
+
+[node name="Tile_299_144" type="Polygon2D" parent="FloorTiles" unique_id=210904705]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 144, 314, 144, 314, 159, 299, 159)
+
+[node name="Tile_299_160" type="Polygon2D" parent="FloorTiles" unique_id=342215184]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 160, 314, 160, 314, 175, 299, 175)
+
+[node name="Tile_299_176" type="Polygon2D" parent="FloorTiles" unique_id=582605295]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 176, 314, 176, 314, 191, 299, 191)
+
+[node name="Tile_299_192" type="Polygon2D" parent="FloorTiles" unique_id=1351095701]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 192, 314, 192, 314, 207, 299, 207)
+
+[node name="Tile_299_208" type="Polygon2D" parent="FloorTiles" unique_id=952521041]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(299, 208, 314, 208, 314, 223, 299, 223)
+
+[node name="Tile_315_32" type="Polygon2D" parent="FloorTiles" unique_id=1601936500]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 32, 330, 32, 330, 47, 315, 47)
+
+[node name="Tile_315_48" type="Polygon2D" parent="FloorTiles" unique_id=1074186668]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 48, 330, 48, 330, 63, 315, 63)
+
+[node name="Tile_315_64" type="Polygon2D" parent="FloorTiles" unique_id=772796749]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 64, 330, 64, 330, 79, 315, 79)
+
+[node name="Tile_315_80" type="Polygon2D" parent="FloorTiles" unique_id=1042641463]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 80, 330, 80, 330, 95, 315, 95)
+
+[node name="Tile_315_96" type="Polygon2D" parent="FloorTiles" unique_id=97035354]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 96, 330, 96, 330, 111, 315, 111)
+
+[node name="Tile_315_112" type="Polygon2D" parent="FloorTiles" unique_id=324612722]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 112, 330, 112, 330, 127, 315, 127)
+
+[node name="Tile_315_128" type="Polygon2D" parent="FloorTiles" unique_id=2030374738]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 128, 330, 128, 330, 143, 315, 143)
+
+[node name="Tile_315_144" type="Polygon2D" parent="FloorTiles" unique_id=1891387896]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 144, 330, 144, 330, 159, 315, 159)
+
+[node name="Tile_315_160" type="Polygon2D" parent="FloorTiles" unique_id=2033496495]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 160, 330, 160, 330, 175, 315, 175)
+
+[node name="Tile_315_176" type="Polygon2D" parent="FloorTiles" unique_id=1128943454]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 176, 330, 176, 330, 191, 315, 191)
+
+[node name="Tile_315_192" type="Polygon2D" parent="FloorTiles" unique_id=190533692]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 192, 330, 192, 330, 207, 315, 207)
+
+[node name="Tile_315_208" type="Polygon2D" parent="FloorTiles" unique_id=2146685629]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(315, 208, 330, 208, 330, 223, 315, 223)
+
+[node name="Tile_331_32" type="Polygon2D" parent="FloorTiles" unique_id=789118767]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 32, 346, 32, 346, 47, 331, 47)
+
+[node name="Tile_331_48" type="Polygon2D" parent="FloorTiles" unique_id=1654389628]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 48, 346, 48, 346, 63, 331, 63)
+
+[node name="Tile_331_64" type="Polygon2D" parent="FloorTiles" unique_id=2032880270]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 64, 346, 64, 346, 79, 331, 79)
+
+[node name="Tile_331_80" type="Polygon2D" parent="FloorTiles" unique_id=1069848638]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 80, 346, 80, 346, 95, 331, 95)
+
+[node name="Tile_331_96" type="Polygon2D" parent="FloorTiles" unique_id=1940916464]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 96, 346, 96, 346, 111, 331, 111)
+
+[node name="Tile_331_112" type="Polygon2D" parent="FloorTiles" unique_id=616302325]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 112, 346, 112, 346, 127, 331, 127)
+
+[node name="Tile_331_128" type="Polygon2D" parent="FloorTiles" unique_id=1649054443]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 128, 346, 128, 346, 143, 331, 143)
+
+[node name="Tile_331_144" type="Polygon2D" parent="FloorTiles" unique_id=1820066758]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 144, 346, 144, 346, 159, 331, 159)
+
+[node name="Tile_331_160" type="Polygon2D" parent="FloorTiles" unique_id=1879183228]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 160, 346, 160, 346, 175, 331, 175)
+
+[node name="Tile_331_176" type="Polygon2D" parent="FloorTiles" unique_id=1109286254]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 176, 346, 176, 346, 191, 331, 191)
+
+[node name="Tile_331_192" type="Polygon2D" parent="FloorTiles" unique_id=1362103461]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 192, 346, 192, 346, 207, 331, 207)
+
+[node name="Tile_331_208" type="Polygon2D" parent="FloorTiles" unique_id=640316936]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(331, 208, 346, 208, 346, 223, 331, 223)
+
+[node name="Tile_347_32" type="Polygon2D" parent="FloorTiles" unique_id=1354274893]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 32, 362, 32, 362, 47, 347, 47)
+
+[node name="Tile_347_48" type="Polygon2D" parent="FloorTiles" unique_id=284696717]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 48, 362, 48, 362, 63, 347, 63)
+
+[node name="Tile_347_64" type="Polygon2D" parent="FloorTiles" unique_id=1139630493]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 64, 362, 64, 362, 79, 347, 79)
+
+[node name="Tile_347_80" type="Polygon2D" parent="FloorTiles" unique_id=1403294936]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 80, 362, 80, 362, 95, 347, 95)
+
+[node name="Tile_347_96" type="Polygon2D" parent="FloorTiles" unique_id=931418695]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 96, 362, 96, 362, 111, 347, 111)
+
+[node name="Tile_347_112" type="Polygon2D" parent="FloorTiles" unique_id=1484541656]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 112, 362, 112, 362, 127, 347, 127)
+
+[node name="Tile_347_128" type="Polygon2D" parent="FloorTiles" unique_id=1228163277]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 128, 362, 128, 362, 143, 347, 143)
+
+[node name="Tile_347_144" type="Polygon2D" parent="FloorTiles" unique_id=2057462151]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 144, 362, 144, 362, 159, 347, 159)
+
+[node name="Tile_347_160" type="Polygon2D" parent="FloorTiles" unique_id=1480393424]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 160, 362, 160, 362, 175, 347, 175)
+
+[node name="Tile_347_176" type="Polygon2D" parent="FloorTiles" unique_id=421171103]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 176, 362, 176, 362, 191, 347, 191)
+
+[node name="Tile_347_192" type="Polygon2D" parent="FloorTiles" unique_id=296114258]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 192, 362, 192, 362, 207, 347, 207)
+
+[node name="Tile_347_208" type="Polygon2D" parent="FloorTiles" unique_id=83285961]
+color = Color(0.16862746, 0.2627451, 0.24705882, 1)
+polygon = PackedVector2Array(347, 208, 362, 208, 362, 223, 347, 223)
+
+[node name="NorthWall" type="StaticBody2D" parent="." unique_id=510155012]
+position = Vector2(160, 16)
+
+[node name="@CollisionShape2D@2" type="CollisionShape2D" parent="NorthWall" unique_id=800956135]
+shape = SubResource("RectangleShape2D_m8y76")
+
+[node name="Visual" type="Polygon2D" parent="NorthWall" unique_id=1831136588]
+color = Color(0.4, 0.41568628, 0.34117648, 1)
+polygon = PackedVector2Array(-213, -16, 213, -16, 213, 16, -213, 16)
+
+[node name="SouthWall" type="StaticBody2D" parent="." unique_id=1711835549]
+position = Vector2(160, 232)
+
+[node name="@CollisionShape2D@3" type="CollisionShape2D" parent="SouthWall" unique_id=347463845]
+shape = SubResource("RectangleShape2D_usf8r")
+
+[node name="Visual" type="Polygon2D" parent="SouthWall" unique_id=1775686953]
+color = Color(0.4, 0.41568628, 0.34117648, 1)
+polygon = PackedVector2Array(-213, -8, 213, -8, 213, 8, -213, 8)
+
+[node name="WestWall" type="StaticBody2D" parent="." unique_id=801187475]
+position = Vector2(-45, 120)
+
+[node name="@CollisionShape2D@4" type="CollisionShape2D" parent="WestWall" unique_id=1450543082]
+shape = SubResource("RectangleShape2D_d7vud")
+
+[node name="Visual" type="Polygon2D" parent="WestWall" unique_id=671627209]
+color = Color(0.4, 0.41568628, 0.34117648, 1)
+polygon = PackedVector2Array(-8, -120, 8, -120, 8, 120, -8, 120)
+
+[node name="EastWall" type="StaticBody2D" parent="." unique_id=260741846]
+position = Vector2(365, 120)
+
+[node name="@CollisionShape2D@5" type="CollisionShape2D" parent="EastWall" unique_id=1954567378]
+shape = SubResource("RectangleShape2D_kbv8l")
+
+[node name="Visual" type="Polygon2D" parent="EastWall" unique_id=1423883818]
+color = Color(0.4, 0.41568628, 0.34117648, 1)
+polygon = PackedVector2Array(-8, -120, 8, -120, 8, 120, -8, 120)
+
+[node name="Bookshelf" type="StaticBody2D" parent="." unique_id=347122228]
+position = Vector2(64, 60)
+
+[node name="@CollisionShape2D@6" type="CollisionShape2D" parent="Bookshelf" unique_id=606617469]
+shape = SubResource("RectangleShape2D_ueirc")
+
+[node name="Visual" type="Polygon2D" parent="Bookshelf" unique_id=556555318]
+color = Color(0.5803922, 0.4745098, 0.30588236, 1)
+polygon = PackedVector2Array(-16, -12, 16, -12, 16, 12, -16, 12)
+
+[node name="Book" type="Polygon2D" parent="." unique_id=390777320]
+color = Color(0.7372549, 0.59607846, 0.4392157, 1)
+polygon = PackedVector2Array(52, 51, 56, 51, 56, 65, 52, 65)
+
+[node name="Book2" type="Polygon2D" parent="." unique_id=1622758885]
+color = Color(0.7372549, 0.59607846, 0.4392157, 1)
+polygon = PackedVector2Array(58, 51, 62, 51, 62, 65, 58, 65)
+
+[node name="Book3" type="Polygon2D" parent="." unique_id=1717960047]
+color = Color(0.7372549, 0.59607846, 0.4392157, 1)
+polygon = PackedVector2Array(64, 51, 68, 51, 68, 65, 64, 65)
+
+[node name="Book4" type="Polygon2D" parent="." unique_id=633395472]
+color = Color(0.7372549, 0.59607846, 0.4392157, 1)
+polygon = PackedVector2Array(71, 51, 75, 51, 75, 65, 71, 65)
+
+[node name="Bookshelf2" type="StaticBody2D" parent="." unique_id=2088714203]
+position = Vector2(256, 60)
+
+[node name="@CollisionShape2D@7" type="CollisionShape2D" parent="Bookshelf2" unique_id=1334696430]
+shape = SubResource("RectangleShape2D_p2r0y")
+
+[node name="Visual" type="Polygon2D" parent="Bookshelf2" unique_id=1541728594]
+color = Color(0.5803922, 0.4745098, 0.30588236, 1)
+polygon = PackedVector2Array(-16, -12, 16, -12, 16, 12, -16, 12)
+
+[node name="Book5" type="Polygon2D" parent="." unique_id=71117982]
+color = Color(0.7372549, 0.59607846, 0.4392157, 1)
+polygon = PackedVector2Array(244, 51, 248, 51, 248, 65, 244, 65)
+
+[node name="Book6" type="Polygon2D" parent="." unique_id=934392472]
+color = Color(0.7372549, 0.59607846, 0.4392157, 1)
+polygon = PackedVector2Array(250, 51, 254, 51, 254, 65, 250, 65)
+
+[node name="Book7" type="Polygon2D" parent="." unique_id=102659884]
+color = Color(0.7372549, 0.59607846, 0.4392157, 1)
+polygon = PackedVector2Array(256, 51, 260, 51, 260, 65, 256, 65)
+
+[node name="Book8" type="Polygon2D" parent="." unique_id=1089500327]
+color = Color(0.7372549, 0.59607846, 0.4392157, 1)
+polygon = PackedVector2Array(263, 51, 267, 51, 267, 65, 263, 65)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=163437725 groups=["psx_player"]]
+position = Vector2(160, 174)
+script = ExtResource("1_g75p0")
+metadata/psx_id = "hero"
+
+[node name="@CollisionShape2D@8" type="CollisionShape2D" parent="Player" unique_id=1292337257]
+shape = SubResource("CircleShape2D_m81rl")
+
+[node name="Shadow" type="Polygon2D" parent="Player" unique_id=1872365105]
+color = Color(0.09411765, 0.16862746, 0.19607843, 1)
+polygon = PackedVector2Array(-7, -1, 7, -1, 7, 4, -7, 4)
+
+[node name="Body" type="Polygon2D" parent="Player" unique_id=5951582]
+color = Color(0.7529412, 0.6745098, 0.44313726, 1)
+polygon = PackedVector2Array(-5, -12, 5, -12, 5, 2, -5, 2)
+
+[node name="Head" type="Polygon2D" parent="Player" unique_id=124177740]
+color = Color(0.8980392, 0.77254903, 0.627451, 1)
+polygon = PackedVector2Array(-4, -17, 4, -17, 4, -10, -4, -10)
+
+[node name="Hair" type="Polygon2D" parent="Player" unique_id=1264282621]
+color = Color(0.39215687, 0.28627452, 0.24705882, 1)
+polygon = PackedVector2Array(-4, -18, 4, -18, 4, -15, -4, -15)
+
+[node name="Scarf" type="Polygon2D" parent="Player" unique_id=1055607891]
+color = Color(0.6666667, 0.32941177, 0.35686275, 1)
+polygon = PackedVector2Array(-5, -11, 5, -11, 5, -8, -5, -8)
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1068041892]
+position = Vector2(160, 174)
+metadata/psx_id = "entry"
+
+[node name="RoomCamera" type="Camera2D" parent="." unique_id=935656825]
+position = Vector2(160, 120)
+metadata/psx_id = "room_camera"
+
+[node name="ArchivePedestal" type="Area2D" parent="." unique_id=920062896]
+position = Vector2(160, 96)
+
+[node name="Pedestal" type="Polygon2D" parent="ArchivePedestal" unique_id=1814382777]
+color = Color(0.6901961, 0.59607846, 0.38039216, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Book" type="Polygon2D" parent="ArchivePedestal" unique_id=1469207223]
+color = Color(0.90588236, 0.84313726, 0.6392157, 1)
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 2, -8, 2)
+
+[node name="@CollisionShape2D@9" type="CollisionShape2D" parent="ArchivePedestal" unique_id=1311037977]
+shape = SubResource("CircleShape2D_w8eer")
+
+[node name="SequenceTrigger" type="Node" parent="ArchivePedestal" unique_id=1806793685]
+script = ExtResource("2_tfgcs")
+sequence = ExtResource("3_1m06l")
+
+[node name="RoomTitle" type="CanvasLayer" parent="." unique_id=1313455137]
+
+[node name="@Label@10" type="Label" parent="RoomTitle" unique_id=761341824]
+offset_left = 9.0
+offset_top = 7.0
+offset_right = 9.0
+offset_bottom = 7.0
+theme_override_colors/font_color = Color(0.9411765, 0.8627451, 0.6431373, 1)
+theme_override_font_sizes/font_size = 11
+text = "THE ARCHIVE / 2D"
+
+[node name="@Label@11" type="Label" parent="RoomTitle" unique_id=1554109751]
+offset_left = 9.0
+offset_top = 210.0
+offset_right = 9.0
+offset_bottom = 210.0
+theme_override_font_sizes/font_size = 9
+text = "WASD / arrows: move
+Enter / Space near the book: interact"

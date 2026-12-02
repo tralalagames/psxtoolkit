@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXRPGCharacter" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_c7my4"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="2_ey3ie"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/skill_power_strike.tres" id="3_n3j48"]
+
+[resource]
+script = ExtResource("1_c7my4")
+id = &"arin"
+title = "Arin"
+role = "Vanguard"
+health = 40
+mana = 6
+attack = 9
+defense = 5
+magic = 4
+skills = Array[ExtResource("2_ey3ie")]([ExtResource("3_n3j48")])
+weapon_id = &"copper_sabre"
+armor_id = &"woven_cloak"
+color = Color(0.4745098, 0.7372549, 0.6509804, 1)

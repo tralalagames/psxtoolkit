@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PSXRPGEncounter" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_k32k6"]
+[ext_resource type="Resource" path="res://examples/tactics/character_guardian.tres" id="2_vlo32"]
+[ext_resource type="Resource" path="res://examples/tactics/enemy_ai.tres" id="3_540j4"]
+[ext_resource type="Resource" path="res://examples/tactics/layout_3.tres" id="4_l4hhj"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_hji7o"]
+[ext_resource type="Resource" path="res://examples/tactics/star_seal.tres" id="6_2jxpo"]
+[ext_resource type="Resource" path="res://examples/tactics/sunblade.tres" id="7_4pbar"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_encounter.gd" id="8_l5yna"]
+
+[resource]
+script = ExtResource("8_l5yna")
+id = &"starwell_warden"
+title = "The Starwell Warden"
+enemies = Array[ExtResource("1_k32k6")]([ExtResource("2_vlo32")])
+enemy_ai = ExtResource("3_540j4")
+layout = ExtResource("4_l4hhj")
+can_escape = false
+experience = 38
+money = 60
+loot = Array[ExtResource("5_hji7o")]([ExtResource("6_2jxpo"), ExtResource("7_4pbar")])
+required_flags = Array[StringName]([&"rpg_trial_clear"])
+victory_flags = Array[StringName]([&"rpg_story_complete"])

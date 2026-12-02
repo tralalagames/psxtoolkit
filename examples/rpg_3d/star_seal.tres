@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_mldl4"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_lmjvm"]
+
+[resource]
+script = ExtResource("2_lmjvm")
+id = &"star_seal"
+display_name = "Starwell Seal"
+description = "The restored Starwell's ancient seal."
+icon = ExtResource("1_mldl4")

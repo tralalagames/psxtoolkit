@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2ild0"]
+albedo_color = Color(0.5176471, 0.6117647, 0.7607843, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7pqcx"]
+size = Vector3(1.2, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wv5i0"]
+albedo_color = Color(0.6141177, 0.68941176, 0.8086275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gb54e"]
+size = Vector3(0.65, 0.3, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1056h"]
+albedo_color = Color(0.9647059, 0.8666667, 0.6156863, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4rc0w"]
+size = Vector3(0.2, 0.2, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_miosr"]
+albedo_color = Color(0.9647059, 0.8666667, 0.6156863, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yentd"]
+size = Vector3(0.2, 0.2, 0.08)
+
+[node name="Visual" type="Node3D" unique_id=2079897095]
+
+[node name="Shell" type="MeshInstance3D" parent="." unique_id=218167755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+material_override = SubResource("StandardMaterial3D_2ild0")
+mesh = SubResource("BoxMesh_7pqcx")
+
+[node name="Crown" type="MeshInstance3D" parent="." unique_id=539451172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = SubResource("StandardMaterial3D_wv5i0")
+mesh = SubResource("BoxMesh_gb54e")
+
+[node name="Eye" type="MeshInstance3D" parent="." unique_id=814249953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.85, 0.52)
+material_override = SubResource("StandardMaterial3D_1056h")
+mesh = SubResource("BoxMesh_4rc0w")
+
+[node name="@MeshInstance3D@71" type="MeshInstance3D" parent="." unique_id=1654003852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.85, 0.52)
+material_override = SubResource("StandardMaterial3D_miosr")
+mesh = SubResource("BoxMesh_yentd")

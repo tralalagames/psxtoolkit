@@ -1,0 +1,145 @@
+{
+  "image": "genre-atlas.png",
+  "columns": 4,
+  "rows": 5,
+  "source": "Built-in image generation; original concept artwork, not screenshots of shipped games",
+  "prompt": "../art-prompt.txt",
+  "genres": [
+    {
+      "id": "adventure",
+      "name": "2D Action-Adventure",
+      "dimension": "2D",
+      "column": 0,
+      "row": 0
+    },
+    {
+      "id": "platformer",
+      "name": "Platformer",
+      "dimension": "2D",
+      "column": 1,
+      "row": 0
+    },
+    {
+      "id": "run_and_gun",
+      "name": "Run and Gun",
+      "dimension": "2D",
+      "column": 2,
+      "row": 0
+    },
+    {
+      "id": "metroidvania",
+      "name": "Metroidvania",
+      "dimension": "2D",
+      "column": 3,
+      "row": 0
+    },
+    {
+      "id": "platformer_3d",
+      "name": "3D Platformer",
+      "dimension": "3D",
+      "column": 0,
+      "row": 1
+    },
+    {
+      "id": "rpg_2d",
+      "name": "2D Turn-Based RPG",
+      "dimension": "2D",
+      "column": 1,
+      "row": 1
+    },
+    {
+      "id": "rpg_3d",
+      "name": "3D Turn-Based RPG",
+      "dimension": "3D",
+      "column": 2,
+      "row": 1
+    },
+    {
+      "id": "survival_horror",
+      "name": "Survival Horror",
+      "dimension": "3D",
+      "column": 3,
+      "row": 1
+    },
+    {
+      "id": "action_3d",
+      "name": "3D Action-Adventure",
+      "dimension": "3D",
+      "column": 0,
+      "row": 2
+    },
+    {
+      "id": "fps",
+      "name": "First-Person Shooter",
+      "dimension": "3D",
+      "column": 1,
+      "row": 2
+    },
+    {
+      "id": "shmup",
+      "name": "Shoot ’em Up",
+      "dimension": "2D",
+      "column": 2,
+      "row": 2
+    },
+    {
+      "id": "brawler",
+      "name": "Beat ’em Up",
+      "dimension": "2D",
+      "column": 3,
+      "row": 2
+    },
+    {
+      "id": "dungeon",
+      "name": "Dungeon Crawler",
+      "dimension": "3D",
+      "column": 0,
+      "row": 3
+    },
+    {
+      "id": "tactics",
+      "name": "3D Tactical RPG",
+      "dimension": "3D",
+      "column": 1,
+      "row": 3
+    },
+    {
+      "id": "rail_shooter_2d",
+      "name": "2D Rail / Light-Gun",
+      "dimension": "2D",
+      "column": 2,
+      "row": 3
+    },
+    {
+      "id": "rail_shooter_3d",
+      "name": "3D Rail / Light-Gun",
+      "dimension": "3D",
+      "column": 3,
+      "row": 3
+    },
+    {
+      "id": "rhythm",
+      "name": "Rhythm Game",
+      "dimension": "2D / 3D",
+      "column": 0,
+      "row": 4
+    }
+  ],
+  "extras": [
+    {
+      "column": 1,
+      "row": 4,
+      "name": "Courtyard preview"
+    },
+    {
+      "column": 2,
+      "row": 4,
+      "name": "Item art samples"
+    },
+    {
+      "column": 3,
+      "row": 4,
+      "name": "Sanctuary preview"
+    }
+  ]
+}

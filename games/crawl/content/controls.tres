@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="PSXSideControls" format=3 uid="uid://c00x4unb2maxk"]
+
+[ext_resource type="Script" uid="uid://di18odhitrf2u" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_nai7l"]
+[ext_resource type="Script" uid="uid://gicncstuei42" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_pomc3"]
+
+[sub_resource type="Resource" id="Resource_yhscf"]
+script = ExtResource("1_nai7l")
+action = &"sh_left"
+title = "Left"
+key = 65
+alternate_key = 4194319
+button = 13
+axis = 0
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_qm3sw"]
+script = ExtResource("1_nai7l")
+action = &"sh_right"
+title = "Right"
+key = 68
+alternate_key = 4194321
+button = 14
+axis = 0
+
+[sub_resource type="Resource" id="Resource_jad5a"]
+script = ExtResource("1_nai7l")
+action = &"sh_up"
+title = "Up"
+key = 87
+alternate_key = 4194320
+button = 11
+axis = 1
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_2kuaw"]
+script = ExtResource("1_nai7l")
+action = &"sh_down"
+title = "Down"
+key = 83
+alternate_key = 4194322
+button = 12
+axis = 1
+
+[sub_resource type="Resource" id="Resource_nisvw"]
+script = ExtResource("1_nai7l")
+action = &"sh_aim"
+title = "Block"
+key = 81
+button = -1
+mouse_button = 2
+axis = 4
+
+[sub_resource type="Resource" id="Resource_omfwu"]
+script = ExtResource("1_nai7l")
+action = &"sh_fire"
+title = "Fire"
+button = -1
+mouse_button = 1
+axis = 5
+
+[sub_resource type="Resource" id="Resource_p240s"]
+script = ExtResource("1_nai7l")
+action = &"sh_look_left"
+title = "Look Left"
+key = 0
+button = -1
+axis = 2
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_q2tqj"]
+script = ExtResource("1_nai7l")
+action = &"sh_look_right"
+title = "Look Right"
+key = 0
+button = -1
+axis = 2
+
+[sub_resource type="Resource" id="Resource_qnuov"]
+script = ExtResource("1_nai7l")
+action = &"sh_look_up"
+title = "Look Up"
+key = 0
+button = -1
+axis = 3
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_yy3ff"]
+script = ExtResource("1_nai7l")
+action = &"sh_look_down"
+title = "Look Down"
+key = 0
+button = -1
+axis = 3
+
+[sub_resource type="Resource" id="Resource_ms422"]
+script = ExtResource("1_nai7l")
+action = &"sh_run"
+title = "Run"
+key = 4194325
+button = 7
+
+[sub_resource type="Resource" id="Resource_fmvrr"]
+script = ExtResource("1_nai7l")
+action = &"sh_interact"
+title = "Interact"
+key = 69
+alternate_key = 4194309
+
+[sub_resource type="Resource" id="Resource_dri2w"]
+script = ExtResource("1_nai7l")
+action = &"sh_item"
+title = "Item"
+key = 76
+button = 1
+
+[sub_resource type="Resource" id="Resource_ktyas"]
+script = ExtResource("1_nai7l")
+action = &"sh_inventory"
+title = "Inventory"
+key = 4194306
+button = 4
+
+[sub_resource type="Resource" id="Resource_ktegi"]
+script = ExtResource("1_nai7l")
+action = &"sh_view"
+title = "View"
+key = 86
+button = -1
+
+[sub_resource type="Resource" id="Resource_lxx43"]
+script = ExtResource("1_nai7l")
+action = &"sh_jump"
+title = "Jump"
+key = 32
+button = 0
+
+[sub_resource type="Resource" id="Resource_1ggbx"]
+script = ExtResource("1_nai7l")
+action = &"sh_pause"
+title = "Pause"
+key = 4194305
+button = 6
+
+[sub_resource type="Resource" id="Resource_68e7h"]
+script = ExtResource("1_nai7l")
+action = &"fps_reload"
+title = "Unused reload action"
+key = 0
+button = -1
+
+[sub_resource type="Resource" id="Resource_alqql"]
+script = ExtResource("1_nai7l")
+action = &"fps_previous"
+title = "Previous spell"
+key = 85
+button = 9
+
+[sub_resource type="Resource" id="Resource_jw61k"]
+script = ExtResource("1_nai7l")
+action = &"fps_next"
+title = "Next spell"
+key = 79
+button = 10
+
+[sub_resource type="Resource" id="Resource_3gkcd"]
+script = ExtResource("1_nai7l")
+action = &"dg_cast"
+title = "Cast equipped spell"
+key = 73
+button = 3
+
+[resource]
+script = ExtResource("2_pomc3")
+bindings = Array[ExtResource("1_nai7l")]([SubResource("Resource_yhscf"), SubResource("Resource_qm3sw"), SubResource("Resource_jad5a"), SubResource("Resource_2kuaw"), SubResource("Resource_nisvw"), SubResource("Resource_omfwu"), SubResource("Resource_p240s"), SubResource("Resource_q2tqj"), SubResource("Resource_qnuov"), SubResource("Resource_yy3ff"), SubResource("Resource_ms422"), SubResource("Resource_fmvrr"), SubResource("Resource_dri2w"), SubResource("Resource_ktyas"), SubResource("Resource_ktegi"), SubResource("Resource_lxx43"), SubResource("Resource_1ggbx"), SubResource("Resource_68e7h"), SubResource("Resource_alqql"), SubResource("Resource_jw61k"), SubResource("Resource_3gkcd")])

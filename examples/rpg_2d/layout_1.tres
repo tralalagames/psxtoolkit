@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXRPGBattleLayout" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_layout.gd" id="1_3l6ge"]
+
+[resource]
+script = ExtResource("1_3l6ge")
+title = "Enemy front"
+formation = 1
+camera_position = Vector3(0, 4, 10)
+camera_focus = Vector3(0, 0.8, -1)
+camera_closeup = 0.4

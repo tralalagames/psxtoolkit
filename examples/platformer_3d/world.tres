@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="PSXStageWorld" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_node.gd" id="1_gkgp0"]
+[ext_resource type="Resource" path="res://examples/platformer_3d/preset.tres" id="2_fcl2q"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_route.gd" id="3_p7rrh"]
+[ext_resource type="Resource" path="res://examples/platformer_3d/save_profile.tres" id="4_4lmu3"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_world.gd" id="5_c4niy"]
+
+[sub_resource type="Resource" id="Resource_3t4uy"]
+script = ExtResource("1_gkgp0")
+id = &"camp"
+title = "Memory camp"
+position_3d = Vector3(-10, 0, 7)
+save_point = true
+
+[sub_resource type="Resource" id="Resource_2y5ad"]
+script = ExtResource("1_gkgp0")
+id = &"windway"
+title = "Windway Ruins"
+position_3d = Vector3(-8, 0, -4)
+scene_path = "res://examples/platformer_3d/windway.tscn"
+
+[sub_resource type="Resource" id="Resource_olllk"]
+script = ExtResource("1_gkgp0")
+id = &"spiral"
+title = "Spiral Observatory"
+position_3d = Vector3(5, 0, -7)
+scene_path = "res://examples/platformer_3d/spiral.tscn"
+required_flags = Array[StringName]([&"world:rail_0098440be0d4:windway:clear"])
+
+[sub_resource type="Resource" id="Resource_5fdpx"]
+script = ExtResource("1_gkgp0")
+id = &"garden"
+title = "Hidden Skygarden"
+position_3d = Vector3(10, 0, 6)
+scene_path = "res://examples/platformer_3d/garden.tscn"
+required_flags = Array[StringName]([&"world:rail_0098440be0d4:windway:secret"])
+
+[sub_resource type="Resource" id="Resource_j4wxu"]
+script = ExtResource("3_p7rrh")
+from = &"camp"
+to = &"windway"
+
+[sub_resource type="Resource" id="Resource_wsipi"]
+script = ExtResource("3_p7rrh")
+from = &"windway"
+to = &"spiral"
+required_flags = Array[StringName]([&"world:rail_0098440be0d4:windway:clear"])
+
+[sub_resource type="Resource" id="Resource_wdj4t"]
+script = ExtResource("3_p7rrh")
+from = &"windway"
+to = &"garden"
+required_flags = Array[StringName]([&"world:rail_0098440be0d4:windway:secret"])
+
+[resource]
+script = ExtResource("5_c4niy")
+title = "Cloudbound Isles"
+id = &"rail_0098440be0d4"
+map_scene = "res://examples/platformer_3d/world_map.tscn"
+save_profile = ExtResource("4_4lmu3")
+rail_preset = ExtResource("2_fcl2q")
+nodes = Array[ExtResource("1_gkgp0")]([SubResource("Resource_3t4uy"), SubResource("Resource_2y5ad"), SubResource("Resource_olllk"), SubResource("Resource_5fdpx")])
+routes = Array[ExtResource("3_p7rrh")]([SubResource("Resource_j4wxu"), SubResource("Resource_wsipi"), SubResource("Resource_wdj4t")])

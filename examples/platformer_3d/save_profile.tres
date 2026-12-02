@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_3jidv"]
+
+[resource]
+script = ExtResource("1_3jidv")
+game_id = "rail_0098440be0d4"
+currency_id = &"sky_coins"
+menu_title = "SKYBOUND MEMORIES"

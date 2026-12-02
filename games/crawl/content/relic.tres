@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://c6ol8p458dsp8"]
+
+[ext_resource type="Texture2D" uid="uid://bdpk26tuvy0ig" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_ao6hs"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="2_o5eer"]
+
+[resource]
+script = ExtResource("2_o5eer")
+id = &"relic"
+display_name = "Dawn relic"
+icon = ExtResource("1_ao6hs")

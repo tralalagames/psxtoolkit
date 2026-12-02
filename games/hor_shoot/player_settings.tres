@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PSXPlayerSettings" format=3 uid="uid://crrsgd13od6jh"]
+
+[ext_resource type="Script" uid="uid://didmjgupf54fv" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_i53qb"]
+[ext_resource type="Script" uid="uid://c0au0s1pswxle" path="res://addons/psx_toolkit/resources/player_settings.gd" id="2_op1lg"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_o1myc"]
+[ext_resource type="Resource" uid="uid://bteoa1wqfqowf" path="res://games/hor_shoot/content/pulse.tres" id="4_3gil1"]
+[ext_resource type="Resource" uid="uid://dc7dajyo6jxwh" path="res://games/hor_shoot/content/bomb.tres" id="5_6jb6q"]
+
+[resource]
+script = ExtResource("2_op1lg")
+genre = "shmup"
+maximum_health = 3
+starting_health = 3
+walk_speed = 130.0
+run_speed = 155.0
+jump_height = 32.4
+gravity = 500.0
+starting_items = Array[ExtResource("3_o1myc")]([ExtResource("4_3gil1"), ExtResource("5_6jb6q")])
+starting_quantities = Array[int]([1, 3])

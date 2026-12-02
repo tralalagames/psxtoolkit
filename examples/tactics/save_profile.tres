@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_nccjv"]
+
+[resource]
+script = ExtResource("1_nccjv")
+game_id = "tactics_403638a1a48d"
+currency_id = &"rpg_gold"
+currency_title = "Gold"
+menu_title = "STARWELL MEMORIES"

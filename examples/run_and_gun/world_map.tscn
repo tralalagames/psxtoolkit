@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/world_map.gd" id="1_fgt6m"]
+[ext_resource type="Resource" path="res://examples/run_and_gun/world.tres" id="2_88uhk"]
+[ext_resource type="PackedScene" path="res://examples/run_and_gun/player.tscn" id="3_wclq1"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/player.gd" id="4_8c43f"]
+[ext_resource type="Resource" path="res://examples/run_and_gun/preset.tres" id="5_3887u"]
+
+[node name="WorldMap" type="Node2D" unique_id=1684323719]
+script = ExtResource("1_fgt6m")
+world = ExtResource("2_88uhk")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=2098905585 node_paths=PackedStringArray("input_source", "movement", "combat", "inventory", "equipment", "health") instance=ExtResource("3_wclq1")]
+collision_layer = 0
+collision_mask = 0
+floor_snap_length = 4.0
+script = ExtResource("4_8c43f")
+preset = ExtResource("5_3887u")
+input_source = NodePath("InputSource")
+movement = NodePath("Movement")
+combat = NodePath("Combat")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+health = NodePath("Health")
+map_mode = true
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1709996503]
+position = Vector2(50, 169)
+metadata/psx_id = "entry"

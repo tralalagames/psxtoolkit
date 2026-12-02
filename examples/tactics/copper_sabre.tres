@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_gear.gd" id="1_hne8w"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/sword.svg" id="2_ytuuq"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_umcsn"]
+
+[sub_resource type="Resource" id="Resource_e4iio"]
+script = ExtResource("1_hne8w")
+attack = 3
+
+[resource]
+script = ExtResource("3_umcsn")
+id = &"copper_sabre"
+display_name = "Copper Sabre"
+description = "ATK +3 / DEF +0
+MAG +0 / SPD +0
+U/O: choose party member."
+icon = ExtResource("2_ytuuq")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_e4iio")

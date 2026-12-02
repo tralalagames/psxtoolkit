@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/coin.svg" id="1_g8e32"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_ty25r"]
+
+[resource]
+script = ExtResource("2_ty25r")
+id = &"coins"
+display_name = "Gold"
+icon = ExtResource("1_g8e32")
+category = 2

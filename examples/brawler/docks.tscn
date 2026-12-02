@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/brawler/stage.gd" id="1_3dy7n"]
+[ext_resource type="Resource" path="res://examples/brawler/brawler_profile.tres" id="2_m10rr"]
+[ext_resource type="PackedScene" path="res://examples/brawler/player.tscn" id="3_xwypn"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/brawler/player.gd" id="4_o0l5n"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/brawler/encounter.gd" id="5_wc0jk"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/brawler/enemy.gd" id="6_s4d1l"]
+[ext_resource type="Resource" path="res://examples/brawler/coins.tres" id="7_xodrg"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/brawler/prop.gd" id="8_jf0wr"]
+[ext_resource type="Resource" path="res://examples/brawler/food.tres" id="9_1iw06"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvmjj"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7mnm"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xajmy"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o72ie"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a4lep"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4q7xy"]
+size = Vector2(16, 8)
+
+[node name="Docks" type="Node2D" unique_id=1998693285]
+script = ExtResource("1_3dy7n")
+profile = ExtResource("2_m10rr")
+next_scene = "res://examples/brawler/foundry.tscn"
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=204212046 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "combat", "visual") instance=ExtResource("3_xwypn")]
+position = Vector2(55, 178)
+collision_layer = 2
+script = ExtResource("4_o0l5n")
+profile = ExtResource("2_m10rr")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+combat = NodePath("Combat")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=577817192]
+position = Vector2(55, 178)
+metadata/psx_id = "entry"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1321396388]
+position = Vector2(213, 120)
+metadata/psx_id = "room_camera"
+
+[node name="Encounter0" type="Node2D" parent="." unique_id=1646139801]
+script = ExtResource("5_wc0jk")
+start_x = 180.0
+clear_flag = &"brawler:docks:arena0"
+
+[node name="Enemy0" type="CharacterBody2D" parent="Encounter0" unique_id=18370325]
+position = Vector2(310, 150)
+collision_layer = 4
+script = ExtResource("6_s4d1l")
+maximum_health = 20
+defeated_flag = &"brawler:docks:0:0"
+reward = ExtResource("7_xodrg")
+
+[node name="@CollisionShape2D@3" type="CollisionShape2D" parent="Encounter0/Enemy0" unique_id=614572966]
+shape = SubResource("RectangleShape2D_dvmjj")
+
+[node name="Enemy1" type="CharacterBody2D" parent="Encounter0" unique_id=2081593781]
+position = Vector2(345, 170)
+collision_layer = 4
+script = ExtResource("6_s4d1l")
+maximum_health = 20
+defeated_flag = &"brawler:docks:0:1"
+reward = ExtResource("7_xodrg")
+
+[node name="@CollisionShape2D@4" type="CollisionShape2D" parent="Encounter0/Enemy1" unique_id=189035519]
+shape = SubResource("RectangleShape2D_m7mnm")
+
+[node name="Enemy2" type="CharacterBody2D" parent="Encounter0" unique_id=1835819730]
+position = Vector2(380, 190)
+collision_layer = 4
+script = ExtResource("6_s4d1l")
+maximum_health = 20
+defeated_flag = &"brawler:docks:0:2"
+reward = ExtResource("7_xodrg")
+
+[node name="@CollisionShape2D@5" type="CollisionShape2D" parent="Encounter0/Enemy2" unique_id=104643076]
+shape = SubResource("RectangleShape2D_xajmy")
+
+[node name="Encounter1" type="Node2D" parent="." unique_id=1500350181]
+script = ExtResource("5_wc0jk")
+start_x = 600.0
+end_x = 890.0
+clear_flag = &"brawler:docks:arena1"
+
+[node name="Enemy0" type="CharacterBody2D" parent="Encounter1" unique_id=1455832629]
+position = Vector2(730, 150)
+collision_layer = 4
+script = ExtResource("6_s4d1l")
+maximum_health = 20
+defeated_flag = &"brawler:docks:1:0"
+reward = ExtResource("7_xodrg")
+
+[node name="@CollisionShape2D@6" type="CollisionShape2D" parent="Encounter1/Enemy0" unique_id=1270752711]
+shape = SubResource("RectangleShape2D_o72ie")
+
+[node name="Enemy1" type="CharacterBody2D" parent="Encounter1" unique_id=460312442]
+position = Vector2(765, 170)
+collision_layer = 4
+script = ExtResource("6_s4d1l")
+maximum_health = 20
+defeated_flag = &"brawler:docks:1:1"
+reward = ExtResource("7_xodrg")
+
+[node name="@CollisionShape2D@7" type="CollisionShape2D" parent="Encounter1/Enemy1" unique_id=2072733734]
+shape = SubResource("RectangleShape2D_a4lep")
+
+[node name="Enemy2" type="CharacterBody2D" parent="Encounter1" unique_id=1926921252]
+position = Vector2(800, 190)
+collision_layer = 4
+script = ExtResource("6_s4d1l")
+maximum_health = 20
+defeated_flag = &"brawler:docks:1:2"
+reward = ExtResource("7_xodrg")
+
+[node name="@CollisionShape2D@8" type="CollisionShape2D" parent="Encounter1/Enemy2" unique_id=899873832]
+shape = SubResource("RectangleShape2D_4q7xy")
+
+[node name="SupplyCrate" type="Node2D" parent="." unique_id=1896924201]
+position = Vector2(125, 175)
+script = ExtResource("8_jf0wr")
+state_key = &"brawler:docks:crate"
+item = ExtResource("9_1iw06")

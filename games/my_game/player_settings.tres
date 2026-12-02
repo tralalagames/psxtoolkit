@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXPlayerSettings" format=3 uid="uid://rrnturjuuxfq"]
+
+[ext_resource type="Script" uid="uid://didmjgupf54fv" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_0gi38"]
+[ext_resource type="Script" uid="uid://c0au0s1pswxle" path="res://addons/psx_toolkit/resources/player_settings.gd" id="2_lgair"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_a27x4"]
+[ext_resource type="Resource" uid="uid://371e347s0kvr" path="res://games/my_game/content/pistol.tres" id="4_ew4ji"]
+[ext_resource type="Resource" uid="uid://bfjkas6oytipv" path="res://games/my_game/content/rounds.tres" id="5_cd177"]
+[ext_resource type="Resource" uid="uid://ork1jvvw7mo5" path="res://games/my_game/content/medkit.tres" id="6_yw0sq"]
+
+[resource]
+script = ExtResource("2_lgair")
+genre = "fps"
+maximum_health = 100
+starting_health = 100
+walk_speed = 4.8
+run_speed = 7.199999999999999
+jump_height = 0.75
+gravity = 24.0
+inventory_capacity = 16
+starting_items = Array[ExtResource("3_a27x4")]([ExtResource("4_ew4ji"), ExtResource("5_cd177"), ExtResource("6_yw0sq")])
+starting_quantities = Array[int]([1, 64, 2])

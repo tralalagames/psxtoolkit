@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/shmup/stage.gd" id="1_a3su1"]
+[ext_resource type="Resource" path="res://examples/shmup/shmup_profile.tres" id="2_od3ep"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/shmup_wave.gd" id="3_mlttp"]
+[ext_resource type="Resource" path="res://examples/shmup/channel_wave_0.tres" id="4_fyplf"]
+[ext_resource type="Resource" path="res://examples/shmup/channel_wave_1.tres" id="5_68eih"]
+[ext_resource type="Resource" path="res://examples/shmup/channel_wave_2.tres" id="6_ofh1o"]
+[ext_resource type="Resource" path="res://examples/shmup/channel_wave_3.tres" id="7_sn8ta"]
+[ext_resource type="Resource" path="res://examples/shmup/score.tres" id="8_menpw"]
+[ext_resource type="Resource" path="res://examples/shmup/power.tres" id="9_5riym"]
+[ext_resource type="PackedScene" path="res://examples/shmup/player.tscn" id="10_7npkc"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/shmup/player.gd" id="11_k5x8x"]
+
+[node name="Channel" type="Node2D" unique_id=604579185]
+script = ExtResource("1_a3su1")
+profile = ExtResource("2_od3ep")
+waves = Array[ExtResource("3_mlttp")]([ExtResource("4_fyplf"), ExtResource("5_68eih"), ExtResource("6_ofh1o"), ExtResource("7_sn8ta")])
+score_item = ExtResource("8_menpw")
+power_item = ExtResource("9_5riym")
+next_scene = "res://examples/shmup/citadel.tscn"
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1552144847 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "visual") instance=ExtResource("10_7npkc")]
+collision_layer = 2
+script = ExtResource("11_k5x8x")
+profile = ExtResource("2_od3ep")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1614418534]
+position = Vector2(55, 120)
+metadata/psx_id = "entry"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1195878767]
+position = Vector2(213, 120)
+metadata/psx_id = "room_camera"

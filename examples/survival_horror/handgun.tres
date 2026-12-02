@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/horror_weapon.gd" id="1_7rbcq"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_2hq6g"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_52iwb"]
+
+[sub_resource type="Resource" id="Resource_ct3g3"]
+script = ExtResource("1_7rbcq")
+damage = 25
+
+[resource]
+script = ExtResource("3_52iwb")
+id = &"handgun"
+display_name = "Service pistol"
+description = "Hold aim, then fire. Uses one pistol round per shot. Switch aim view with V / Y."
+icon = ExtResource("2_2hq6g")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_ct3g3")

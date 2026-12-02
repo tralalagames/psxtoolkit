@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://d2ahjyc5yt40n"]
+
+[ext_resource type="Script" uid="uid://bip2erul0d1ow" path="res://addons/psx_toolkit/primers/action_adventure/player.gd" id="1_kwp4e"]
+[ext_resource type="Script" uid="uid://cyfi04xjlu6d2" path="res://addons/psx_toolkit/primers/action_adventure/player_effects.gd" id="2_bppgx"]
+[ext_resource type="Texture2D" uid="uid://dsmxorhnpt7bn" path="res://addons/psx_toolkit/primers/action_adventure/art/hero.svg" id="3_0k18a"]
+[ext_resource type="Script" uid="uid://cfs1b88vu6vqs" path="res://addons/psx_toolkit/primers/action_adventure/input.gd" id="4_wo7hd"]
+[ext_resource type="Resource" uid="uid://47d3hmht150o" path="res://lost_echoes/content/controls.tres" id="5_42e8h"]
+[ext_resource type="Script" uid="uid://cu23d26qjn80n" path="res://addons/psx_toolkit/primers/action_adventure/movement.gd" id="6_h801n"]
+[ext_resource type="Script" uid="uid://c85l67fdhooqr" path="res://addons/psx_toolkit/primers/action_adventure/combat.gd" id="7_qaoe2"]
+[ext_resource type="Script" uid="uid://cldevp4sdwk67" path="res://addons/psx_toolkit/primers/action_adventure/interaction.gd" id="8_0a8ie"]
+[ext_resource type="Script" uid="uid://6oe036pxs7nk" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="9_2eg15"]
+[ext_resource type="Script" uid="uid://ctqfchglipae7" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="10_txrld"]
+[ext_resource type="Resource" uid="uid://bx5tkedmcvfge" path="res://lost_echoes/content/inventory_layout.tres" id="11_0fsyk"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="12_8k3q0"]
+[ext_resource type="Resource" uid="uid://5xtxrkk01qpa" path="res://lost_echoes/content/sword.tres" id="13_esqwh"]
+[ext_resource type="Resource" uid="uid://cfqme5h6ifa5s" path="res://lost_echoes/content/tunic.tres" id="14_qio85"]
+[ext_resource type="Resource" uid="uid://civcif150riw" path="res://lost_echoes/content/herb.tres" id="15_5375f"]
+[ext_resource type="Resource" uid="uid://37k2682ajtj3" path="res://lost_echoes/content/bow.tres" id="16_i54yj"]
+[ext_resource type="Resource" uid="uid://bl431w1rh8r5e" path="res://lost_echoes/content/spark.tres" id="17_lkkf7"]
+[ext_resource type="Resource" uid="uid://0l46x2htiypt" path="res://lost_echoes/content/arrows.tres" id="18_u827q"]
+[ext_resource type="Resource" uid="uid://djfs7coaidirb" path="res://lost_echoes/content/coins.tres" id="19_ba75o"]
+[ext_resource type="Resource" uid="uid://pisbajmyjo1e" path="res://lost_echoes/content/greatsword.tres" id="20_66r5u"]
+[ext_resource type="Script" uid="uid://b311erommas48" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="21_71k3k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hv1ga"]
+size = Vector2(10, 8)
+
+[node name="Player" type="CharacterBody2D" unique_id=246621547 node_paths=PackedStringArray("input_source", "movement", "combat", "interaction", "equipment", "inventory", "health", "visual")]
+collision_layer = 2
+collision_mask = 13
+motion_mode = 1
+script = ExtResource("1_kwp4e")
+input_source = NodePath("InputSource")
+movement = NodePath("Movement")
+combat = NodePath("Combat")
+interaction = NodePath("Interaction")
+equipment = NodePath("Equipment")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1859907810]
+shape = SubResource("RectangleShape2D_hv1ga")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=1094742127]
+color = Color(0.06, 0.1, 0.15, 0.45)
+polygon = PackedVector2Array(7, 0, 6.0621777, 1.5, 3.5, 2.598076, 4.2861222e-16, 3, -3.5, 2.598076, -6.0621777, 1.5, -7, 3.673819e-16, -6.0621777, -1.5, -3.5, -2.598076, -1.2858367e-15, -3, 3.5, -2.598076, 6.0621777, -1.5)
+
+[node name="Visual" type="Node2D" parent="." unique_id=479086090]
+script = ExtResource("2_bppgx")
+
+[node name="Sprite" type="Sprite2D" parent="Visual" unique_id=139324089]
+texture = ExtResource("3_0k18a")
+offset = Vector2(0, -10)
+
+[node name="InputSource" type="Node" parent="." unique_id=1631982524]
+script = ExtResource("4_wo7hd")
+profile = ExtResource("5_42e8h")
+
+[node name="Movement" type="Node" parent="." unique_id=402529689]
+script = ExtResource("6_h801n")
+
+[node name="Combat" type="Node" parent="." unique_id=1348888795]
+script = ExtResource("7_qaoe2")
+
+[node name="Interaction" type="Node" parent="." unique_id=1597490668]
+script = ExtResource("8_0a8ie")
+
+[node name="Equipment" type="Node" parent="." unique_id=20732513]
+script = ExtResource("9_2eg15")
+
+[node name="Inventory" type="Node" parent="." unique_id=38377344]
+script = ExtResource("10_txrld")
+layout = ExtResource("11_0fsyk")
+starting_items = Array[ExtResource("12_8k3q0")]([ExtResource("13_esqwh"), ExtResource("14_qio85"), ExtResource("15_5375f"), ExtResource("16_i54yj"), ExtResource("17_lkkf7"), ExtResource("18_u827q"), ExtResource("19_ba75o"), ExtResource("20_66r5u")])
+starting_quantities = Array[int]([1, 1, 3, 1, 1, 20, 25, 1])
+
+[node name="Health" type="Node" parent="." unique_id=1337549692]
+script = ExtResource("21_71k3k")

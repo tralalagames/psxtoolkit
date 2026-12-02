@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_gear.gd" id="1_cujtq"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/spark.svg" id="2_5uhch"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_7gdjd"]
+
+[sub_resource type="Resource" id="Resource_owr5u"]
+script = ExtResource("1_cujtq")
+magic = 3
+
+[resource]
+script = ExtResource("3_7gdjd")
+id = &"willow_staff"
+display_name = "Willow Staff"
+description = "ATK +0 / DEF +0
+MAG +3 / SPD +0
+U/O: choose party member."
+icon = ExtResource("2_5uhch")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_owr5u")

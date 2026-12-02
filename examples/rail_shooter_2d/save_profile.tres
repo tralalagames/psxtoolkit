@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_defhq"]
+
+[resource]
+script = ExtResource("1_defhq")
+game_id = "rail_shooter_0013d6ec9e9a"
+currency_id = &"score"
+currency_title = "Score"
+menu_title = "STAGE RECORDS"

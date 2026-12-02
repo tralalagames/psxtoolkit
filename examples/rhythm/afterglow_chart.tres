@@ -1,0 +1,254 @@
+[gd_resource type="Resource" script_class="PSXRhythmChart" format=3]
+
+[ext_resource type="AudioStream" path="res://examples/rhythm/afterglow_audio.tres" id="1_gokye"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rhythm_note.gd" id="2_e08ds"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rhythm_chart.gd" id="3_e26bp"]
+
+[sub_resource type="Resource" id="Resource_6hlec"]
+script = ExtResource("2_e08ds")
+lane = 1
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_f6c61"]
+script = ExtResource("2_e08ds")
+beat = 5.0
+
+[sub_resource type="Resource" id="Resource_qa7nl"]
+script = ExtResource("2_e08ds")
+beat = 6.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_dpd18"]
+script = ExtResource("2_e08ds")
+beat = 6.5
+lane = 1
+
+[sub_resource type="Resource" id="Resource_8rmof"]
+script = ExtResource("2_e08ds")
+beat = 7.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_ur13j"]
+script = ExtResource("2_e08ds")
+beat = 8.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_wd5yc"]
+script = ExtResource("2_e08ds")
+beat = 9.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_fdnyr"]
+script = ExtResource("2_e08ds")
+beat = 10.0
+
+[sub_resource type="Resource" id="Resource_hdu4q"]
+script = ExtResource("2_e08ds")
+beat = 10.5
+lane = 2
+
+[sub_resource type="Resource" id="Resource_q3642"]
+script = ExtResource("2_e08ds")
+beat = 11.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_xlqam"]
+script = ExtResource("2_e08ds")
+beat = 12.0
+lane = 3
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_m1ks0"]
+script = ExtResource("2_e08ds")
+beat = 13.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_3ab36"]
+script = ExtResource("2_e08ds")
+beat = 14.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_o0jfv"]
+script = ExtResource("2_e08ds")
+beat = 14.5
+lane = 3
+
+[sub_resource type="Resource" id="Resource_hir28"]
+script = ExtResource("2_e08ds")
+beat = 15.0
+
+[sub_resource type="Resource" id="Resource_rtkui"]
+script = ExtResource("2_e08ds")
+beat = 16.0
+
+[sub_resource type="Resource" id="Resource_1r5vp"]
+script = ExtResource("2_e08ds")
+beat = 17.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_1d728"]
+script = ExtResource("2_e08ds")
+beat = 18.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_evo2w"]
+script = ExtResource("2_e08ds")
+beat = 18.5
+
+[sub_resource type="Resource" id="Resource_cg2ev"]
+script = ExtResource("2_e08ds")
+beat = 19.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_35021"]
+script = ExtResource("2_e08ds")
+beat = 20.0
+lane = 1
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_ohqx1"]
+script = ExtResource("2_e08ds")
+beat = 21.0
+
+[sub_resource type="Resource" id="Resource_mqc43"]
+script = ExtResource("2_e08ds")
+beat = 22.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_jinxd"]
+script = ExtResource("2_e08ds")
+beat = 22.5
+lane = 1
+
+[sub_resource type="Resource" id="Resource_c6n3e"]
+script = ExtResource("2_e08ds")
+beat = 23.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_dujxk"]
+script = ExtResource("2_e08ds")
+beat = 24.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_v8weq"]
+script = ExtResource("2_e08ds")
+beat = 25.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_nc16i"]
+script = ExtResource("2_e08ds")
+beat = 26.0
+
+[sub_resource type="Resource" id="Resource_7ru71"]
+script = ExtResource("2_e08ds")
+beat = 26.5
+lane = 2
+
+[sub_resource type="Resource" id="Resource_idy03"]
+script = ExtResource("2_e08ds")
+beat = 27.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_io5t4"]
+script = ExtResource("2_e08ds")
+beat = 28.0
+lane = 3
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_c3m6f"]
+script = ExtResource("2_e08ds")
+beat = 29.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_vunyg"]
+script = ExtResource("2_e08ds")
+beat = 30.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_bvgqm"]
+script = ExtResource("2_e08ds")
+beat = 30.5
+lane = 3
+
+[sub_resource type="Resource" id="Resource_ic52g"]
+script = ExtResource("2_e08ds")
+beat = 31.0
+
+[sub_resource type="Resource" id="Resource_e0t3e"]
+script = ExtResource("2_e08ds")
+beat = 32.0
+
+[sub_resource type="Resource" id="Resource_g3s1n"]
+script = ExtResource("2_e08ds")
+beat = 33.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_wxp30"]
+script = ExtResource("2_e08ds")
+beat = 34.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_sdi64"]
+script = ExtResource("2_e08ds")
+beat = 34.5
+
+[sub_resource type="Resource" id="Resource_d56gc"]
+script = ExtResource("2_e08ds")
+beat = 35.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_dmgx4"]
+script = ExtResource("2_e08ds")
+beat = 36.0
+lane = 1
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_guosl"]
+script = ExtResource("2_e08ds")
+beat = 37.0
+
+[sub_resource type="Resource" id="Resource_41obh"]
+script = ExtResource("2_e08ds")
+beat = 38.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_od0ay"]
+script = ExtResource("2_e08ds")
+beat = 38.5
+lane = 1
+
+[sub_resource type="Resource" id="Resource_h6xip"]
+script = ExtResource("2_e08ds")
+beat = 39.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_bdreu"]
+script = ExtResource("2_e08ds")
+beat = 40.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_gagvb"]
+script = ExtResource("2_e08ds")
+beat = 41.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_57yyg"]
+script = ExtResource("2_e08ds")
+beat = 42.0
+
+[sub_resource type="Resource" id="Resource_auas3"]
+script = ExtResource("2_e08ds")
+beat = 42.5
+lane = 2
+
+[sub_resource type="Resource" id="Resource_6yoop"]
+script = ExtResource("2_e08ds")
+beat = 43.0
+lane = 3
+
+[resource]
+script = ExtResource("3_e26bp")
+title = "AFTERGLOW"
+audio = ExtResource("1_gokye")
+bpm = 132.0
+notes = Array[ExtResource("2_e08ds")]([SubResource("Resource_6hlec"), SubResource("Resource_f6c61"), SubResource("Resource_qa7nl"), SubResource("Resource_dpd18"), SubResource("Resource_8rmof"), SubResource("Resource_ur13j"), SubResource("Resource_wd5yc"), SubResource("Resource_fdnyr"), SubResource("Resource_hdu4q"), SubResource("Resource_q3642"), SubResource("Resource_xlqam"), SubResource("Resource_m1ks0"), SubResource("Resource_3ab36"), SubResource("Resource_o0jfv"), SubResource("Resource_hir28"), SubResource("Resource_rtkui"), SubResource("Resource_1r5vp"), SubResource("Resource_1d728"), SubResource("Resource_evo2w"), SubResource("Resource_cg2ev"), SubResource("Resource_35021"), SubResource("Resource_ohqx1"), SubResource("Resource_mqc43"), SubResource("Resource_jinxd"), SubResource("Resource_c6n3e"), SubResource("Resource_dujxk"), SubResource("Resource_v8weq"), SubResource("Resource_nc16i"), SubResource("Resource_7ru71"), SubResource("Resource_idy03"), SubResource("Resource_io5t4"), SubResource("Resource_c3m6f"), SubResource("Resource_vunyg"), SubResource("Resource_bvgqm"), SubResource("Resource_ic52g"), SubResource("Resource_e0t3e"), SubResource("Resource_g3s1n"), SubResource("Resource_wxp30"), SubResource("Resource_sdi64"), SubResource("Resource_d56gc"), SubResource("Resource_dmgx4"), SubResource("Resource_guosl"), SubResource("Resource_41obh"), SubResource("Resource_od0ay"), SubResource("Resource_h6xip"), SubResource("Resource_bdreu"), SubResource("Resource_gagvb"), SubResource("Resource_57yyg"), SubResource("Resource_auas3"), SubResource("Resource_6yoop")])

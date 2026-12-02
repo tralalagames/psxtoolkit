@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://qw3nge3xhlg4"]
+
+[ext_resource type="Script" uid="uid://dym7bw44ix5y0" path="res://addons/psx_toolkit/resources/fps_weapon.gd" id="1_vv77q"]
+[ext_resource type="Texture2D" uid="uid://cs6wp6p2amosv" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_xgh4i"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_y0dai"]
+
+[sub_resource type="Resource" id="Resource_dquhs"]
+script = ExtResource("1_vv77q")
+magazine_size = 24
+reload_seconds = 1.5
+ammunition = &"rounds"
+fire_interval = 0.12
+automatic = true
+damage = 16
+
+[resource]
+script = ExtResource("3_y0dai")
+id = &"rifle"
+display_name = "Pulse rifle"
+description = "Reload from shared rounds. Equip in the inventory or cycle owned weapons."
+icon = ExtResource("2_xgh4i")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_dquhs")

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/shmup/player.gd" id="1_uav7x"]
+[ext_resource type="Resource" path="res://examples/shmup/shmup_profile.tres" id="2_a8wen"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_xqr1g"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="4_x8shk"]
+[ext_resource type="Resource" path="res://examples/shmup/inventory_layout.tres" id="5_qit4i"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_caojw"]
+[ext_resource type="Resource" path="res://examples/shmup/pulse.tres" id="7_q6aar"]
+[ext_resource type="Resource" path="res://examples/shmup/bomb.tres" id="8_otdcl"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="9_f0h33"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="10_bq31n"]
+[ext_resource type="Resource" path="res://examples/shmup/controls.tres" id="11_jnwfm"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1552144847 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "visual")]
+collision_layer = 2
+script = ExtResource("1_uav7x")
+profile = ExtResource("2_a8wen")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Health" type="Node" parent="." unique_id=495526563]
+script = ExtResource("3_xqr1g")
+
+[node name="Inventory" type="Node" parent="." unique_id=375503312]
+script = ExtResource("4_x8shk")
+show_inventory = false
+layout = ExtResource("5_qit4i")
+starting_items = Array[ExtResource("6_caojw")]([ExtResource("7_q6aar"), ExtResource("8_otdcl")])
+starting_quantities = Array[int]([1, 3])
+starter_grant_key = &"shmup:starter:shmup_0f60d1571b1e"
+
+[node name="Equipment" type="Node" parent="." unique_id=640418746]
+script = ExtResource("9_f0h33")
+
+[node name="InputSource" type="Node" parent="." unique_id=1037183578]
+script = ExtResource("10_bq31n")
+profile = ExtResource("11_jnwfm")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1710082864]

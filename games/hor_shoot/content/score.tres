@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://dgv3k3ih3h8o4"]
+
+[ext_resource type="Texture2D" uid="uid://6dxm75c4jn8m" path="res://addons/psx_toolkit/primers/action_adventure/art/coin.svg" id="1_bv6u8"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="2_8gpap"]
+
+[resource]
+script = ExtResource("2_8gpap")
+id = &"score"
+display_name = "Score"
+icon = ExtResource("1_bv6u8")
+category = 2

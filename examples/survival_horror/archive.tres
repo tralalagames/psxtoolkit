@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_au0y0"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_p10j0"]
+
+[resource]
+script = ExtResource("2_p10j0")
+id = &"archive"
+display_name = "Research archive"
+description = "The ward's missing research. The specimen has been contained."
+icon = ExtResource("1_au0y0")

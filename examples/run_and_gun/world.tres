@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="PSXStageWorld" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_node.gd" id="1_yhwev"]
+[ext_resource type="Resource" path="res://examples/run_and_gun/preset.tres" id="2_0w8v7"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_route.gd" id="3_aaccq"]
+[ext_resource type="Resource" path="res://examples/run_and_gun/save_profile.tres" id="4_jp1d2"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_world.gd" id="5_me6c8"]
+
+[sub_resource type="Resource" id="Resource_gejkk"]
+script = ExtResource("1_yhwev")
+id = &"camp"
+title = "Trail camp / Save"
+position = Vector2(50, 174)
+save_point = true
+
+[sub_resource type="Resource" id="Resource_upytf"]
+script = ExtResource("1_yhwev")
+id = &"meadow"
+title = "Copper Crossing"
+position = Vector2(140, 174)
+scene_path = "res://examples/run_and_gun/meadow.tscn"
+
+[sub_resource type="Resource" id="Resource_ercis"]
+script = ExtResource("1_yhwev")
+id = &"ridge"
+title = "Relay Ridge"
+position = Vector2(242, 139)
+scene_path = "res://examples/run_and_gun/ridge.tscn"
+required_flags = Array[StringName]([&"world:side_87880ae28bd2:meadow:clear"])
+
+[sub_resource type="Resource" id="Resource_ihajh"]
+script = ExtResource("1_yhwev")
+id = &"tower"
+title = "Foundry Gate"
+position = Vector2(351, 98)
+scene_path = "res://examples/run_and_gun/tower.tscn"
+required_flags = Array[StringName]([&"world:side_87880ae28bd2:ridge:clear"])
+
+[sub_resource type="Resource" id="Resource_y1xki"]
+script = ExtResource("1_yhwev")
+id = &"grove"
+title = "Supply Cache"
+position = Vector2(155, 77)
+scene_path = "res://examples/run_and_gun/grove.tscn"
+required_flags = Array[StringName]([&"world:side_87880ae28bd2:meadow:secret"])
+
+[sub_resource type="Resource" id="Resource_hgbq5"]
+script = ExtResource("3_aaccq")
+from = &"camp"
+to = &"meadow"
+
+[sub_resource type="Resource" id="Resource_0ba40"]
+script = ExtResource("3_aaccq")
+from = &"meadow"
+to = &"ridge"
+required_flags = Array[StringName]([&"world:side_87880ae28bd2:meadow:clear"])
+
+[sub_resource type="Resource" id="Resource_f16r0"]
+script = ExtResource("3_aaccq")
+from = &"ridge"
+to = &"tower"
+required_flags = Array[StringName]([&"world:side_87880ae28bd2:ridge:clear"])
+
+[sub_resource type="Resource" id="Resource_poori"]
+script = ExtResource("3_aaccq")
+from = &"meadow"
+to = &"grove"
+required_flags = Array[StringName]([&"world:side_87880ae28bd2:meadow:secret"])
+hidden_until_unlocked = true
+
+[resource]
+script = ExtResource("5_me6c8")
+title = "Copperline Patrol"
+id = &"side_87880ae28bd2"
+map_scene = "res://examples/run_and_gun/world_map.tscn"
+save_profile = ExtResource("4_jp1d2")
+preset = ExtResource("2_0w8v7")
+nodes = Array[ExtResource("1_yhwev")]([SubResource("Resource_gejkk"), SubResource("Resource_upytf"), SubResource("Resource_ercis"), SubResource("Resource_ihajh"), SubResource("Resource_y1xki")])
+routes = Array[ExtResource("3_aaccq")]([SubResource("Resource_hgbq5"), SubResource("Resource_0ba40"), SubResource("Resource_f16r0"), SubResource("Resource_poori")])

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://37k2682ajtj3"]
+
+[ext_resource type="Script" uid="uid://dex8iccb86cbd" path="res://addons/psx_toolkit/primers/action_adventure/projectile_action.gd" id="1_d7fsp"]
+[ext_resource type="Texture2D" uid="uid://cs6wp6p2amosv" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_x8o0h"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_rop8a"]
+
+[sub_resource type="Resource" id="Resource_va6fv"]
+script = ExtResource("1_d7fsp")
+cost_item_id = &"arrows"
+tint = Color(0.9019608, 0.827451, 0.6039216, 1)
+item_id = &"bow"
+title = "Bow"
+
+[resource]
+script = ExtResource("3_rop8a")
+id = &"bow"
+display_name = "Bow"
+description = "Uses one arrow per shot."
+icon = ExtResource("2_x8o0h")
+category = 3
+equipment_kind = 3
+behavior = SubResource("Resource_va6fv")

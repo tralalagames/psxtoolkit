@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="PSXSideControls" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_wrbed"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_erdoo"]
+
+[sub_resource type="Resource" id="Resource_7yafd"]
+resource_name = "Left"
+script = ExtResource("1_wrbed")
+action = &"pf_left"
+title = "Left"
+key = 65
+alternate_key = 4194319
+button = 13
+axis = 0
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_oqaxv"]
+resource_name = "Right"
+script = ExtResource("1_wrbed")
+action = &"pf_right"
+title = "Right"
+key = 68
+alternate_key = 4194321
+button = 14
+axis = 0
+
+[sub_resource type="Resource" id="Resource_xenk0"]
+resource_name = "Up"
+script = ExtResource("1_wrbed")
+action = &"pf_up"
+title = "Up"
+key = 87
+alternate_key = 4194320
+button = 11
+axis = 1
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_t1gap"]
+resource_name = "Down"
+script = ExtResource("1_wrbed")
+action = &"pf_down"
+title = "Down"
+key = 83
+alternate_key = 4194322
+button = 12
+axis = 1
+
+[sub_resource type="Resource" id="Resource_8wp48"]
+resource_name = "Run"
+script = ExtResource("1_wrbed")
+action = &"pf_run"
+title = "Focus movement"
+key = 4194325
+button = -1
+axis = 5
+
+[sub_resource type="Resource" id="Resource_nyo0t"]
+resource_name = "Attack"
+script = ExtResource("1_wrbed")
+action = &"pf_attack"
+title = "Attack"
+
+[sub_resource type="Resource" id="Resource_te1wn"]
+resource_name = "Ability"
+script = ExtResource("1_wrbed")
+action = &"pf_ability"
+title = "Bomb"
+key = 73
+button = 3
+
+[sub_resource type="Resource" id="Resource_k1rpf"]
+resource_name = "Item"
+script = ExtResource("1_wrbed")
+action = &"pf_item"
+title = "Item"
+key = 76
+button = 1
+
+[sub_resource type="Resource" id="Resource_sqei2"]
+resource_name = "Inventory"
+script = ExtResource("1_wrbed")
+action = &"pf_inventory"
+title = "Inventory"
+key = 4194306
+button = 4
+
+[sub_resource type="Resource" id="Resource_4h1kl"]
+resource_name = "Interact"
+script = ExtResource("1_wrbed")
+action = &"pf_interact"
+title = "Interact"
+key = 69
+alternate_key = 4194309
+button = 9
+
+[sub_resource type="Resource" id="Resource_krpb0"]
+script = ExtResource("1_wrbed")
+action = &"pf_pause"
+title = "Pause"
+key = 4194305
+button = 6
+
+[resource]
+script = ExtResource("2_erdoo")
+bindings = Array[ExtResource("1_wrbed")]([SubResource("Resource_7yafd"), SubResource("Resource_oqaxv"), SubResource("Resource_xenk0"), SubResource("Resource_t1gap"), SubResource("Resource_8wp48"), SubResource("Resource_nyo0t"), SubResource("Resource_te1wn"), SubResource("Resource_k1rpf"), SubResource("Resource_sqei2"), SubResource("Resource_4h1kl"), SubResource("Resource_krpb0")])

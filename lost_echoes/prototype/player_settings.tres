@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXPlayerSettings" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_tqlf8"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/player_settings.gd" id="2_h17f5"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_opimm"]
+[ext_resource type="Resource" path="res://lost_echoes/prototype/items/wayfarer_sword.tres" id="4_hp5y3"]
+[ext_resource type="Resource" path="res://lost_echoes/prototype/items/moonleaf.tres" id="5_a8crd"]
+
+[resource]
+script = ExtResource("2_h17f5")
+genre = "action_3d"
+maximum_health = 12
+starting_health = 12
+walk_speed = 2.8
+run_speed = 8.8
+jump_height = 0.75
+gravity = 18.0
+inventory_capacity = 24
+starting_items = Array[ExtResource("3_opimm")]([ExtResource("4_hp5y3"), ExtResource("5_a8crd")])
+starting_quantities = Array[int]([1, 3])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXRPGBattleLayout" format=3]
+
+[ext_resource type="PackedScene" path="res://examples/tactics/battle_arena.tscn" id="1_w4kd6"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_layout.gd" id="2_yxl8i"]
+
+[resource]
+script = ExtResource("2_yxl8i")
+use_3d = true
+camera_position = Vector3(5, 6, 12)
+camera_closeup = 0.4
+arena_scene = ExtResource("1_w4kd6")

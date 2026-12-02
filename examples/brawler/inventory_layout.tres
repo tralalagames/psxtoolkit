@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="PSXInventoryLayout" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/inventory_layout.gd" id="1_5cf0v"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/inventory_section.gd" id="2_vheqf"]
+
+[sub_resource type="Resource" id="Resource_rjoda"]
+script = ExtResource("2_vheqf")
+title = "BAG"
+filter = 0
+slot_count = 32
+columns = 8
+cell_size = 26
+
+[sub_resource type="Resource" id="Resource_5466c"]
+script = ExtResource("2_vheqf")
+title = "SELECTED"
+kind = 1
+position = Vector2i(252, 24)
+panel_size = Vector2i(166, 155)
+
+[sub_resource type="Resource" id="Resource_gxeqq"]
+script = ExtResource("2_vheqf")
+title = "EQUIPPED"
+kind = 2
+filter = 0
+position = Vector2i(8, 175)
+slot_count = 4
+columns = 4
+cell_size = 26
+
+[sub_resource type="Resource" id="Resource_2obo1"]
+script = ExtResource("2_vheqf")
+title = "COINS"
+kind = 3
+position = Vector2i(252, 190)
+panel_size = Vector2i(166, 22)
+
+[resource]
+script = ExtResource("1_5cf0v")
+title = "FIELD PACK"
+sections = Array[ExtResource("2_vheqf")]([SubResource("Resource_rjoda"), SubResource("Resource_5466c"), SubResource("Resource_gxeqq"), SubResource("Resource_2obo1")])

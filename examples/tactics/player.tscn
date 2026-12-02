@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/tactics/player.gd" id="1_roq5a"]
+[ext_resource type="Resource" path="res://examples/tactics/tactics_profile.tres" id="2_dy8nj"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/party.gd" id="3_r34ph"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="4_bah0q"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/inventory.gd" id="5_n4225"]
+[ext_resource type="Resource" path="res://examples/tactics/inventory_layout.tres" id="6_q8wyg"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="7_8usp8"]
+[ext_resource type="Resource" path="res://examples/tactics/rpg_gold.tres" id="8_8kdy1"]
+[ext_resource type="Resource" path="res://examples/tactics/tonic.tres" id="9_aj5ny"]
+[ext_resource type="Resource" path="res://examples/tactics/ether.tres" id="10_ixa62"]
+[ext_resource type="Resource" path="res://examples/tactics/revival_seed.tres" id="11_rjpjn"]
+[ext_resource type="Resource" path="res://examples/tactics/copper_sabre.tres" id="12_kn1ax"]
+[ext_resource type="Resource" path="res://examples/tactics/willow_staff.tres" id="13_sffwy"]
+[ext_resource type="Resource" path="res://examples/tactics/ranger_bow.tres" id="14_f867m"]
+[ext_resource type="Resource" path="res://examples/tactics/woven_cloak.tres" id="15_s5bb2"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="16_hcef5"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="17_tlq8v"]
+[ext_resource type="Resource" path="res://examples/tactics/controls.tres" id="18_lfi57"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/explorer.gd" id="19_3hrvw"]
+[ext_resource type="PackedScene" path="res://examples/tactics/model_arin.tscn" id="20_2qumw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r34ph"]
+size = Vector3(0.6, 1.7, 0.6)
+
+[node name="Player" type="CharacterBody3D" unique_id=1736641478 node_paths=PackedStringArray("party", "inventory", "health", "equipment", "input_source", "explorer", "visual")]
+collision_layer = 2
+floor_snap_length = 0.2
+safe_margin = 0.02
+script = ExtResource("1_roq5a")
+profile = ExtResource("2_dy8nj")
+party = NodePath("Party")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+explorer = NodePath("Explorer")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Party" type="Node" parent="." unique_id=584132477]
+script = ExtResource("3_r34ph")
+profile = ExtResource("2_dy8nj")
+
+[node name="Health" type="Node" parent="." unique_id=1477019201]
+script = ExtResource("4_bah0q")
+
+[node name="Inventory" type="Node" parent="." unique_id=735343872]
+script = ExtResource("5_n4225")
+layout = ExtResource("6_q8wyg")
+starting_items = Array[ExtResource("7_8usp8")]([ExtResource("8_8kdy1"), ExtResource("9_aj5ny"), ExtResource("10_ixa62"), ExtResource("11_rjpjn"), ExtResource("12_kn1ax"), ExtResource("13_sffwy"), ExtResource("14_f867m"), ExtResource("15_s5bb2")])
+starting_quantities = Array[int]([25, 5, 3, 2, 1, 1, 1, 3])
+starter_grant_key = &"rpg:starter:tactics_403638a1a48d"
+
+[node name="Equipment" type="Node" parent="." unique_id=878409116]
+script = ExtResource("16_hcef5")
+
+[node name="InputSource" type="Node" parent="." unique_id=482945507]
+script = ExtResource("17_tlq8v")
+profile = ExtResource("18_lfi57")
+
+[node name="Explorer" type="Node" parent="." unique_id=357966266]
+script = ExtResource("19_3hrvw")
+
+[node name="@CollisionShape3D@71" type="CollisionShape3D" parent="." unique_id=436644624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape3D_r34ph")
+
+[node name="Visual" type="Node3D" parent="." unique_id=53503307 instance=ExtResource("20_2qumw")]
+visible = false

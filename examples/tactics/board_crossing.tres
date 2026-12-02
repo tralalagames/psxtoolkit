@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PSXTacticsBoard" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_a8rue"]
+[ext_resource type="Resource" path="res://examples/tactics/character_bramble.tres" id="2_dyc41"]
+[ext_resource type="Resource" path="res://examples/tactics/character_kite.tres" id="3_eg0lc"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/tactics_board.gd" id="4_wdrul"]
+
+[resource]
+script = ExtResource("4_wdrul")
+elevations = Array[int]([0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1])
+blocked = Array[Vector2i]([Vector2i(3, 2), Vector2i(3, 3), Vector2i(3, 4)])
+enemies = Array[ExtResource("1_a8rue")]([ExtResource("2_dyc41"), ExtResource("3_eg0lc"), ExtResource("2_dyc41")])
+enemy_cells = Array[Vector2i]([Vector2i(5, 1), Vector2i(6, 3), Vector2i(6, 5)])

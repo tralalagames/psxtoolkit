@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/session/player.gd" id="1_7bpyf"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_3d/rail_shooter_profile.tres" id="2_1ioha"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_hpequ"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="4_b4rn8"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_3d/inventory_layout.tres" id="5_gquhm"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_chw5j"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_3d/stage_pass.tres" id="7_gp5y5"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="8_t4q7q"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="9_mcmu0"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_3d/controls.tres" id="10_8vvye"]
+
+[node name="Player" type="Node3D" unique_id=1033462450 node_paths=PackedStringArray("health", "inventory", "equipment", "input_source")]
+script = ExtResource("1_7bpyf")
+profile = ExtResource("2_1ioha")
+health = NodePath("Health")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+metadata/psx_id = "hero"
+
+[node name="Health" type="Node" parent="." unique_id=1590212073]
+script = ExtResource("3_hpequ")
+
+[node name="Inventory" type="Node" parent="." unique_id=2096972438]
+script = ExtResource("4_b4rn8")
+show_inventory = false
+layout = ExtResource("5_gquhm")
+starting_items = Array[ExtResource("6_chw5j")]([ExtResource("7_gp5y5")])
+starting_quantities = Array[int]([1])
+starter_grant_key = &"session:rail_shooter_d36e5f6ff2ea"
+
+[node name="Equipment" type="Node" parent="." unique_id=1555986584]
+script = ExtResource("8_t4q7q")
+
+[node name="InputSource" type="Node" parent="." unique_id=1106010573]
+script = ExtResource("9_mcmu0")
+profile = ExtResource("10_8vvye")

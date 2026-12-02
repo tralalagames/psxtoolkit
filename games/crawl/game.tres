@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PSXGameDefinition" format=3 uid="uid://bjuap4e50u5sd"]
+
+[ext_resource type="Resource" uid="uid://hi3xusuk26u6" path="res://games/crawl/player_settings.tres" id="1_mfd00"]
+[ext_resource type="Script" uid="uid://cisjqqgl01j1v" path="res://addons/psx_toolkit/resources/game_definition.gd" id="2_vcpcu"]
+
+[resource]
+script = ExtResource("2_vcpcu")
+title = "My Game"
+genre = "dungeon"
+folder = "res://games/crawl"
+content_folder = "res://games/crawl/content"
+entry_scene = "res://games/crawl/content/vestibule.tscn"
+player_settings = ExtResource("1_mfd00")
+options = {
+"camera": 0,
+"examples": true,
+"formation": 0,
+"inventory": true
+}

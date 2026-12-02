@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_ahfui"]
+
+[resource]
+script = ExtResource("1_ahfui")
+game_id = "lost_echoes_courtyard_v1"
+currency_id = &"le_relics"
+currency_title = "Relics"
+menu_title = "REMEMBER THIS MOMENT"

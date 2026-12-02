@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://bteoa1wqfqowf"]
+
+[ext_resource type="Script" uid="uid://csw4vv06bx24b" path="res://addons/psx_toolkit/resources/side_weapon.gd" id="1_t4i06"]
+[ext_resource type="Texture2D" uid="uid://cs6wp6p2amosv" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_vem4x"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_dkwy8"]
+
+[sub_resource type="Resource" id="Resource_w4nv2"]
+script = ExtResource("1_t4i06")
+mode = 1
+cooldown = 0.12
+
+[resource]
+script = ExtResource("3_dkwy8")
+id = &"pulse"
+display_name = "Pulse cannon"
+icon = ExtResource("2_vem4x")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_w4nv2")

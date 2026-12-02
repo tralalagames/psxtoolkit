@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/heal_action.gd" id="1_8lum7"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/herb.svg" id="2_7wpqi"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_2y6d1"]
+
+[sub_resource type="Resource" id="Resource_mphu0"]
+script = ExtResource("1_8lum7")
+
+[resource]
+script = ExtResource("3_2y6d1")
+id = &"herb"
+display_name = "Healing Herb"
+description = "Restores 4 health. Equip to the Item slot."
+icon = ExtResource("2_7wpqi")
+category = 1
+behavior = SubResource("Resource_mphu0")

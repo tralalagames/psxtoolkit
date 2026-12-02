@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PSXPlayerSettings" format=3 uid="uid://hi3xusuk26u6"]
+
+[ext_resource type="Script" uid="uid://didmjgupf54fv" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_y0ori"]
+[ext_resource type="Script" uid="uid://c0au0s1pswxle" path="res://addons/psx_toolkit/resources/player_settings.gd" id="2_0e4yf"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_jm2sb"]
+[ext_resource type="Resource" uid="uid://bgdcaunv5g43p" path="res://games/crawl/content/blade.tres" id="4_tjy6q"]
+[ext_resource type="Resource" uid="uid://d2b8u50kh4kd0" path="res://games/crawl/content/tonic.tres" id="5_7yf5q"]
+[ext_resource type="Resource" uid="uid://bfsxkefof13bn" path="res://games/crawl/content/ether.tres" id="6_tjtsj"]
+[ext_resource type="Resource" uid="uid://hh1g2n4lfo7m" path="res://games/crawl/content/ember.tres" id="7_qrw6i"]
+[ext_resource type="Resource" uid="uid://dsrb3ogf718h4" path="res://games/crawl/content/coins.tres" id="8_tkf3r"]
+
+[resource]
+script = ExtResource("2_0e4yf")
+genre = "dungeon"
+maximum_health = 80
+starting_health = 80
+walk_speed = 3.1
+run_speed = 4.34
+jump_height = 0.5208333333333334
+gravity = 24.0
+inventory_capacity = 24
+field_of_view = 75.0
+starting_items = Array[ExtResource("3_jm2sb")]([ExtResource("4_tjy6q"), ExtResource("5_7yf5q"), ExtResource("6_tjtsj"), ExtResource("7_qrw6i"), ExtResource("8_tkf3r")])
+starting_quantities = Array[int]([1, 2, 2, 1, 10])

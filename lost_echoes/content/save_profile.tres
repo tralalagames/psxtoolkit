@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3 uid="uid://bhvtbgf482sv0"]
+
+[ext_resource type="Script" uid="uid://dac8frvim86pv" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_fdoko"]
+
+[resource]
+script = ExtResource("1_fdoko")
+game_id = "adventure_ac3d404cae65"

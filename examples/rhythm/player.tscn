@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/session/player.gd" id="1_g8k2u"]
+[ext_resource type="Resource" path="res://examples/rhythm/rhythm_profile.tres" id="2_apydw"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_155i0"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="4_v1t53"]
+[ext_resource type="Resource" path="res://examples/rhythm/inventory_layout.tres" id="5_j1dcx"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_28q74"]
+[ext_resource type="Resource" path="res://examples/rhythm/stage_pass.tres" id="7_47727"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="8_qj8fa"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="9_mtfbj"]
+[ext_resource type="Resource" path="res://examples/rhythm/controls.tres" id="10_838hi"]
+
+[node name="Player" type="Node2D" unique_id=1761340540 node_paths=PackedStringArray("health", "inventory", "equipment", "input_source")]
+script = ExtResource("1_g8k2u")
+profile = ExtResource("2_apydw")
+health = NodePath("Health")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+metadata/psx_id = "hero"
+
+[node name="Health" type="Node" parent="." unique_id=1006812975]
+script = ExtResource("3_155i0")
+
+[node name="Inventory" type="Node" parent="." unique_id=1492574373]
+script = ExtResource("4_v1t53")
+show_inventory = false
+layout = ExtResource("5_j1dcx")
+starting_items = Array[ExtResource("6_28q74")]([ExtResource("7_47727")])
+starting_quantities = Array[int]([1])
+starter_grant_key = &"session:rhythm_8864777a640e"
+
+[node name="Equipment" type="Node" parent="." unique_id=1458597218]
+script = ExtResource("8_qj8fa")
+
+[node name="InputSource" type="Node" parent="." unique_id=1978658706]
+script = ExtResource("9_mtfbj")
+profile = ExtResource("10_838hi")

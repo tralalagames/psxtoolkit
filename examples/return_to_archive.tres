@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PSXSequence" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/sequence.gd" id="1_kmsv7"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/segment.gd" id="2_0kvia"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/step.gd" id="3_cikm3"]
+
+[sub_resource type="Resource" id="Resource_atsp2"]
+script = ExtResource("3_cikm3")
+kind = 4
+duration = 0.5
+room_path = "res://examples/adventure_room.tscn"
+spawn_id = &"entry"
+
+[sub_resource type="Resource" id="Resource_st5ka"]
+script = ExtResource("3_cikm3")
+kind = 1
+text = "Back in the archive. Story flags survive room changes; room geometry is rebuilt."
+
+[resource]
+script = ExtResource("1_kmsv7")
+title = "Return to the archive"
+steps = Array[ExtResource("3_cikm3")]([SubResource("Resource_atsp2"), SubResource("Resource_st5ka")])

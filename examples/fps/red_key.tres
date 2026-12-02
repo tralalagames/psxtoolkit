@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_jinr3"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_0u3yu"]
+
+[resource]
+script = ExtResource("2_0u3yu")
+id = &"red_key"
+display_name = "Red access card"
+description = "Opens the reactor access door."
+icon = ExtResource("1_jinr3")

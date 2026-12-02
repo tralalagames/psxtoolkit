@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="PSXSideControls" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_nou7o"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_vb06f"]
+
+[sub_resource type="Resource" id="Resource_nx8ur"]
+script = ExtResource("1_nou7o")
+action = &"sh_left"
+title = "Left"
+key = 65
+alternate_key = 4194319
+button = 13
+axis = 0
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_lf5rs"]
+script = ExtResource("1_nou7o")
+action = &"sh_right"
+title = "Right"
+key = 68
+alternate_key = 4194321
+button = 14
+axis = 0
+
+[sub_resource type="Resource" id="Resource_6aed0"]
+script = ExtResource("1_nou7o")
+action = &"sh_up"
+title = "Up"
+key = 87
+alternate_key = 4194320
+button = 11
+axis = 1
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_g53a8"]
+script = ExtResource("1_nou7o")
+action = &"sh_down"
+title = "Down"
+key = 83
+alternate_key = 4194322
+button = 12
+axis = 1
+
+[sub_resource type="Resource" id="Resource_lsuke"]
+script = ExtResource("1_nou7o")
+action = &"sh_aim"
+title = "Block"
+key = 81
+button = -1
+mouse_button = 2
+axis = 4
+
+[sub_resource type="Resource" id="Resource_jmtny"]
+script = ExtResource("1_nou7o")
+action = &"sh_fire"
+title = "Fire"
+button = -1
+mouse_button = 1
+axis = 5
+
+[sub_resource type="Resource" id="Resource_xmea5"]
+script = ExtResource("1_nou7o")
+action = &"sh_look_left"
+title = "Look Left"
+key = 0
+button = -1
+axis = 2
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_jm7hk"]
+script = ExtResource("1_nou7o")
+action = &"sh_look_right"
+title = "Look Right"
+key = 0
+button = -1
+axis = 2
+
+[sub_resource type="Resource" id="Resource_2w5vc"]
+script = ExtResource("1_nou7o")
+action = &"sh_look_up"
+title = "Look Up"
+key = 0
+button = -1
+axis = 3
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_sshxs"]
+script = ExtResource("1_nou7o")
+action = &"sh_look_down"
+title = "Look Down"
+key = 0
+button = -1
+axis = 3
+
+[sub_resource type="Resource" id="Resource_yso6i"]
+script = ExtResource("1_nou7o")
+action = &"sh_run"
+title = "Run"
+key = 4194325
+button = 7
+
+[sub_resource type="Resource" id="Resource_574f6"]
+script = ExtResource("1_nou7o")
+action = &"sh_interact"
+title = "Interact"
+key = 69
+alternate_key = 4194309
+
+[sub_resource type="Resource" id="Resource_wlfm6"]
+script = ExtResource("1_nou7o")
+action = &"sh_item"
+title = "Item"
+key = 76
+button = 1
+
+[sub_resource type="Resource" id="Resource_78noe"]
+script = ExtResource("1_nou7o")
+action = &"sh_inventory"
+title = "Inventory"
+key = 4194306
+button = 4
+
+[sub_resource type="Resource" id="Resource_vuvl6"]
+script = ExtResource("1_nou7o")
+action = &"sh_view"
+title = "View"
+key = 86
+button = -1
+
+[sub_resource type="Resource" id="Resource_kncp4"]
+script = ExtResource("1_nou7o")
+action = &"sh_jump"
+title = "Jump"
+key = 32
+button = 0
+
+[sub_resource type="Resource" id="Resource_q5jrm"]
+script = ExtResource("1_nou7o")
+action = &"sh_pause"
+title = "Pause"
+key = 4194305
+button = 6
+
+[sub_resource type="Resource" id="Resource_m5si6"]
+script = ExtResource("1_nou7o")
+action = &"fps_reload"
+title = "Unused reload action"
+key = 0
+button = -1
+
+[sub_resource type="Resource" id="Resource_olvtu"]
+script = ExtResource("1_nou7o")
+action = &"fps_previous"
+title = "Previous spell"
+key = 85
+button = 9
+
+[sub_resource type="Resource" id="Resource_5o314"]
+script = ExtResource("1_nou7o")
+action = &"fps_next"
+title = "Next spell"
+key = 79
+button = 10
+
+[sub_resource type="Resource" id="Resource_1plim"]
+script = ExtResource("1_nou7o")
+action = &"dg_cast"
+title = "Cast equipped spell"
+key = 73
+button = 3
+
+[resource]
+script = ExtResource("2_vb06f")
+bindings = Array[ExtResource("1_nou7o")]([SubResource("Resource_nx8ur"), SubResource("Resource_lf5rs"), SubResource("Resource_6aed0"), SubResource("Resource_g53a8"), SubResource("Resource_lsuke"), SubResource("Resource_jmtny"), SubResource("Resource_xmea5"), SubResource("Resource_jm7hk"), SubResource("Resource_2w5vc"), SubResource("Resource_sshxs"), SubResource("Resource_yso6i"), SubResource("Resource_574f6"), SubResource("Resource_wlfm6"), SubResource("Resource_78noe"), SubResource("Resource_vuvl6"), SubResource("Resource_kncp4"), SubResource("Resource_q5jrm"), SubResource("Resource_m5si6"), SubResource("Resource_olvtu"), SubResource("Resource_5o314"), SubResource("Resource_1plim")])

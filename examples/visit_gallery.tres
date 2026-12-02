@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="PSXSequence" format=3 uid="uid://bgbupwbcnxlsj"]
+
+[ext_resource type="Script" uid="uid://briuhuxpwadt4" path="res://addons/psx_toolkit/resources/sequence.gd" id="1_wyrab"]
+[ext_resource type="Script" uid="uid://bkiu4jlcioieo" path="res://addons/psx_toolkit/resources/segment.gd" id="2_qy0tq"]
+[ext_resource type="Script" uid="uid://kl7osn5kj768" path="res://addons/psx_toolkit/resources/step.gd" id="3_8rhc3"]
+
+[sub_resource type="Resource" id="Resource_aj44i"]
+script = ExtResource("3_8rhc3")
+kind = 1
+text = "The book describes a gallery beyond this room. Let's take a look."
+
+[sub_resource type="Resource" id="Resource_pflav"]
+script = ExtResource("3_8rhc3")
+kind = 4
+duration = 0.5
+room_path = "res://examples/gallery_room.tscn"
+spawn_id = &"entry"
+
+[sub_resource type="Resource" id="Resource_u5fqq"]
+script = ExtResource("3_8rhc3")
+kind = 2
+duration = 0.0
+target_id = &"detail_camera"
+
+[sub_resource type="Resource" id="Resource_s2b8f"]
+script = ExtResource("3_8rhc3")
+kind = 3
+target_id = &"room_animation"
+animation_name = &"reveal"
+
+[sub_resource type="Resource" id="Resource_qb0cu"]
+script = ExtResource("3_8rhc3")
+kind = 1
+text = "A new room. The same cutscene. Camera motion comes from this room's editable animation."
+
+[sub_resource type="Resource" id="Resource_jc6mm"]
+script = ExtResource("3_8rhc3")
+kind = 2
+duration = 0.2
+target_id = &"wide_camera"
+
+[sub_resource type="Resource" id="Resource_bho3s"]
+script = ExtResource("3_8rhc3")
+kind = 5
+flag_name = &"gallery_visited"
+
+[resource]
+script = ExtResource("1_wyrab")
+title = "Through the archive / cross-room cutscene"
+steps = Array[ExtResource("3_8rhc3")]([SubResource("Resource_aj44i"), SubResource("Resource_pflav"), SubResource("Resource_u5fqq"), SubResource("Resource_s2b8f"), SubResource("Resource_qb0cu"), SubResource("Resource_jc6mm"), SubResource("Resource_bho3s")])

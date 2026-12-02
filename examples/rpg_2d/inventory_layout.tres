@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="PSXInventoryLayout" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/inventory_layout.gd" id="1_paunc"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/inventory_section.gd" id="2_4dfje"]
+
+[sub_resource type="Resource" id="Resource_48i7m"]
+script = ExtResource("2_4dfje")
+title = "WEAPONS / ARMOR"
+filter = 8
+position = Vector2i(8, 22)
+slot_count = 8
+columns = 8
+cell_size = 24
+
+[sub_resource type="Resource" id="Resource_6xbj4"]
+script = ExtResource("2_4dfje")
+title = "CONSUMABLES"
+filter = 2
+position = Vector2i(8, 84)
+slot_count = 16
+columns = 8
+cell_size = 24
+
+[sub_resource type="Resource" id="Resource_igl2c"]
+script = ExtResource("2_4dfje")
+title = "KEY ITEMS"
+filter = 3
+position = Vector2i(8, 173)
+slot_count = 8
+columns = 8
+cell_size = 24
+
+[sub_resource type="Resource" id="Resource_wuc1e"]
+script = ExtResource("2_4dfje")
+title = "SELECTED"
+kind = 1
+position = Vector2i(236, 22)
+panel_size = Vector2i(182, 108)
+
+[sub_resource type="Resource" id="Resource_h68os"]
+script = ExtResource("2_4dfje")
+title = "GOLD"
+kind = 3
+position = Vector2i(236, 135)
+panel_size = Vector2i(182, 19)
+counter_item = &"rpg_gold"
+
+[sub_resource type="Resource" id="Resource_f0x5v"]
+script = ExtResource("2_4dfje")
+title = "EQUIPPED"
+kind = 2
+filter = 0
+position = Vector2i(258, 175)
+slot_count = 4
+columns = 4
+cell_size = 30
+equipment_slots = Array[StringName]([&"weapon", &"armor", &"item"])
+
+[resource]
+script = ExtResource("1_paunc")
+title = "PARTY INVENTORY"
+sections = Array[ExtResource("2_4dfje")]([SubResource("Resource_48i7m"), SubResource("Resource_6xbj4"), SubResource("Resource_igl2c"), SubResource("Resource_wuc1e"), SubResource("Resource_h68os"), SubResource("Resource_f0x5v")])

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="PSXAction3DProfile" format=3]
+
+[ext_resource type="Resource" path="res://lost_echoes/prototype/content/controls.tres" id="1_bpdkl"]
+[ext_resource type="Resource" path="res://lost_echoes/prototype/content/inventory_layout.tres" id="2_4wjig"]
+[ext_resource type="Resource" path="res://lost_echoes/prototype/content/save_profile.tres" id="3_p03i6"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/action_3d_profile.gd" id="4_3ybbw"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_67pux"]
+[ext_resource type="Resource" path="res://lost_echoes/prototype/items/wayfarer_sword.tres" id="6_1bj7s"]
+[ext_resource type="Resource" path="res://lost_echoes/prototype/items/moonleaf.tres" id="7_3ym0u"]
+[ext_resource type="Resource" path="res://lost_echoes/prototype/content/transition.tres" id="8_sv1u6"]
+
+[resource]
+script = ExtResource("4_3ybbw")
+jump_speed = 5.2
+gravity = 18.0
+walk_speed = 2.8
+maximum_health = 12
+inventory_capacity = 24
+stack_limits = {
+"le_moonleaf": 9
+}
+starting_items = Array[ExtResource("5_67pux")]([ExtResource("6_1bj7s"), ExtResource("7_3ym0u")])
+starting_quantities = Array[int]([1, 3])
+controls = ExtResource("1_bpdkl")
+inventory_layout = ExtResource("2_4wjig")
+save_profile = ExtResource("3_p03i6")
+transition = ExtResource("8_sv1u6")
+entry_scene = "res://lost_echoes/prototype/courtyard.tscn"

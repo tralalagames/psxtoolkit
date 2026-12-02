@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://c3n7si8ja3cbj"]
+
+[ext_resource type="Script" uid="uid://nkw6e448sen8" path="res://addons/psx_toolkit/primers/action_adventure/heal_action.gd" id="1_2yvu2"]
+[ext_resource type="Texture2D" uid="uid://7n8x1a8v4juj" path="res://addons/psx_toolkit/primers/action_adventure/art/herb.svg" id="2_ltp2p"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_u1neq"]
+
+[sub_resource type="Resource" id="Resource_pusms"]
+script = ExtResource("1_2yvu2")
+healing = 10
+item_id = &"food"
+
+[resource]
+script = ExtResource("3_u1neq")
+id = &"food"
+display_name = "Street food"
+icon = ExtResource("2_ltp2p")
+category = 1
+behavior = SubResource("Resource_pusms")

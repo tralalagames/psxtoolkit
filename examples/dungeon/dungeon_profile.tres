@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="PSXDungeonProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/dungeon/controls.tres" id="1_rtqbt"]
+[ext_resource type="Resource" path="res://examples/dungeon/inventory_layout.tres" id="2_bte4f"]
+[ext_resource type="Resource" path="res://examples/dungeon/save_profile.tres" id="3_m4i4x"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/dungeon_profile.gd" id="4_o6icj"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_vs55v"]
+[ext_resource type="Resource" path="res://examples/dungeon/blade.tres" id="6_ncgdl"]
+[ext_resource type="Resource" path="res://examples/dungeon/tonic.tres" id="7_w11bq"]
+[ext_resource type="Resource" path="res://examples/dungeon/ether.tres" id="8_f018i"]
+[ext_resource type="Resource" path="res://examples/dungeon/ember.tres" id="9_23x53"]
+[ext_resource type="Resource" path="res://examples/dungeon/coins.tres" id="10_5nc46"]
+[ext_resource type="Resource" path="res://examples/dungeon/transition.tres" id="11_wf1vw"]
+
+[resource]
+script = ExtResource("4_o6icj")
+field_of_view = 75.0
+zoom_field_of_view = 75.0
+jump_speed = 5.0
+combat_view = 1
+allow_view_switch = false
+walk_speed = 3.1
+run_multiplier = 1.4
+maximum_health = 80
+inventory_capacity = 24
+stack_limits = {
+"coins": 99999,
+"ether": 9,
+"tonic": 9
+}
+starting_items = Array[ExtResource("5_vs55v")]([ExtResource("6_ncgdl"), ExtResource("7_w11bq"), ExtResource("8_f018i"), ExtResource("9_23x53"), ExtResource("10_5nc46")])
+starting_quantities = Array[int]([1, 2, 2, 1, 10])
+controls = ExtResource("1_rtqbt")
+inventory_layout = ExtResource("2_bte4f")
+save_profile = ExtResource("3_m4i4x")
+transition = ExtResource("11_wf1vw")
+entry_scene = "res://examples/dungeon/vestibule.tscn"
+menu_scene = "res://examples/timeline/workshop.tscn"
+menu_caption = "Return to workshop"
+pitch_limit_degrees = 80.0

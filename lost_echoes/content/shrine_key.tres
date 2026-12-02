@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://d4a25way24yu0"]
+
+[ext_resource type="Texture2D" uid="uid://bdpk26tuvy0ig" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_xi6ic"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="2_svhwe"]
+
+[resource]
+script = ExtResource("2_svhwe")
+id = &"shrine_key"
+display_name = "Shrine Key"
+description = "Opens the Warden's sanctuary."
+icon = ExtResource("1_xi6ic")

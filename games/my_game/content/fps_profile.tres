@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="PSXFPSProfile" format=3 uid="uid://dhnsr1darjfp1"]
+
+[ext_resource type="Resource" uid="uid://cwkds7vu2elfp" path="res://games/my_game/content/controls.tres" id="1_fkq0q"]
+[ext_resource type="Resource" uid="uid://5ke40jhw10ym" path="res://games/my_game/content/inventory_layout.tres" id="2_2qev0"]
+[ext_resource type="Resource" uid="uid://d0el43w62tw2c" path="res://games/my_game/content/save_profile.tres" id="3_ktuip"]
+[ext_resource type="Script" uid="uid://ciscth0aqwvex" path="res://addons/psx_toolkit/resources/fps_profile.gd" id="4_s2ijs"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="5_iq4f5"]
+[ext_resource type="Resource" uid="uid://371e347s0kvr" path="res://games/my_game/content/pistol.tres" id="6_lwqta"]
+[ext_resource type="Resource" uid="uid://bfjkas6oytipv" path="res://games/my_game/content/rounds.tres" id="7_v7nn0"]
+[ext_resource type="Resource" uid="uid://ork1jvvw7mo5" path="res://games/my_game/content/medkit.tres" id="8_6jfo1"]
+[ext_resource type="Resource" uid="uid://d0sj14xfn2ghy" path="res://games/my_game/content/transition.tres" id="9_nbjlq"]
+
+[resource]
+script = ExtResource("4_s2ijs")
+jump_speed = 6.0
+combat_view = 1
+allow_view_switch = false
+walk_speed = 4.8
+run_multiplier = 1.5
+inventory_capacity = 16
+stack_limits = {
+"medkit": 9,
+"rounds": 240
+}
+starting_items = Array[ExtResource("5_iq4f5")]([ExtResource("6_lwqta"), ExtResource("7_v7nn0"), ExtResource("8_6jfo1")])
+starting_quantities = Array[int]([1, 64, 2])
+controls = ExtResource("1_fkq0q")
+inventory_layout = ExtResource("2_2qev0")
+save_profile = ExtResource("3_ktuip")
+transition = ExtResource("9_nbjlq")
+entry_scene = "res://games/my_game/content/outpost.tscn"
+menu_caption = "Return to workshop"
+pitch_limit_degrees = 85.0

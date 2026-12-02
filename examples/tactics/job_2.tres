@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXTacticsJob" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/tactics_job.gd" id="1_tdvwu"]
+
+[resource]
+script = ExtResource("1_tdvwu")
+title = "Ranger"
+movement = 4
+climb = 2
+attack_range = 3

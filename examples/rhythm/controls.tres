@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="PSXSideControls" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_gsrxy"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_gfg68"]
+
+[sub_resource type="Resource" id="Resource_fqxe1"]
+script = ExtResource("1_gsrxy")
+action = &"rh_lane_0"
+title = "Lane 1"
+key = 68
+button = 13
+
+[sub_resource type="Resource" id="Resource_46en5"]
+script = ExtResource("1_gsrxy")
+action = &"rh_lane_1"
+title = "Lane 2"
+key = 70
+button = 12
+
+[sub_resource type="Resource" id="Resource_kh0dv"]
+script = ExtResource("1_gsrxy")
+action = &"rh_lane_2"
+title = "Lane 3"
+button = 11
+
+[sub_resource type="Resource" id="Resource_p2b7h"]
+script = ExtResource("1_gsrxy")
+action = &"rh_lane_3"
+title = "Lane 4"
+key = 75
+button = 14
+
+[sub_resource type="Resource" id="Resource_83uib"]
+script = ExtResource("1_gsrxy")
+action = &"rh_lane_4"
+title = "Lane 5"
+key = 83
+
+[sub_resource type="Resource" id="Resource_k1bme"]
+script = ExtResource("1_gsrxy")
+action = &"rh_lane_5"
+title = "Lane 6"
+key = 76
+button = 3
+
+[sub_resource type="Resource" id="Resource_uvyhg"]
+script = ExtResource("1_gsrxy")
+action = &"rh_lane_6"
+title = "Lane 7"
+key = 65
+button = 0
+
+[sub_resource type="Resource" id="Resource_pgnlo"]
+script = ExtResource("1_gsrxy")
+action = &"rh_lane_7"
+title = "Lane 8"
+key = 59
+button = 1
+
+[sub_resource type="Resource" id="Resource_nw8bm"]
+script = ExtResource("1_gsrxy")
+action = &"sx_pause"
+title = "Pause"
+key = 4194305
+button = 6
+
+[resource]
+script = ExtResource("2_gfg68")
+bindings = Array[ExtResource("1_gsrxy")]([SubResource("Resource_fqxe1"), SubResource("Resource_46en5"), SubResource("Resource_kh0dv"), SubResource("Resource_p2b7h"), SubResource("Resource_83uib"), SubResource("Resource_k1bme"), SubResource("Resource_uvyhg"), SubResource("Resource_pgnlo"), SubResource("Resource_nw8bm")])

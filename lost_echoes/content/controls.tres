@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="PSXAdventureControls" format=3 uid="uid://47d3hmht150o"]
+
+[ext_resource type="Script" uid="uid://di18odhitrf2u" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_wojbg"]
+[ext_resource type="Script" uid="uid://ptfnopimy732" path="res://addons/psx_toolkit/primers/action_adventure/controls.gd" id="2_lu6db"]
+
+[sub_resource type="Resource" id="Resource_vfsp6"]
+resource_name = "Walk left"
+script = ExtResource("1_wojbg")
+action = &"adv_left"
+title = "Walk left"
+key = 65
+alternate_key = 4194319
+button = 13
+axis = 0
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_gchrg"]
+resource_name = "Walk right"
+script = ExtResource("1_wojbg")
+action = &"adv_right"
+title = "Walk right"
+key = 68
+alternate_key = 4194321
+button = 14
+axis = 0
+
+[sub_resource type="Resource" id="Resource_6j41h"]
+resource_name = "Walk up"
+script = ExtResource("1_wojbg")
+action = &"adv_up"
+title = "Walk up"
+key = 87
+alternate_key = 4194320
+button = 11
+axis = 1
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_yglwj"]
+resource_name = "Walk down"
+script = ExtResource("1_wojbg")
+action = &"adv_down"
+title = "Walk down"
+key = 83
+alternate_key = 4194322
+button = 12
+axis = 1
+
+[sub_resource type="Resource" id="Resource_eey1d"]
+resource_name = "Attack / interact / lift / throw"
+script = ExtResource("1_wojbg")
+title = "Attack / interact / lift / throw"
+
+[sub_resource type="Resource" id="Resource_ugnns"]
+resource_name = "Jump"
+script = ExtResource("1_wojbg")
+action = &"adv_jump"
+title = "Jump"
+key = 75
+alternate_key = 32
+button = 0
+
+[sub_resource type="Resource" id="Resource_uv346"]
+resource_name = "Use equipped consumable"
+script = ExtResource("1_wojbg")
+action = &"adv_item"
+title = "Use equipped consumable"
+key = 76
+button = 1
+
+[sub_resource type="Resource" id="Resource_h1fba"]
+resource_name = "Use selected ability / bow"
+script = ExtResource("1_wojbg")
+action = &"adv_ability"
+title = "Use selected ability / bow"
+key = 73
+button = 3
+
+[sub_resource type="Resource" id="Resource_o41wx"]
+resource_name = "Previous ability"
+script = ExtResource("1_wojbg")
+action = &"adv_previous"
+title = "Previous ability"
+key = 85
+button = 9
+
+[sub_resource type="Resource" id="Resource_76inq"]
+resource_name = "Next ability"
+script = ExtResource("1_wojbg")
+action = &"adv_next"
+title = "Next ability"
+key = 79
+button = 10
+
+[sub_resource type="Resource" id="Resource_s1yny"]
+resource_name = "Open inventory"
+script = ExtResource("1_wojbg")
+action = &"adv_inventory"
+title = "Open inventory"
+key = 4194306
+button = 4
+
+[resource]
+script = ExtResource("2_lu6db")
+bindings = Array[ExtResource("1_wojbg")]([SubResource("Resource_vfsp6"), SubResource("Resource_gchrg"), SubResource("Resource_6j41h"), SubResource("Resource_yglwj"), SubResource("Resource_eey1d"), SubResource("Resource_ugnns"), SubResource("Resource_uv346"), SubResource("Resource_h1fba"), SubResource("Resource_o41wx"), SubResource("Resource_76inq"), SubResource("Resource_s1yny")])

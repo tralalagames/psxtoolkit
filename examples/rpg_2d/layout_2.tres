@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXRPGBattleLayout" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_layout.gd" id="1_anu7o"]
+
+[resource]
+script = ExtResource("1_anu7o")
+title = "Visible party"
+formation = 2
+camera_position = Vector3(0, 6, 12)
+camera_closeup = 0.4

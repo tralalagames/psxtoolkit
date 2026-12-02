@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PSXRPGCharacter" format=3]
+
+[ext_resource type="PackedScene" path="res://examples/tactics/model_mira.tscn" id="1_qx5sq"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="2_0qy0q"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="3_45nds"]
+[ext_resource type="Resource" path="res://examples/tactics/skill_ember.tres" id="4_efepp"]
+[ext_resource type="Resource" path="res://examples/tactics/skill_mend.tres" id="5_bgis8"]
+[ext_resource type="Resource" path="res://examples/tactics/skill_gust.tres" id="6_ti21a"]
+[ext_resource type="Resource" path="res://examples/tactics/skill_rally.tres" id="7_jryf6"]
+
+[resource]
+script = ExtResource("2_0qy0q")
+id = &"mira"
+title = "Mira"
+role = "Arcanist"
+health = 28
+mana = 22
+attack = 4
+defense = 2
+magic = 11
+speed = 8
+skills = Array[ExtResource("3_45nds")]([ExtResource("4_efepp"), ExtResource("5_bgis8"), ExtResource("6_ti21a"), ExtResource("7_jryf6")])
+weapon_id = &"willow_staff"
+armor_id = &"woven_cloak"
+color = Color(0.6666667, 0.5803922, 0.79607844, 1)
+model = ExtResource("1_qx5sq")

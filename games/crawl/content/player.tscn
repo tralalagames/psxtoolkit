@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://djhs6kevdduj7"]
+
+[ext_resource type="Script" uid="uid://bliuyv0xlkjn0" path="res://addons/psx_toolkit/primers/dungeon/player.gd" id="1_nv7wr"]
+[ext_resource type="Resource" uid="uid://vvttv0j47bjd" path="res://games/crawl/content/dungeon_profile.tres" id="2_5kin4"]
+[ext_resource type="Script" uid="uid://b311erommas48" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_ebr0d"]
+[ext_resource type="Script" uid="uid://bdvqv0bwve10c" path="res://addons/psx_toolkit/primers/survival_horror/inventory.gd" id="4_m2ioe"]
+[ext_resource type="Resource" uid="uid://cwms832ngmvyi" path="res://games/crawl/content/inventory_layout.tres" id="5_r7vwe"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="6_kyljl"]
+[ext_resource type="Resource" uid="uid://bgdcaunv5g43p" path="res://games/crawl/content/blade.tres" id="7_pyiyt"]
+[ext_resource type="Resource" uid="uid://d2b8u50kh4kd0" path="res://games/crawl/content/tonic.tres" id="8_rclka"]
+[ext_resource type="Resource" uid="uid://bfsxkefof13bn" path="res://games/crawl/content/ether.tres" id="9_7dhlb"]
+[ext_resource type="Resource" uid="uid://hh1g2n4lfo7m" path="res://games/crawl/content/ember.tres" id="10_wsv0v"]
+[ext_resource type="Resource" uid="uid://dsrb3ogf718h4" path="res://games/crawl/content/coins.tres" id="11_lumbq"]
+[ext_resource type="Script" uid="uid://6oe036pxs7nk" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="12_4hvsu"]
+[ext_resource type="Script" uid="uid://c2q4onm567aoi" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="13_duckp"]
+[ext_resource type="Resource" uid="uid://c00x4unb2maxk" path="res://games/crawl/content/controls.tres" id="14_iomn2"]
+[ext_resource type="Script" uid="uid://b1l0sch15xwtr" path="res://addons/psx_toolkit/primers/dungeon/combat.gd" id="15_paqya"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_merj2"]
+size = Vector3(0.6, 1.75, 0.6)
+
+[node name="Player" type="CharacterBody3D" unique_id=1720132593 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "combat", "visual")]
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 0.2
+safe_margin = 0.02
+script = ExtResource("1_nv7wr")
+profile = ExtResource("2_5kin4")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+combat = NodePath("Combat")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="@CollisionShape3D@21953" type="CollisionShape3D" parent="." unique_id=429213562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("BoxShape3D_merj2")
+
+[node name="Health" type="Node" parent="." unique_id=288096134]
+script = ExtResource("3_ebr0d")
+
+[node name="Inventory" type="Node" parent="." unique_id=1765677784]
+script = ExtResource("4_m2ioe")
+profile = ExtResource("2_5kin4")
+layout = ExtResource("5_r7vwe")
+starting_items = Array[ExtResource("6_kyljl")]([ExtResource("7_pyiyt"), ExtResource("8_rclka"), ExtResource("9_7dhlb"), ExtResource("10_wsv0v"), ExtResource("11_lumbq")])
+starting_quantities = Array[int]([1, 2, 2, 1, 10])
+starter_grant_key = &"dungeon:starter:dungeon_cbc87cb29823"
+
+[node name="Equipment" type="Node" parent="." unique_id=933346157]
+script = ExtResource("12_4hvsu")
+
+[node name="InputSource" type="Node" parent="." unique_id=464050161]
+script = ExtResource("13_duckp")
+profile = ExtResource("14_iomn2")
+
+[node name="Combat" type="Node" parent="." unique_id=288176242]
+script = ExtResource("15_paqya")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1299279323]

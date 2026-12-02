@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/armor.gd" id="1_mkb2q"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/armor.svg" id="2_1cl7q"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_8gqim"]
+
+[sub_resource type="Resource" id="Resource_8pphb"]
+script = ExtResource("1_mkb2q")
+defense = 4
+
+[resource]
+script = ExtResource("3_8gqim")
+id = &"mail"
+display_name = "Hidden chainmail"
+icon = ExtResource("2_1cl7q")
+category = 3
+equipment_kind = 2
+behavior = SubResource("Resource_8pphb")

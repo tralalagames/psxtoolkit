@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXRPGCharacter" format=3]
+
+[ext_resource type="PackedScene" path="res://examples/tactics/model_tavi.tscn" id="1_hymmy"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="2_3yr28"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="3_7p8v7"]
+[ext_resource type="Resource" path="res://examples/tactics/skill_frost.tres" id="4_utlad"]
+[ext_resource type="Resource" path="res://examples/tactics/skill_mend.tres" id="5_b7wkf"]
+
+[resource]
+script = ExtResource("2_3yr28")
+id = &"tavi"
+title = "Tavi"
+role = "Ranger"
+health = 34
+magic = 7
+speed = 10
+skills = Array[ExtResource("3_7p8v7")]([ExtResource("4_utlad"), ExtResource("5_b7wkf")])
+weapon_id = &"ranger_bow"
+armor_id = &"woven_cloak"
+color = Color(0.8392157, 0.6901961, 0.45882353, 1)
+model = ExtResource("1_hymmy")

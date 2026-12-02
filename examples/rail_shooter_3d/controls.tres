@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="PSXSideControls" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_ppeat"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_0poy8"]
+
+[sub_resource type="Resource" id="Resource_4u35r"]
+script = ExtResource("1_ppeat")
+action = &"rs_left"
+title = "Left"
+key = 65
+button = -1
+axis = 0
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_phto5"]
+script = ExtResource("1_ppeat")
+action = &"rs_right"
+title = "Right"
+key = 68
+button = -1
+axis = 0
+
+[sub_resource type="Resource" id="Resource_yvmhq"]
+script = ExtResource("1_ppeat")
+action = &"rs_up"
+title = "Up"
+key = 87
+button = -1
+axis = 1
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_0xk27"]
+script = ExtResource("1_ppeat")
+action = &"rs_down"
+title = "Down"
+key = 83
+button = -1
+axis = 1
+
+[sub_resource type="Resource" id="Resource_copsj"]
+script = ExtResource("1_ppeat")
+action = &"rs_aim_left"
+title = "Aim Left"
+key = 4194319
+button = -1
+axis = 2
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_dap03"]
+script = ExtResource("1_ppeat")
+action = &"rs_aim_right"
+title = "Aim Right"
+key = 4194321
+button = -1
+axis = 2
+
+[sub_resource type="Resource" id="Resource_4w7h1"]
+script = ExtResource("1_ppeat")
+action = &"rs_aim_up"
+title = "Aim Up"
+key = 4194320
+button = -1
+axis = 3
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_o208f"]
+script = ExtResource("1_ppeat")
+action = &"rs_aim_down"
+title = "Aim Down"
+key = 4194322
+button = -1
+axis = 3
+
+[sub_resource type="Resource" id="Resource_2l0vp"]
+script = ExtResource("1_ppeat")
+action = &"rs_fire"
+title = "Fire"
+button = -1
+mouse_button = 1
+axis = 5
+
+[sub_resource type="Resource" id="Resource_gkn0u"]
+script = ExtResource("1_ppeat")
+action = &"rs_cover"
+title = "Cover"
+key = 81
+button = -1
+mouse_button = 2
+axis = 4
+
+[sub_resource type="Resource" id="Resource_worgy"]
+script = ExtResource("1_ppeat")
+action = &"rs_reload"
+title = "Reload"
+key = 82
+
+[sub_resource type="Resource" id="Resource_k1nyf"]
+script = ExtResource("1_ppeat")
+action = &"sx_pause"
+title = "Pause"
+key = 4194305
+button = 6
+
+[resource]
+script = ExtResource("2_0poy8")
+bindings = Array[ExtResource("1_ppeat")]([SubResource("Resource_4u35r"), SubResource("Resource_phto5"), SubResource("Resource_yvmhq"), SubResource("Resource_0xk27"), SubResource("Resource_copsj"), SubResource("Resource_dap03"), SubResource("Resource_4w7h1"), SubResource("Resource_o208f"), SubResource("Resource_2l0vp"), SubResource("Resource_gkn0u"), SubResource("Resource_worgy"), SubResource("Resource_k1nyf")])

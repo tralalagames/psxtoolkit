@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://claq3c3fk56mr"]
+
+[ext_resource type="Script" uid="uid://bbp3cc3xn8dqj" path="res://addons/psx_toolkit/primers/action_adventure/armor.gd" id="1_bu2kv"]
+[ext_resource type="Texture2D" uid="uid://dfushpsqxjfvs" path="res://addons/psx_toolkit/primers/action_adventure/art/armor.svg" id="2_tp380"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_ltr3v"]
+
+[sub_resource type="Resource" id="Resource_mr6ns"]
+script = ExtResource("1_bu2kv")
+defense = 4
+
+[resource]
+script = ExtResource("3_ltr3v")
+id = &"armor"
+display_name = "Security vest"
+description = "Reduces each incoming hit by 4."
+icon = ExtResource("2_tp380")
+category = 3
+equipment_kind = 2
+behavior = SubResource("Resource_mr6ns")

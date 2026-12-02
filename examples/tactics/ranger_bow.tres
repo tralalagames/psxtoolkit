@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_gear.gd" id="1_g8fub"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_7fl2m"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_70dgk"]
+
+[sub_resource type="Resource" id="Resource_x0q8h"]
+script = ExtResource("1_g8fub")
+attack = 2
+speed = 1
+
+[resource]
+script = ExtResource("3_70dgk")
+id = &"ranger_bow"
+display_name = "Ranger Bow"
+description = "ATK +2 / DEF +0
+MAG +0 / SPD +1
+U/O: choose party member."
+icon = ExtResource("2_7fl2m")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_x0q8h")

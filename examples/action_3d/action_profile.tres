@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PSXAction3DProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/action_3d/controls.tres" id="1_6y6hg"]
+[ext_resource type="Resource" path="res://examples/action_3d/inventory_layout.tres" id="2_tia23"]
+[ext_resource type="Resource" path="res://examples/action_3d/save_profile.tres" id="3_1jvse"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/action_3d_profile.gd" id="4_dx8bi"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_dwwrr"]
+[ext_resource type="Resource" path="res://examples/action_3d/buster.tres" id="6_yalhu"]
+[ext_resource type="Resource" path="res://examples/action_3d/repair.tres" id="7_62qic"]
+[ext_resource type="Resource" path="res://examples/action_3d/transition.tres" id="8_pnbpr"]
+
+[resource]
+script = ExtResource("4_dx8bi")
+combat_view = 1
+allow_view_switch = false
+walk_speed = 4.5
+run_multiplier = 1.4
+inventory_capacity = 24
+stack_limits = {
+"repair": 9,
+"shards": 99999
+}
+starting_items = Array[ExtResource("5_dwwrr")]([ExtResource("6_yalhu"), ExtResource("7_62qic")])
+starting_quantities = Array[int]([1, 3])
+controls = ExtResource("1_6y6hg")
+inventory_layout = ExtResource("2_tia23")
+save_profile = ExtResource("3_1jvse")
+transition = ExtResource("8_pnbpr")
+entry_scene = "res://examples/action_3d/plaza.tscn"
+menu_scene = "res://examples/timeline/workshop.tscn"
+menu_caption = "Return to workshop"

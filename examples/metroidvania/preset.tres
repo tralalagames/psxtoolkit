@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXSidePreset" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_preset.gd" id="1_v45qo"]
+
+[resource]
+script = ExtResource("1_v45qo")
+title = "Metroidvania"
+melee = true
+shooting = true
+show_inventory = true
+maximum_health = 6

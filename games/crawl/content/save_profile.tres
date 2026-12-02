@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3 uid="uid://dn861yidmkxna"]
+
+[ext_resource type="Script" uid="uid://dac8frvim86pv" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_wu6ni"]
+
+[resource]
+script = ExtResource("1_wu6ni")
+game_id = "dungeon_cbc87cb29823"
+currency_title = "Gold"

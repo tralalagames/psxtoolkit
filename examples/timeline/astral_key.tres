@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://examples/timeline/astral_key.svg" id="1_tu2k8"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_lj7td"]
+
+[resource]
+script = ExtResource("2_lj7td")
+id = &"astral_key"
+display_name = "Astral Key"
+description = "A star-forged key to the sealed passage."
+icon = ExtResource("1_tu2k8")

@@ -1,0 +1,30 @@
+Use case: stylized-concept.
+Asset type: ONE game-genre concept contact sheet / thumbnail atlas for a Godot PSX Toolkit editor.
+Create a precise 4 columns by 5 rows contact sheet, 20 equally sized rectangular 16:9 panels, edge to edge with NO gutters, NO borders, NO text or labels. Entire sheet aspect ratio 64:45, ideally 2048x1440 or larger. Each panel is a different ORIGINAL convincing 1996-1999 PlayStation-era gameplay screenshot. Actual in-game viewpoint, NOT box art, not modern promotional concept art. Visible low resolution pixels, low polygon character models where 3D, nearest-neighbor textures, limited texture detail, flat lighting, beautiful readable silhouettes and deliberate art direction. 2D panels use detailed pixel sprites. Restrained varied color palettes across scenes. No existing copyrighted characters, no logos, no HUD, no menus, no lettering, no watermarks. Each screenshot must read clearly at tiny thumbnail scale.
+Exact order left to right then top to bottom:
+ROW 1:
+1. 2D top-down action-adventure: tiny blue-cloaked adventurer with sword on mossy stone bridge in a lush forest temple, pixel art.
+2. 2D side-scrolling platformer: orange fox-like original mascot jumping across grassy floating islands, sky blue and cream, pixel art.
+3. 2D run-and-gun: soldier firing to the right at machinery in burning industrial complex, pixel art.
+4. 2D metroidvania: cloaked swordswoman in tall gothic castle corridor, purple stained glass, connected platforms, pixel art.
+ROW 2:
+5. 3D 2.5D platformer: low-poly colorful mascot leaping along a curved cliff path around a windmill, cyan sky, PS1 game render.
+6. 2D turn-based RPG: three small pixel heroes on right facing two monsters on left in a grassy battle clearing.
+7. 3D turn-based RPG: three low-poly heroes facing a giant armored insect on a ruined stone battlefield, dramatic game camera.
+8. 3D survival horror: fixed high-corner camera in dim mansion entrance hall, small low-poly person with flashlight, olive and brown palette.
+ROW 3:
+9. 3D third-person action adventure: small original blue armored robot adventurer seen from behind in sunny blocky seaside town with chunky robots.
+10. First-person shooter: low-poly weapon at bottom right, brutalist sci-fi corridor, amber lights, original robotic enemy.
+11. Vertical shoot-em-up: top-down pixel spacecraft firing upward through purple space fleet, bright bullets.
+12. 2D beat-em-up: two pixel martial artists fighting street thugs on rain-soaked neon street, side scrolling belt depth.
+ROW 4:
+13. First-person dungeon crawler: first-person view deep in low-poly ancient stone dungeon, sword at right, skeleton ahead, orange torches.
+14. 3D tactical RPG: isometric square-grid floating stone battlefield with stepped elevations, tiny low-poly knights and mages, green movement tiles.
+15. 2D light-gun shooter: pixel art first-person shooting gallery at futuristic dock with robot targets and crates, no visible weapon.
+16. 3D rail shooter: dynamic low-poly hovering fighter flying into a canyon with enemies ahead, behind-craft viewpoint.
+ROW 5:
+17. Rhythm game: original low-poly angular dancer on small violet stage with abstract musical shapes, four colored lanes leading into stage, no text.
+18. Quiet 3D cinematic courtyard scene: mossy temple stairs and doorway, small blue-cloaked adventurer, elevated three-quarter camera.
+19. 2D inventory item art texture: collection of 12 distinct large pixel art potions, swords, armor, crystals, coin and key on dark slate arranged 4x3 evenly.
+20. 3D cinematic temple interior: warm torches, stone pedestal holding small golden crystal, character standing before it, PS1 game viewpoint.
+Enforce perfectly equal panel dimensions and exactly four columns and five rows.

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/session/player.gd" id="1_o2lla"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/rail_shooter_profile.tres" id="2_acsqh"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_qjdk4"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="4_j3vb4"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/inventory_layout.tres" id="5_63i6j"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_j0v0c"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/stage_pass.tres" id="7_1xovx"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="8_7r3r2"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="9_orruq"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/controls.tres" id="10_7g5x5"]
+
+[node name="Player" type="Node2D" unique_id=982910341 node_paths=PackedStringArray("health", "inventory", "equipment", "input_source")]
+script = ExtResource("1_o2lla")
+profile = ExtResource("2_acsqh")
+health = NodePath("Health")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+metadata/psx_id = "hero"
+
+[node name="Health" type="Node" parent="." unique_id=531352625]
+script = ExtResource("3_qjdk4")
+
+[node name="Inventory" type="Node" parent="." unique_id=1431771478]
+script = ExtResource("4_j3vb4")
+show_inventory = false
+layout = ExtResource("5_63i6j")
+starting_items = Array[ExtResource("6_j0v0c")]([ExtResource("7_1xovx")])
+starting_quantities = Array[int]([1])
+starter_grant_key = &"session:rail_shooter_0013d6ec9e9a"
+
+[node name="Equipment" type="Node" parent="." unique_id=625375935]
+script = ExtResource("8_7r3r2")
+
+[node name="InputSource" type="Node" parent="." unique_id=1168653117]
+script = ExtResource("9_orruq")
+profile = ExtResource("10_7g5x5")

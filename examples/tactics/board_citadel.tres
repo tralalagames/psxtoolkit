@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PSXTacticsBoard" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_4topv"]
+[ext_resource type="Resource" path="res://examples/tactics/character_bramble.tres" id="2_ygg64"]
+[ext_resource type="Resource" path="res://examples/tactics/character_kite.tres" id="3_pl3n1"]
+[ext_resource type="Resource" path="res://examples/tactics/character_guardian.tres" id="4_m46id"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/tactics_board.gd" id="5_oqsq1"]
+
+[resource]
+script = ExtResource("5_oqsq1")
+elevations = Array[int]([0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1])
+blocked = Array[Vector2i]([Vector2i(3, 2), Vector2i(3, 3), Vector2i(3, 4)])
+enemies = Array[ExtResource("1_4topv")]([ExtResource("2_ygg64"), ExtResource("3_pl3n1"), ExtResource("4_m46id")])
+enemy_cells = Array[Vector2i]([Vector2i(5, 1), Vector2i(6, 3), Vector2i(6, 5)])
+reward_xp = 45
+reward_gold = 80

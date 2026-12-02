@@ -1,0 +1,139 @@
+[gd_resource type="Resource" script_class="PSXSideControls" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_7exc8"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_7tu6x"]
+
+[sub_resource type="Resource" id="Resource_y42d1"]
+resource_name = "Left"
+script = ExtResource("1_7exc8")
+action = &"pf_left"
+title = "Left"
+key = 65
+alternate_key = 4194319
+button = 13
+axis = 0
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_h75cy"]
+resource_name = "Right"
+script = ExtResource("1_7exc8")
+action = &"pf_right"
+title = "Right"
+key = 68
+alternate_key = 4194321
+button = 14
+axis = 0
+
+[sub_resource type="Resource" id="Resource_nh88k"]
+resource_name = "Up"
+script = ExtResource("1_7exc8")
+action = &"pf_up"
+title = "Up"
+key = 87
+alternate_key = 4194320
+button = 11
+axis = 1
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_2q4yc"]
+resource_name = "Down"
+script = ExtResource("1_7exc8")
+action = &"pf_down"
+title = "Down"
+key = 83
+alternate_key = 4194322
+button = 12
+axis = 1
+
+[sub_resource type="Resource" id="Resource_m2c3u"]
+resource_name = "Jump"
+script = ExtResource("1_7exc8")
+action = &"pf_jump"
+title = "Jump"
+key = 32
+alternate_key = 75
+button = 0
+
+[sub_resource type="Resource" id="Resource_if7mt"]
+resource_name = "Run"
+script = ExtResource("1_7exc8")
+action = &"pf_run"
+title = "Run"
+key = 4194325
+button = -1
+axis = 5
+
+[sub_resource type="Resource" id="Resource_d0q70"]
+resource_name = "Attack"
+script = ExtResource("1_7exc8")
+action = &"pf_attack"
+title = "Attack"
+
+[sub_resource type="Resource" id="Resource_4a3vl"]
+resource_name = "Ability"
+script = ExtResource("1_7exc8")
+action = &"pf_ability"
+title = "Ability"
+key = 73
+button = 3
+
+[sub_resource type="Resource" id="Resource_s52cu"]
+resource_name = "Dash"
+script = ExtResource("1_7exc8")
+action = &"pf_dash"
+title = "Dash"
+key = 72
+button = 7
+
+[sub_resource type="Resource" id="Resource_i4qv2"]
+resource_name = "Item"
+script = ExtResource("1_7exc8")
+action = &"pf_item"
+title = "Item"
+key = 76
+button = 1
+
+[sub_resource type="Resource" id="Resource_oj8ys"]
+resource_name = "Previous"
+script = ExtResource("1_7exc8")
+action = &"pf_previous"
+title = "Previous"
+key = 85
+button = 9
+
+[sub_resource type="Resource" id="Resource_qbbtt"]
+resource_name = "Next"
+script = ExtResource("1_7exc8")
+action = &"pf_next"
+title = "Next"
+key = 79
+button = 10
+
+[sub_resource type="Resource" id="Resource_h8vkc"]
+resource_name = "Inventory"
+script = ExtResource("1_7exc8")
+action = &"pf_inventory"
+title = "Inventory"
+key = 4194306
+button = 4
+
+[sub_resource type="Resource" id="Resource_47qrr"]
+resource_name = "Map"
+script = ExtResource("1_7exc8")
+action = &"pf_map"
+title = "Map"
+key = 77
+button = 6
+
+[sub_resource type="Resource" id="Resource_ryekh"]
+resource_name = "Interact"
+script = ExtResource("1_7exc8")
+action = &"pf_interact"
+title = "Interact"
+key = 69
+alternate_key = 4194309
+button = -1
+
+[resource]
+script = ExtResource("2_7tu6x")
+bindings = Array[ExtResource("1_7exc8")]([SubResource("Resource_y42d1"), SubResource("Resource_h75cy"), SubResource("Resource_nh88k"), SubResource("Resource_2q4yc"), SubResource("Resource_m2c3u"), SubResource("Resource_if7mt"), SubResource("Resource_d0q70"), SubResource("Resource_4a3vl"), SubResource("Resource_s52cu"), SubResource("Resource_i4qv2"), SubResource("Resource_oj8ys"), SubResource("Resource_qbbtt"), SubResource("Resource_h8vkc"), SubResource("Resource_47qrr"), SubResource("Resource_ryekh")])

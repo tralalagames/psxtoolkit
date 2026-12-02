@@ -1,0 +1,2878 @@
+[gd_scene format=3 uid="uid://b3oxef0fg3s06"]
+
+[ext_resource type="Script" uid="uid://vniqawyjxxnu" path="res://addons/psx_toolkit/primers/action_adventure/room.gd" id="1_esq2t"]
+[ext_resource type="Resource" uid="uid://bhvtbgf482sv0" path="res://lost_echoes/content/save_profile.tres" id="2_votos"]
+[ext_resource type="Script" uid="uid://cmn6lvj7byb5" path="res://addons/psx_toolkit/primers/action_adventure/save_point.gd" id="3_da4wt"]
+[ext_resource type="Script" uid="uid://h4irim0d2t3d" path="res://addons/psx_toolkit/runtime/player_manager.gd" id="3_nfcox"]
+[ext_resource type="PackedScene" uid="uid://d2ahjyc5yt40n" path="res://lost_echoes/content/player.tscn" id="4_nfcox"]
+[ext_resource type="Resource" uid="uid://bh0yw324x8iod" path="res://lost_echoes/player_settings.tres" id="4_sbina"]
+[ext_resource type="Script" uid="uid://bip2erul0d1ow" path="res://addons/psx_toolkit/primers/action_adventure/player.gd" id="5_sbina"]
+[ext_resource type="Script" uid="uid://duynoy0gup0up" path="res://addons/psx_toolkit/primers/action_adventure/interactable.gd" id="6_st6g2"]
+[ext_resource type="Texture2D" uid="uid://pt7rhylnvys2" path="res://addons/psx_toolkit/primers/action_adventure/art/sign.svg" id="7_v1d5t"]
+[ext_resource type="Texture2D" uid="uid://c7dw22cwj6vms" path="res://addons/psx_toolkit/primers/action_adventure/art/lever.svg" id="8_f3nki"]
+[ext_resource type="Script" uid="uid://3ylt38ldw7bs" path="res://addons/psx_toolkit/primers/action_adventure/carryable.gd" id="9_4v677"]
+[ext_resource type="Texture2D" uid="uid://vx1xurwipenh" path="res://addons/psx_toolkit/primers/action_adventure/art/pot.svg" id="10_m6c1r"]
+[ext_resource type="Script" uid="uid://cesmbel0k45ma" path="res://addons/psx_toolkit/primers/action_adventure/plate.gd" id="11_5301b"]
+[ext_resource type="Resource" uid="uid://d4a25way24yu0" path="res://lost_echoes/content/shrine_key.tres" id="12_bxjn7"]
+[ext_resource type="Texture2D" uid="uid://d3k1re8uvq42p" path="res://addons/psx_toolkit/primers/action_adventure/art/chest.svg" id="13_c8v1g"]
+[ext_resource type="Script" uid="uid://8sqj7mxyf8vh" path="res://addons/psx_toolkit/primers/action_adventure/gate.gd" id="14_wdber"]
+[ext_resource type="Script" uid="uid://blabtbwnqifnr" path="res://addons/psx_toolkit/primers/action_adventure/pit.gd" id="15_lsxro"]
+[ext_resource type="Script" uid="uid://b2vlu7fxtadi2" path="res://addons/psx_toolkit/primers/action_adventure/portal.gd" id="16_7h1by"]
+[ext_resource type="Script" uid="uid://jqjsvv0vpml0" path="res://addons/psx_toolkit/resources/transition.gd" id="17_pocq4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkjf4"]
+size = Vector2(426, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcuc0"]
+size = Vector2(426, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ca5j"]
+size = Vector2(12, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ksmhy"]
+size = Vector2(12, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74vsr"]
+size = Vector2(11, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kcex5"]
+size = Vector2(11, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md6lv"]
+size = Vector2(10, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qnq7s"]
+size = Vector2(10, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0olbi"]
+size = Vector2(10, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7of80"]
+size = Vector2(24, 34)
+
+[sub_resource type="Resource" id="Resource_i0swt"]
+script = ExtResource("17_pocq4")
+style = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d50kl"]
+size = Vector2(14, 35)
+
+[node name="Moonwell" type="Node2D" unique_id=943862424]
+script = ExtResource("1_esq2t")
+title = "Moonwell / Mossbound Shrine"
+objective = "Weight the moon plate with a pot, pull the lever, and find the key. The seal will open."
+save_profile = ExtResource("2_votos")
+metadata/psx_game = "res://lost_echoes/game.tres"
+
+[node name="PlayerManager" type="Node" parent="." unique_id=680324962]
+script = ExtResource("3_nfcox")
+settings = ExtResource("4_sbina")
+
+[node name="FloorTiles" type="Node2D" parent="." unique_id=602450994]
+
+[node name="Tile" type="ColorRect" parent="FloorTiles" unique_id=1207501549]
+offset_top = 29.0
+offset_right = 16.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.2789076, 0.34446144, 0.42094097, 1)
+
+[node name="Tile2" type="ColorRect" parent="FloorTiles" unique_id=1304375694]
+offset_left = 16.0
+offset_top = 29.0
+offset_right = 32.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.2244904, 0.29499128, 0.3772423, 1)
+
+[node name="Tile3" type="ColorRect" parent="FloorTiles" unique_id=2097895169]
+offset_left = 32.0
+offset_top = 29.0
+offset_right = 48.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.27496284, 0.34087533, 0.41777322, 1)
+
+[node name="Tile4" type="ColorRect" parent="FloorTiles" unique_id=298808921]
+offset_left = 48.0
+offset_top = 29.0
+offset_right = 64.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.26409638, 0.33099672, 0.4090471, 1)
+
+[node name="Tile5" type="ColorRect" parent="FloorTiles" unique_id=1461657997]
+offset_left = 64.0
+offset_top = 29.0
+offset_right = 80.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.27368847, 0.3397168, 0.41674984, 1)
+
+[node name="Tile6" type="ColorRect" parent="FloorTiles" unique_id=1840729174]
+offset_left = 80.0
+offset_top = 29.0
+offset_right = 96.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.279609, 0.3450991, 0.4215042, 1)
+
+[node name="Tile7" type="ColorRect" parent="FloorTiles" unique_id=1968677193]
+offset_left = 96.0
+offset_top = 29.0
+offset_right = 112.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.27806637, 0.3436967, 0.42026544, 1)
+
+[node name="Tile8" type="ColorRect" parent="FloorTiles" unique_id=166942911]
+offset_left = 112.0
+offset_top = 29.0
+offset_right = 128.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.23806635, 0.30733305, 0.3881442, 1)
+
+[node name="Tile9" type="ColorRect" parent="FloorTiles" unique_id=1409976881]
+offset_left = 128.0
+offset_top = 29.0
+offset_right = 144.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.27592337, 0.34174854, 0.41854453, 1)
+
+[node name="Tile10" type="ColorRect" parent="FloorTiles" unique_id=1467562901]
+offset_left = 144.0
+offset_top = 29.0
+offset_right = 160.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.2518142, 0.31983107, 0.3991841, 1)
+
+[node name="Tile11" type="ColorRect" parent="FloorTiles" unique_id=1546497623]
+offset_left = 160.0
+offset_top = 29.0
+offset_right = 176.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.23314963, 0.3028633, 0.38419592, 1)
+
+[node name="Tile12" type="ColorRect" parent="FloorTiles" unique_id=1287640257]
+offset_left = 176.0
+offset_top = 29.0
+offset_right = 192.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.26138976, 0.32853615, 0.4068736, 1)
+
+[node name="Tile13" type="ColorRect" parent="FloorTiles" unique_id=1470941173]
+offset_left = 192.0
+offset_top = 29.0
+offset_right = 208.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.24987215, 0.31806558, 0.3976246, 1)
+
+[node name="Tile14" type="ColorRect" parent="FloorTiles" unique_id=1232958218]
+offset_left = 208.0
+offset_top = 29.0
+offset_right = 224.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.2540213, 0.32183754, 0.40095648, 1)
+
+[node name="Tile15" type="ColorRect" parent="FloorTiles" unique_id=629854077]
+offset_left = 224.0
+offset_top = 29.0
+offset_right = 240.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.22423922, 0.29476294, 0.3770406, 1)
+
+[node name="Tile16" type="ColorRect" parent="FloorTiles" unique_id=287795755]
+offset_left = 240.0
+offset_top = 29.0
+offset_right = 256.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.25641805, 0.32401642, 0.40288115, 1)
+
+[node name="Tile17" type="ColorRect" parent="FloorTiles" unique_id=1858705861]
+offset_left = 256.0
+offset_top = 29.0
+offset_right = 272.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.28400776, 0.34909797, 0.42503655, 1)
+
+[node name="Tile18" type="ColorRect" parent="FloorTiles" unique_id=868240870]
+offset_left = 272.0
+offset_top = 29.0
+offset_right = 288.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.24174479, 0.31067708, 0.39109808, 1)
+
+[node name="Tile19" type="ColorRect" parent="FloorTiles" unique_id=596800931]
+offset_left = 288.0
+offset_top = 29.0
+offset_right = 304.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.27876818, 0.34433472, 0.420829, 1)
+
+[node name="Tile20" type="ColorRect" parent="FloorTiles" unique_id=62949617]
+offset_left = 304.0
+offset_top = 29.0
+offset_right = 320.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.2813356, 0.34666872, 0.42289072, 1)
+
+[node name="Tile21" type="ColorRect" parent="FloorTiles" unique_id=965558056]
+offset_left = 320.0
+offset_top = 29.0
+offset_right = 336.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.28136128, 0.3466921, 0.42291135, 1)
+
+[node name="Tile22" type="ColorRect" parent="FloorTiles" unique_id=963129443]
+offset_left = 336.0
+offset_top = 29.0
+offset_right = 352.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.2359264, 0.30538765, 0.38642576, 1)
+
+[node name="Tile23" type="ColorRect" parent="FloorTiles" unique_id=1656570390]
+offset_left = 352.0
+offset_top = 29.0
+offset_right = 368.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.26040864, 0.32764423, 0.40608573, 1)
+
+[node name="Tile24" type="ColorRect" parent="FloorTiles" unique_id=1908507998]
+offset_left = 368.0
+offset_top = 29.0
+offset_right = 384.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.27763686, 0.34330624, 0.4199205, 1)
+
+[node name="Tile25" type="ColorRect" parent="FloorTiles" unique_id=679179648]
+offset_left = 384.0
+offset_top = 29.0
+offset_right = 400.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.22693317, 0.29721197, 0.37920392, 1)
+
+[node name="Tile26" type="ColorRect" parent="FloorTiles" unique_id=1682480940]
+offset_left = 400.0
+offset_top = 29.0
+offset_right = 416.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.26407498, 0.33097726, 0.4090299, 1)
+
+[node name="Tile27" type="ColorRect" parent="FloorTiles" unique_id=1185644478]
+offset_left = 416.0
+offset_top = 29.0
+offset_right = 432.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.2466922, 0.31517473, 0.39507103, 1)
+
+[node name="Tile28" type="ColorRect" parent="FloorTiles" unique_id=1318109817]
+offset_top = 45.0
+offset_right = 16.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.25343594, 0.3213054, 0.40048644, 1)
+
+[node name="Tile29" type="ColorRect" parent="FloorTiles" unique_id=778008632]
+offset_left = 16.0
+offset_top = 45.0
+offset_right = 32.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.25995296, 0.32722995, 0.4057198, 1)
+
+[node name="Tile30" type="ColorRect" parent="FloorTiles" unique_id=792164991]
+offset_left = 32.0
+offset_top = 45.0
+offset_right = 48.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.26454604, 0.3314055, 0.40940818, 1)
+
+[node name="Tile31" type="ColorRect" parent="FloorTiles" unique_id=1899632859]
+offset_left = 48.0
+offset_top = 45.0
+offset_right = 64.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.26191115, 0.32901013, 0.40729228, 1)
+
+[node name="Tile32" type="ColorRect" parent="FloorTiles" unique_id=335581294]
+offset_left = 64.0
+offset_top = 45.0
+offset_right = 80.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.25687262, 0.32442966, 0.4032462, 1)
+
+[node name="Tile33" type="ColorRect" parent="FloorTiles" unique_id=1165399919]
+offset_left = 80.0
+offset_top = 45.0
+offset_right = 96.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.26903158, 0.33548325, 0.4130102, 1)
+
+[node name="Tile34" type="ColorRect" parent="FloorTiles" unique_id=1893374911]
+offset_left = 96.0
+offset_top = 45.0
+offset_right = 112.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.24396689, 0.31269717, 0.3928825, 1)
+
+[node name="Tile35" type="ColorRect" parent="FloorTiles" unique_id=1411746208]
+offset_left = 112.0
+offset_top = 45.0
+offset_right = 128.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.23779863, 0.30708966, 0.3879292, 1)
+
+[node name="Tile36" type="ColorRect" parent="FloorTiles" unique_id=466941853]
+offset_left = 128.0
+offset_top = 45.0
+offset_right = 144.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.25738254, 0.32489324, 0.4036557, 1)
+
+[node name="Tile37" type="ColorRect" parent="FloorTiles" unique_id=638252859]
+offset_left = 144.0
+offset_top = 45.0
+offset_right = 160.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.26044196, 0.3276745, 0.4061125, 1)
+
+[node name="Tile38" type="ColorRect" parent="FloorTiles" unique_id=1613763920]
+offset_left = 160.0
+offset_top = 45.0
+offset_right = 176.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.2823314, 0.347574, 0.42369038, 1)
+
+[node name="Tile39" type="ColorRect" parent="FloorTiles" unique_id=1572409459]
+offset_left = 176.0
+offset_top = 45.0
+offset_right = 192.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.28563663, 0.35057876, 0.42634457, 1)
+
+[node name="Tile40" type="ColorRect" parent="FloorTiles" unique_id=843942814]
+offset_left = 192.0
+offset_top = 45.0
+offset_right = 208.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.22503825, 0.29548934, 0.37768224, 1)
+
+[node name="Tile41" type="ColorRect" parent="FloorTiles" unique_id=849257819]
+offset_left = 208.0
+offset_top = 45.0
+offset_right = 224.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.2243105, 0.29482773, 0.37709785, 1)
+
+[node name="Tile42" type="ColorRect" parent="FloorTiles" unique_id=118803486]
+offset_left = 224.0
+offset_top = 45.0
+offset_right = 240.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.27895483, 0.34450442, 0.4209789, 1)
+
+[node name="Tile43" type="ColorRect" parent="FloorTiles" unique_id=1091247728]
+offset_left = 240.0
+offset_top = 45.0
+offset_right = 256.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.2450872, 0.31371567, 0.39378217, 1)
+
+[node name="Tile44" type="ColorRect" parent="FloorTiles" unique_id=347218945]
+offset_left = 256.0
+offset_top = 45.0
+offset_right = 272.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.22824955, 0.2984087, 0.380261, 1)
+
+[node name="Tile45" type="ColorRect" parent="FloorTiles" unique_id=821050890]
+offset_left = 272.0
+offset_top = 45.0
+offset_right = 288.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.22783795, 0.29803452, 0.3799305, 1)
+
+[node name="Tile46" type="ColorRect" parent="FloorTiles" unique_id=759065084]
+offset_left = 288.0
+offset_top = 45.0
+offset_right = 304.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.27467868, 0.340617, 0.41754502, 1)
+
+[node name="Tile47" type="ColorRect" parent="FloorTiles" unique_id=1261553163]
+offset_left = 304.0
+offset_top = 45.0
+offset_right = 320.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.23140961, 0.30128148, 0.38279864, 1)
+
+[node name="Tile48" type="ColorRect" parent="FloorTiles" unique_id=300802863]
+offset_left = 320.0
+offset_top = 45.0
+offset_right = 336.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.24608038, 0.31461853, 0.3945797, 1)
+
+[node name="Tile49" type="ColorRect" parent="FloorTiles" unique_id=293674607]
+offset_left = 336.0
+offset_top = 45.0
+offset_right = 352.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.2737798, 0.33979982, 0.41682318, 1)
+
+[node name="Tile50" type="ColorRect" parent="FloorTiles" unique_id=1803885743]
+offset_left = 352.0
+offset_top = 45.0
+offset_right = 368.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.25475278, 0.32250252, 0.40154392, 1)
+
+[node name="Tile51" type="ColorRect" parent="FloorTiles" unique_id=1892649395]
+offset_left = 368.0
+offset_top = 45.0
+offset_right = 384.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.26807973, 0.33461794, 0.41224584, 1)
+
+[node name="Tile52" type="ColorRect" parent="FloorTiles" unique_id=961994471]
+offset_left = 384.0
+offset_top = 45.0
+offset_right = 400.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.25585845, 0.3235077, 0.4024318, 1)
+
+[node name="Tile53" type="ColorRect" parent="FloorTiles" unique_id=1232292535]
+offset_left = 400.0
+offset_top = 45.0
+offset_right = 416.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.26076484, 0.32796803, 0.40637177, 1)
+
+[node name="Tile54" type="ColorRect" parent="FloorTiles" unique_id=997150557]
+offset_left = 416.0
+offset_top = 45.0
+offset_right = 432.0
+offset_bottom = 61.0
+mouse_filter = 2
+color = Color(0.28348377, 0.3486216, 0.42461574, 1)
+
+[node name="Tile55" type="ColorRect" parent="FloorTiles" unique_id=1957926181]
+offset_top = 61.0
+offset_right = 16.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.24920912, 0.31746283, 0.39709216, 1)
+
+[node name="Tile56" type="ColorRect" parent="FloorTiles" unique_id=1415509227]
+offset_left = 16.0
+offset_top = 61.0
+offset_right = 32.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.23333076, 0.30302796, 0.38434136, 1)
+
+[node name="Tile57" type="ColorRect" parent="FloorTiles" unique_id=921872028]
+offset_left = 32.0
+offset_top = 61.0
+offset_right = 48.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.24263364, 0.31148514, 0.39181188, 1)
+
+[node name="Tile58" type="ColorRect" parent="FloorTiles" unique_id=1860817283]
+offset_left = 48.0
+offset_top = 61.0
+offset_right = 64.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.2487349, 0.31703174, 0.39671138, 1)
+
+[node name="Tile59" type="ColorRect" parent="FloorTiles" unique_id=1266225717]
+offset_left = 64.0
+offset_top = 61.0
+offset_right = 80.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.2806368, 0.34603345, 0.42232955, 1)
+
+[node name="Tile60" type="ColorRect" parent="FloorTiles" unique_id=1813685728]
+offset_left = 80.0
+offset_top = 61.0
+offset_right = 96.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.26451606, 0.33137825, 0.4093841, 1)
+
+[node name="Tile61" type="ColorRect" parent="FloorTiles" unique_id=1845999296]
+offset_left = 96.0
+offset_top = 61.0
+offset_right = 112.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.24542251, 0.31402048, 0.3940514, 1)
+
+[node name="Tile62" type="ColorRect" parent="FloorTiles" unique_id=1681771973]
+offset_left = 112.0
+offset_top = 61.0
+offset_right = 128.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.27606633, 0.3418785, 0.41865933, 1)
+
+[node name="Tile63" type="ColorRect" parent="FloorTiles" unique_id=748903456]
+offset_left = 128.0
+offset_top = 61.0
+offset_right = 144.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.27369097, 0.33971906, 0.41675183, 1)
+
+[node name="Tile64" type="ColorRect" parent="FloorTiles" unique_id=394043475]
+offset_left = 144.0
+offset_top = 61.0
+offset_right = 160.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.2546781, 0.32243466, 0.40148395, 1)
+
+[node name="Tile65" type="ColorRect" parent="FloorTiles" unique_id=1511265182]
+offset_left = 160.0
+offset_top = 61.0
+offset_right = 176.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.2488027, 0.31709337, 0.39676583, 1)
+
+[node name="Tile66" type="ColorRect" parent="FloorTiles" unique_id=2049209225]
+offset_left = 176.0
+offset_top = 61.0
+offset_right = 192.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.24493903, 0.31358096, 0.39366317, 1)
+
+[node name="Tile67" type="ColorRect" parent="FloorTiles" unique_id=694831827]
+offset_left = 192.0
+offset_top = 61.0
+offset_right = 208.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.25257352, 0.32052138, 0.3997939, 1)
+
+[node name="Tile68" type="ColorRect" parent="FloorTiles" unique_id=1509357010]
+offset_left = 208.0
+offset_top = 61.0
+offset_right = 224.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.25816196, 0.3256018, 0.4042816, 1)
+
+[node name="Tile69" type="ColorRect" parent="FloorTiles" unique_id=2206608]
+offset_left = 224.0
+offset_top = 61.0
+offset_right = 240.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.22378415, 0.29434922, 0.37667516, 1)
+
+[node name="Tile70" type="ColorRect" parent="FloorTiles" unique_id=1283124107]
+offset_left = 240.0
+offset_top = 61.0
+offset_right = 256.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.2766994, 0.342454, 0.4191677, 1)
+
+[node name="Tile71" type="ColorRect" parent="FloorTiles" unique_id=1885671433]
+offset_left = 256.0
+offset_top = 61.0
+offset_right = 272.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.24436364, 0.31305787, 0.3932011, 1)
+
+[node name="Tile72" type="ColorRect" parent="FloorTiles" unique_id=1929120460]
+offset_left = 272.0
+offset_top = 61.0
+offset_right = 288.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.23352763, 0.30320695, 0.38449946, 1)
+
+[node name="Tile73" type="ColorRect" parent="FloorTiles" unique_id=2087539738]
+offset_left = 288.0
+offset_top = 61.0
+offset_right = 304.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.2479943, 0.31635848, 0.39611664, 1)
+
+[node name="Tile74" type="ColorRect" parent="FloorTiles" unique_id=1091694734]
+offset_left = 304.0
+offset_top = 61.0
+offset_right = 320.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.2312622, 0.30114746, 0.38268027, 1)
+
+[node name="Tile75" type="ColorRect" parent="FloorTiles" unique_id=1585208241]
+offset_left = 320.0
+offset_top = 61.0
+offset_right = 336.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.2304771, 0.30043373, 0.3820498, 1)
+
+[node name="Tile76" type="ColorRect" parent="FloorTiles" unique_id=487283027]
+offset_left = 336.0
+offset_top = 61.0
+offset_right = 352.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.22933136, 0.29939216, 0.38112974, 1)
+
+[node name="Tile77" type="ColorRect" parent="FloorTiles" unique_id=339932272]
+offset_left = 352.0
+offset_top = 61.0
+offset_right = 368.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.25435632, 0.32214212, 0.40122554, 1)
+
+[node name="Tile78" type="ColorRect" parent="FloorTiles" unique_id=1815340424]
+offset_left = 368.0
+offset_top = 61.0
+offset_right = 384.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.25136387, 0.3194217, 0.39882252, 1)
+
+[node name="Tile79" type="ColorRect" parent="FloorTiles" unique_id=352741925]
+offset_left = 384.0
+offset_top = 61.0
+offset_right = 400.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.24869242, 0.31699312, 0.39667726, 1)
+
+[node name="Tile80" type="ColorRect" parent="FloorTiles" unique_id=129170867]
+offset_left = 400.0
+offset_top = 61.0
+offset_right = 416.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.23503962, 0.3045815, 0.38571364, 1)
+
+[node name="Tile81" type="ColorRect" parent="FloorTiles" unique_id=1335926315]
+offset_left = 416.0
+offset_top = 61.0
+offset_right = 432.0
+offset_bottom = 77.0
+mouse_filter = 2
+color = Color(0.25272372, 0.32065794, 0.3999145, 1)
+
+[node name="Tile82" type="ColorRect" parent="FloorTiles" unique_id=135946803]
+offset_top = 77.0
+offset_right = 16.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.27602503, 0.34184095, 0.4186262, 1)
+
+[node name="Tile83" type="ColorRect" parent="FloorTiles" unique_id=1969069084]
+offset_left = 16.0
+offset_top = 77.0
+offset_right = 32.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.27457926, 0.3405266, 0.41746515, 1)
+
+[node name="Tile84" type="ColorRect" parent="FloorTiles" unique_id=621093383]
+offset_left = 32.0
+offset_top = 77.0
+offset_right = 48.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.27026623, 0.33660567, 0.41400167, 1)
+
+[node name="Tile85" type="ColorRect" parent="FloorTiles" unique_id=1880155418]
+offset_left = 48.0
+offset_top = 77.0
+offset_right = 64.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.22743309, 0.29766646, 0.37960535, 1)
+
+[node name="Tile86" type="ColorRect" parent="FloorTiles" unique_id=1066271477]
+offset_left = 64.0
+offset_top = 77.0
+offset_right = 80.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.2831714, 0.34833762, 0.4243649, 1)
+
+[node name="Tile87" type="ColorRect" parent="FloorTiles" unique_id=1028393088]
+offset_left = 80.0
+offset_top = 77.0
+offset_right = 96.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.24356544, 0.31233224, 0.39256012, 1)
+
+[node name="Tile88" type="ColorRect" parent="FloorTiles" unique_id=2023227744]
+offset_left = 96.0
+offset_top = 77.0
+offset_right = 112.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.23399734, 0.30363396, 0.38487667, 1)
+
+[node name="Tile89" type="ColorRect" parent="FloorTiles" unique_id=1629465738]
+offset_left = 112.0
+offset_top = 77.0
+offset_right = 128.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.27728036, 0.34298214, 0.41963422, 1)
+
+[node name="Tile90" type="ColorRect" parent="FloorTiles" unique_id=1238548292]
+offset_left = 128.0
+offset_top = 77.0
+offset_right = 144.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.24055487, 0.30959535, 0.39014256, 1)
+
+[node name="Tile91" type="ColorRect" parent="FloorTiles" unique_id=469348375]
+offset_left = 144.0
+offset_top = 77.0
+offset_right = 160.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.24345267, 0.31222972, 0.39246958, 1)
+
+[node name="Tile92" type="ColorRect" parent="FloorTiles" unique_id=1267686353]
+offset_left = 160.0
+offset_top = 77.0
+offset_right = 176.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.27933407, 0.34484914, 0.42128342, 1)
+
+[node name="Tile93" type="ColorRect" parent="FloorTiles" unique_id=440476557]
+offset_left = 176.0
+offset_top = 77.0
+offset_right = 192.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.2721463, 0.33831483, 0.41551146, 1)
+
+[node name="Tile94" type="ColorRect" parent="FloorTiles" unique_id=281995408]
+offset_left = 192.0
+offset_top = 77.0
+offset_right = 208.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.268278, 0.3347982, 0.41240507, 1)
+
+[node name="Tile95" type="ColorRect" parent="FloorTiles" unique_id=882722968]
+offset_left = 208.0
+offset_top = 77.0
+offset_right = 224.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.25771803, 0.32519823, 0.4039251, 1)
+
+[node name="Tile96" type="ColorRect" parent="FloorTiles" unique_id=780072857]
+offset_left = 224.0
+offset_top = 77.0
+offset_right = 240.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.24710825, 0.31555295, 0.3954051, 1)
+
+[node name="Tile97" type="ColorRect" parent="FloorTiles" unique_id=1128451372]
+offset_left = 240.0
+offset_top = 77.0
+offset_right = 256.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.27446473, 0.34042248, 0.4173732, 1)
+
+[node name="Tile98" type="ColorRect" parent="FloorTiles" unique_id=1567615552]
+offset_left = 256.0
+offset_top = 77.0
+offset_right = 272.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.23409276, 0.30372068, 0.3849533, 1)
+
+[node name="Tile99" type="ColorRect" parent="FloorTiles" unique_id=1979878786]
+offset_left = 272.0
+offset_top = 77.0
+offset_right = 288.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.23264827, 0.30240753, 0.38379332, 1)
+
+[node name="Tile100" type="ColorRect" parent="FloorTiles" unique_id=169787544]
+offset_left = 288.0
+offset_top = 77.0
+offset_right = 304.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.25346723, 0.32133386, 0.40051156, 1)
+
+[node name="Tile101" type="ColorRect" parent="FloorTiles" unique_id=310685946]
+offset_left = 304.0
+offset_top = 77.0
+offset_right = 320.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.2808305, 0.34620953, 0.4224851, 1)
+
+[node name="Tile102" type="ColorRect" parent="FloorTiles" unique_id=691259672]
+offset_left = 320.0
+offset_top = 77.0
+offset_right = 336.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.23183623, 0.30166933, 0.38314122, 1)
+
+[node name="Tile103" type="ColorRect" parent="FloorTiles" unique_id=312313430]
+offset_left = 336.0
+offset_top = 77.0
+offset_right = 352.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.26413077, 0.33102798, 0.4090747, 1)
+
+[node name="Tile104" type="ColorRect" parent="FloorTiles" unique_id=525146314]
+offset_left = 352.0
+offset_top = 77.0
+offset_right = 368.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.2419284, 0.310844, 0.39124554, 1)
+
+[node name="Tile105" type="ColorRect" parent="FloorTiles" unique_id=715872578]
+offset_left = 368.0
+offset_top = 77.0
+offset_right = 384.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.28442645, 0.3494786, 0.42537275, 1)
+
+[node name="Tile106" type="ColorRect" parent="FloorTiles" unique_id=485212139]
+offset_left = 384.0
+offset_top = 77.0
+offset_right = 400.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.2476567, 0.31605157, 0.39584553, 1)
+
+[node name="Tile107" type="ColorRect" parent="FloorTiles" unique_id=26027538]
+offset_left = 400.0
+offset_top = 77.0
+offset_right = 416.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.24923298, 0.31748453, 0.39711136, 1)
+
+[node name="Tile108" type="ColorRect" parent="FloorTiles" unique_id=193920707]
+offset_left = 416.0
+offset_top = 77.0
+offset_right = 432.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.23380674, 0.3034607, 0.3847236, 1)
+
+[node name="Tile109" type="ColorRect" parent="FloorTiles" unique_id=2024732175]
+offset_top = 93.0
+offset_right = 16.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.28342384, 0.34856716, 0.42456764, 1)
+
+[node name="Tile110" type="ColorRect" parent="FloorTiles" unique_id=1132899481]
+offset_left = 16.0
+offset_top = 93.0
+offset_right = 32.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.27979276, 0.34526616, 0.42165178, 1)
+
+[node name="Tile111" type="ColorRect" parent="FloorTiles" unique_id=1570527715]
+offset_left = 32.0
+offset_top = 93.0
+offset_right = 48.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.27371043, 0.33973676, 0.41676745, 1)
+
+[node name="Tile112" type="ColorRect" parent="FloorTiles" unique_id=1898200054]
+offset_left = 48.0
+offset_top = 93.0
+offset_right = 64.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.2620788, 0.32916254, 0.4074269, 1)
+
+[node name="Tile113" type="ColorRect" parent="FloorTiles" unique_id=1782537774]
+offset_left = 64.0
+offset_top = 93.0
+offset_right = 80.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.27860174, 0.3441834, 0.42069533, 1)
+
+[node name="Tile114" type="ColorRect" parent="FloorTiles" unique_id=416827778]
+offset_left = 80.0
+offset_top = 93.0
+offset_right = 96.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.25173363, 0.31975785, 0.39911944, 1)
+
+[node name="Tile115" type="ColorRect" parent="FloorTiles" unique_id=38645805]
+offset_left = 96.0
+offset_top = 93.0
+offset_right = 112.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.25244346, 0.32040316, 0.39968947, 1)
+
+[node name="Tile116" type="ColorRect" parent="FloorTiles" unique_id=1674845091]
+offset_left = 112.0
+offset_top = 93.0
+offset_right = 128.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.23703301, 0.30639365, 0.38731438, 1)
+
+[node name="Tile117" type="ColorRect" parent="FloorTiles" unique_id=147811201]
+offset_left = 128.0
+offset_top = 93.0
+offset_right = 144.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.27593663, 0.34176058, 0.4185552, 1)
+
+[node name="Tile118" type="ColorRect" parent="FloorTiles" unique_id=1304319446]
+offset_left = 144.0
+offset_top = 93.0
+offset_right = 160.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.24115174, 0.31013796, 0.39062184, 1)
+
+[node name="Tile119" type="ColorRect" parent="FloorTiles" unique_id=947897452]
+offset_left = 160.0
+offset_top = 93.0
+offset_right = 176.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.28145298, 0.34677544, 0.42298496, 1)
+
+[node name="Tile120" type="ColorRect" parent="FloorTiles" unique_id=1770003046]
+offset_left = 176.0
+offset_top = 93.0
+offset_right = 192.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.2560915, 0.32371956, 0.40261894, 1)
+
+[node name="Tile121" type="ColorRect" parent="FloorTiles" unique_id=1555303374]
+offset_left = 192.0
+offset_top = 93.0
+offset_right = 208.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.2810557, 0.34641427, 0.42266592, 1)
+
+[node name="Tile122" type="ColorRect" parent="FloorTiles" unique_id=1066431147]
+offset_left = 208.0
+offset_top = 93.0
+offset_right = 224.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.22666995, 0.2969727, 0.37899253, 1)
+
+[node name="Tile123" type="ColorRect" parent="FloorTiles" unique_id=331306847]
+offset_left = 224.0
+offset_top = 93.0
+offset_right = 240.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.23220254, 0.3020023, 0.38343537, 1)
+
+[node name="Tile124" type="ColorRect" parent="FloorTiles" unique_id=99939877]
+offset_left = 240.0
+offset_top = 93.0
+offset_right = 256.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.28399378, 0.34908527, 0.42502534, 1)
+
+[node name="Tile125" type="ColorRect" parent="FloorTiles" unique_id=147126909]
+offset_left = 256.0
+offset_top = 93.0
+offset_right = 272.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.23000285, 0.3000026, 0.38166896, 1)
+
+[node name="Tile126" type="ColorRect" parent="FloorTiles" unique_id=2086671970]
+offset_left = 272.0
+offset_top = 93.0
+offset_right = 288.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.2820268, 0.3472971, 0.42344576, 1)
+
+[node name="Tile127" type="ColorRect" parent="FloorTiles" unique_id=208758315]
+offset_left = 288.0
+offset_top = 93.0
+offset_right = 304.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.28004962, 0.34549966, 0.42185804, 1)
+
+[node name="Tile128" type="ColorRect" parent="FloorTiles" unique_id=1412956959]
+offset_left = 304.0
+offset_top = 93.0
+offset_right = 320.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.2745154, 0.34046853, 0.4174139, 1)
+
+[node name="Tile129" type="ColorRect" parent="FloorTiles" unique_id=1927965162]
+offset_left = 320.0
+offset_top = 93.0
+offset_right = 336.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.23082149, 0.30074683, 0.38232636, 1)
+
+[node name="Tile130" type="ColorRect" parent="FloorTiles" unique_id=482661770]
+offset_left = 336.0
+offset_top = 93.0
+offset_right = 352.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.27393717, 0.33994287, 0.41694954, 1)
+
+[node name="Tile131" type="ColorRect" parent="FloorTiles" unique_id=1180419306]
+offset_left = 352.0
+offset_top = 93.0
+offset_right = 368.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.28208232, 0.3473476, 0.42349035, 1)
+
+[node name="Tile132" type="ColorRect" parent="FloorTiles" unique_id=1375443024]
+offset_left = 368.0
+offset_top = 93.0
+offset_right = 384.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.28382713, 0.34893376, 0.42489147, 1)
+
+[node name="Tile133" type="ColorRect" parent="FloorTiles" unique_id=974379527]
+offset_left = 384.0
+offset_top = 93.0
+offset_right = 400.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.25263974, 0.3205816, 0.39984706, 1)
+
+[node name="Tile134" type="ColorRect" parent="FloorTiles" unique_id=193477086]
+offset_left = 400.0
+offset_top = 93.0
+offset_right = 416.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.28548717, 0.35044292, 0.42622456, 1)
+
+[node name="Tile135" type="ColorRect" parent="FloorTiles" unique_id=1443554650]
+offset_left = 416.0
+offset_top = 93.0
+offset_right = 432.0
+offset_bottom = 109.0
+mouse_filter = 2
+color = Color(0.25862244, 0.32602042, 0.40465137, 1)
+
+[node name="Tile136" type="ColorRect" parent="FloorTiles" unique_id=1518203708]
+offset_top = 109.0
+offset_right = 16.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.23440981, 0.30400893, 0.3852079, 1)
+
+[node name="Tile137" type="ColorRect" parent="FloorTiles" unique_id=1768923191]
+offset_left = 16.0
+offset_top = 109.0
+offset_right = 32.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.25602332, 0.32365757, 0.4025642, 1)
+
+[node name="Tile138" type="ColorRect" parent="FloorTiles" unique_id=370445894]
+offset_left = 32.0
+offset_top = 109.0
+offset_right = 48.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.2591005, 0.326455, 0.40503526, 1)
+
+[node name="Tile139" type="ColorRect" parent="FloorTiles" unique_id=621428228]
+offset_left = 48.0
+offset_top = 109.0
+offset_right = 64.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.22977014, 0.29979104, 0.3814821, 1)
+
+[node name="Tile140" type="ColorRect" parent="FloorTiles" unique_id=745533772]
+offset_left = 64.0
+offset_top = 109.0
+offset_right = 80.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.26494545, 0.3317686, 0.40972894, 1)
+
+[node name="Tile141" type="ColorRect" parent="FloorTiles" unique_id=1619845074]
+offset_left = 80.0
+offset_top = 109.0
+offset_right = 96.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.27579093, 0.34162813, 0.4184382, 1)
+
+[node name="Tile142" type="ColorRect" parent="FloorTiles" unique_id=1099812489]
+offset_left = 96.0
+offset_top = 109.0
+offset_right = 112.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.25037515, 0.3185229, 0.39802855, 1)
+
+[node name="Tile143" type="ColorRect" parent="FloorTiles" unique_id=542112318]
+offset_left = 112.0
+offset_top = 109.0
+offset_right = 128.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.24194156, 0.31085595, 0.3912561, 1)
+
+[node name="Tile144" type="ColorRect" parent="FloorTiles" unique_id=1648869967]
+offset_left = 128.0
+offset_top = 109.0
+offset_right = 144.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.26582217, 0.33256564, 0.41043296, 1)
+
+[node name="Tile145" type="ColorRect" parent="FloorTiles" unique_id=1649856393]
+offset_left = 144.0
+offset_top = 109.0
+offset_right = 160.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.2414721, 0.3104292, 0.39087912, 1)
+
+[node name="Tile146" type="ColorRect" parent="FloorTiles" unique_id=2036112002]
+offset_left = 160.0
+offset_top = 109.0
+offset_right = 176.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.2526796, 0.3206178, 0.39987907, 1)
+
+[node name="Tile147" type="ColorRect" parent="FloorTiles" unique_id=2067629285]
+offset_left = 176.0
+offset_top = 109.0
+offset_right = 192.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.2650362, 0.3318511, 0.40980178, 1)
+
+[node name="Tile148" type="ColorRect" parent="FloorTiles" unique_id=1806780997]
+offset_left = 192.0
+offset_top = 109.0
+offset_right = 208.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.27537873, 0.3412534, 0.41810718, 1)
+
+[node name="Tile149" type="ColorRect" parent="FloorTiles" unique_id=458796914]
+offset_left = 208.0
+offset_top = 109.0
+offset_right = 224.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.22581771, 0.29619792, 0.37830818, 1)
+
+[node name="Tile150" type="ColorRect" parent="FloorTiles" unique_id=1248998701]
+offset_left = 224.0
+offset_top = 109.0
+offset_right = 240.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.24364991, 0.312409, 0.39262795, 1)
+
+[node name="Tile151" type="ColorRect" parent="FloorTiles" unique_id=6314590]
+offset_left = 240.0
+offset_top = 109.0
+offset_right = 256.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.26683205, 0.3334837, 0.41124392, 1)
+
+[node name="Tile152" type="ColorRect" parent="FloorTiles" unique_id=76434722]
+offset_left = 256.0
+offset_top = 109.0
+offset_right = 272.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.23745686, 0.30677897, 0.38765475, 1)
+
+[node name="Tile153" type="ColorRect" parent="FloorTiles" unique_id=7403081]
+offset_left = 272.0
+offset_top = 109.0
+offset_right = 288.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.2410593, 0.3100539, 0.39054763, 1)
+
+[node name="Tile154" type="ColorRect" parent="FloorTiles" unique_id=1761005764]
+offset_left = 288.0
+offset_top = 109.0
+offset_right = 304.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.27093548, 0.33721408, 0.4145391, 1)
+
+[node name="Tile155" type="ColorRect" parent="FloorTiles" unique_id=628969039]
+offset_left = 304.0
+offset_top = 109.0
+offset_right = 320.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.26911277, 0.33555704, 0.4130754, 1)
+
+[node name="Tile156" type="ColorRect" parent="FloorTiles" unique_id=964617030]
+offset_left = 320.0
+offset_top = 109.0
+offset_right = 336.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.243254, 0.31204912, 0.39231005, 1)
+
+[node name="Tile157" type="ColorRect" parent="FloorTiles" unique_id=694669825]
+offset_left = 336.0
+offset_top = 109.0
+offset_right = 352.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.26637602, 0.33306912, 0.41087773, 1)
+
+[node name="Tile158" type="ColorRect" parent="FloorTiles" unique_id=778314830]
+offset_left = 352.0
+offset_top = 109.0
+offset_right = 368.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.2401122, 0.30919293, 0.38978708, 1)
+
+[node name="Tile159" type="ColorRect" parent="FloorTiles" unique_id=555100636]
+offset_left = 368.0
+offset_top = 109.0
+offset_right = 384.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.27616423, 0.3419675, 0.41873795, 1)
+
+[node name="Tile160" type="ColorRect" parent="FloorTiles" unique_id=1640339429]
+offset_left = 384.0
+offset_top = 109.0
+offset_right = 400.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.23489264, 0.30444786, 0.38559562, 1)
+
+[node name="Tile161" type="ColorRect" parent="FloorTiles" unique_id=784312030]
+offset_left = 400.0
+offset_top = 109.0
+offset_right = 416.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.27583978, 0.34167254, 0.41847742, 1)
+
+[node name="Tile162" type="ColorRect" parent="FloorTiles" unique_id=261913658]
+offset_left = 416.0
+offset_top = 109.0
+offset_right = 432.0
+offset_bottom = 125.0
+mouse_filter = 2
+color = Color(0.27031344, 0.33664858, 0.41403958, 1)
+
+[node name="Tile163" type="ColorRect" parent="FloorTiles" unique_id=1736843166]
+offset_top = 125.0
+offset_right = 16.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.2577178, 0.325198, 0.40392488, 1)
+
+[node name="Tile164" type="ColorRect" parent="FloorTiles" unique_id=1220194239]
+offset_left = 16.0
+offset_top = 125.0
+offset_right = 32.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.2311041, 0.30100375, 0.3825533, 1)
+
+[node name="Tile165" type="ColorRect" parent="FloorTiles" unique_id=1404189584]
+offset_left = 32.0
+offset_top = 125.0
+offset_right = 48.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.26540193, 0.33218357, 0.41009548, 1)
+
+[node name="Tile166" type="ColorRect" parent="FloorTiles" unique_id=584766805]
+offset_left = 48.0
+offset_top = 125.0
+offset_right = 64.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.24156995, 0.31051815, 0.39095768, 1)
+
+[node name="Tile167" type="ColorRect" parent="FloorTiles" unique_id=1339654627]
+offset_left = 64.0
+offset_top = 125.0
+offset_right = 80.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.2410609, 0.31005538, 0.3905489, 1)
+
+[node name="Tile168" type="ColorRect" parent="FloorTiles" unique_id=1692756574]
+offset_left = 80.0
+offset_top = 125.0
+offset_right = 96.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.2496511, 0.31786466, 0.3974471, 1)
+
+[node name="Tile169" type="ColorRect" parent="FloorTiles" unique_id=1422766168]
+offset_left = 96.0
+offset_top = 125.0
+offset_right = 112.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.2294706, 0.29951873, 0.38124153, 1)
+
+[node name="Tile170" type="ColorRect" parent="FloorTiles" unique_id=1478736231]
+offset_left = 112.0
+offset_top = 125.0
+offset_right = 128.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.22871953, 0.29883593, 0.38063842, 1)
+
+[node name="Tile171" type="ColorRect" parent="FloorTiles" unique_id=387862546]
+offset_left = 128.0
+offset_top = 125.0
+offset_right = 144.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.23121004, 0.30110005, 0.38263837, 1)
+
+[node name="Tile172" type="ColorRect" parent="FloorTiles" unique_id=682528499]
+offset_left = 144.0
+offset_top = 125.0
+offset_right = 160.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.24233219, 0.3112111, 0.3915698, 1)
+
+[node name="Tile173" type="ColorRect" parent="FloorTiles" unique_id=258603296]
+offset_left = 160.0
+offset_top = 125.0
+offset_right = 176.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.22793896, 0.29812634, 0.3800116, 1)
+
+[node name="Tile174" type="ColorRect" parent="FloorTiles" unique_id=46192160]
+offset_left = 176.0
+offset_top = 125.0
+offset_right = 192.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.27961347, 0.34510314, 0.42150778, 1)
+
+[node name="Tile175" type="ColorRect" parent="FloorTiles" unique_id=745809470]
+offset_left = 192.0
+offset_top = 125.0
+offset_right = 208.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.24780178, 0.31618345, 0.39596203, 1)
+
+[node name="Tile176" type="ColorRect" parent="FloorTiles" unique_id=958931494]
+offset_left = 208.0
+offset_top = 125.0
+offset_right = 224.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.25509197, 0.3228109, 0.40181628, 1)
+
+[node name="Tile177" type="ColorRect" parent="FloorTiles" unique_id=1255030154]
+offset_left = 224.0
+offset_top = 125.0
+offset_right = 240.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.24750245, 0.31591132, 0.39572167, 1)
+
+[node name="Tile178" type="ColorRect" parent="FloorTiles" unique_id=490282140]
+offset_left = 240.0
+offset_top = 125.0
+offset_right = 256.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.23773462, 0.30703148, 0.3878778, 1)
+
+[node name="Tile179" type="ColorRect" parent="FloorTiles" unique_id=1494278471]
+offset_left = 256.0
+offset_top = 125.0
+offset_right = 272.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.2541739, 0.3219763, 0.40107906, 1)
+
+[node name="Tile180" type="ColorRect" parent="FloorTiles" unique_id=947570278]
+offset_left = 272.0
+offset_top = 125.0
+offset_right = 288.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.25236952, 0.32033592, 0.39963007, 1)
+
+[node name="Tile181" type="ColorRect" parent="FloorTiles" unique_id=1378293135]
+offset_left = 288.0
+offset_top = 125.0
+offset_right = 304.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.28429443, 0.34935856, 0.42526674, 1)
+
+[node name="Tile182" type="ColorRect" parent="FloorTiles" unique_id=1525249405]
+offset_left = 304.0
+offset_top = 125.0
+offset_right = 320.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.25062418, 0.31874925, 0.39822853, 1)
+
+[node name="Tile183" type="ColorRect" parent="FloorTiles" unique_id=5583474]
+offset_left = 320.0
+offset_top = 125.0
+offset_right = 336.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.2273551, 0.29759556, 0.37954274, 1)
+
+[node name="Tile184" type="ColorRect" parent="FloorTiles" unique_id=172858181]
+offset_left = 336.0
+offset_top = 125.0
+offset_right = 352.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.24320406, 0.3120037, 0.39226994, 1)
+
+[node name="Tile185" type="ColorRect" parent="FloorTiles" unique_id=2001353817]
+offset_left = 352.0
+offset_top = 125.0
+offset_right = 368.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.2380506, 0.30731875, 0.38813156, 1)
+
+[node name="Tile186" type="ColorRect" parent="FloorTiles" unique_id=196863122]
+offset_left = 368.0
+offset_top = 125.0
+offset_right = 384.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.22425306, 0.29477552, 0.3770517, 1)
+
+[node name="Tile187" type="ColorRect" parent="FloorTiles" unique_id=2044053099]
+offset_left = 384.0
+offset_top = 125.0
+offset_right = 400.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.23261438, 0.30237672, 0.38376608, 1)
+
+[node name="Tile188" type="ColorRect" parent="FloorTiles" unique_id=511043644]
+offset_left = 400.0
+offset_top = 125.0
+offset_right = 416.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.27203786, 0.33821625, 0.41542435, 1)
+
+[node name="Tile189" type="ColorRect" parent="FloorTiles" unique_id=1457733317]
+offset_left = 416.0
+offset_top = 125.0
+offset_right = 432.0
+offset_bottom = 141.0
+mouse_filter = 2
+color = Color(0.25694716, 0.32449743, 0.40330607, 1)
+
+[node name="Tile190" type="ColorRect" parent="FloorTiles" unique_id=1243269985]
+offset_top = 141.0
+offset_right = 16.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.2517308, 0.3197553, 0.39911717, 1)
+
+[node name="Tile191" type="ColorRect" parent="FloorTiles" unique_id=1400892822]
+offset_left = 16.0
+offset_top = 141.0
+offset_right = 32.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.23227222, 0.30206567, 0.38349134, 1)
+
+[node name="Tile192" type="ColorRect" parent="FloorTiles" unique_id=486671990]
+offset_left = 32.0
+offset_top = 141.0
+offset_right = 48.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.26768115, 0.3342556, 0.4119258, 1)
+
+[node name="Tile193" type="ColorRect" parent="FloorTiles" unique_id=2126660099]
+offset_left = 48.0
+offset_top = 141.0
+offset_right = 64.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.25442654, 0.32220596, 0.40128192, 1)
+
+[node name="Tile194" type="ColorRect" parent="FloorTiles" unique_id=981857904]
+offset_left = 64.0
+offset_top = 141.0
+offset_right = 80.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.24347869, 0.31225336, 0.39249048, 1)
+
+[node name="Tile195" type="ColorRect" parent="FloorTiles" unique_id=1288214216]
+offset_left = 80.0
+offset_top = 141.0
+offset_right = 96.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.23167732, 0.30152485, 0.3830136, 1)
+
+[node name="Tile196" type="ColorRect" parent="FloorTiles" unique_id=85893918]
+offset_left = 96.0
+offset_top = 141.0
+offset_right = 112.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.28266662, 0.34787875, 0.42395958, 1)
+
+[node name="Tile197" type="ColorRect" parent="FloorTiles" unique_id=50131241]
+offset_left = 112.0
+offset_top = 141.0
+offset_right = 128.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.25672767, 0.3242979, 0.40312982, 1)
+
+[node name="Tile198" type="ColorRect" parent="FloorTiles" unique_id=1889135772]
+offset_left = 128.0
+offset_top = 141.0
+offset_right = 144.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.27187937, 0.33807215, 0.41529706, 1)
+
+[node name="Tile199" type="ColorRect" parent="FloorTiles" unique_id=1755493407]
+offset_left = 144.0
+offset_top = 141.0
+offset_right = 160.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.25141189, 0.31946534, 0.39886105, 1)
+
+[node name="Tile200" type="ColorRect" parent="FloorTiles" unique_id=1691170549]
+offset_left = 160.0
+offset_top = 141.0
+offset_right = 176.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.23454064, 0.30412787, 0.38531294, 1)
+
+[node name="Tile201" type="ColorRect" parent="FloorTiles" unique_id=1658444554]
+offset_left = 176.0
+offset_top = 141.0
+offset_right = 192.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.23119968, 0.30109063, 0.38263005, 1)
+
+[node name="Tile202" type="ColorRect" parent="FloorTiles" unique_id=1421106155]
+offset_left = 192.0
+offset_top = 141.0
+offset_right = 208.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.22967225, 0.29970208, 0.38140348, 1)
+
+[node name="Tile203" type="ColorRect" parent="FloorTiles" unique_id=335343301]
+offset_left = 208.0
+offset_top = 141.0
+offset_right = 224.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.22469513, 0.2951774, 0.37740672, 1)
+
+[node name="Tile204" type="ColorRect" parent="FloorTiles" unique_id=233118662]
+offset_left = 224.0
+offset_top = 141.0
+offset_right = 240.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.27252144, 0.33865586, 0.41581267, 1)
+
+[node name="Tile205" type="ColorRect" parent="FloorTiles" unique_id=317929579]
+offset_left = 240.0
+offset_top = 141.0
+offset_right = 256.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.2560612, 0.323692, 0.4025946, 1)
+
+[node name="Tile206" type="ColorRect" parent="FloorTiles" unique_id=1917261887]
+offset_left = 256.0
+offset_top = 141.0
+offset_right = 272.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.2560744, 0.323704, 0.4026052, 1)
+
+[node name="Tile207" type="ColorRect" parent="FloorTiles" unique_id=1519279628]
+offset_left = 272.0
+offset_top = 141.0
+offset_right = 288.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.26107615, 0.32825106, 0.40662178, 1)
+
+[node name="Tile208" type="ColorRect" parent="FloorTiles" unique_id=1366796671]
+offset_left = 288.0
+offset_top = 141.0
+offset_right = 304.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.24644014, 0.31494558, 0.3948686, 1)
+
+[node name="Tile209" type="ColorRect" parent="FloorTiles" unique_id=892683432]
+offset_left = 304.0
+offset_top = 141.0
+offset_right = 320.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.22502127, 0.2954739, 0.3776686, 1)
+
+[node name="Tile210" type="ColorRect" parent="FloorTiles" unique_id=943833179]
+offset_left = 320.0
+offset_top = 141.0
+offset_right = 336.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.28525928, 0.3502357, 0.42604154, 1)
+
+[node name="Tile211" type="ColorRect" parent="FloorTiles" unique_id=730226906]
+offset_left = 336.0
+offset_top = 141.0
+offset_right = 352.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.24850558, 0.31682324, 0.3965272, 1)
+
+[node name="Tile212" type="ColorRect" parent="FloorTiles" unique_id=1100065650]
+offset_left = 352.0
+offset_top = 141.0
+offset_right = 368.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.27014804, 0.33649823, 0.41390678, 1)
+
+[node name="Tile213" type="ColorRect" parent="FloorTiles" unique_id=1555065720]
+offset_left = 368.0
+offset_top = 141.0
+offset_right = 384.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.2849222, 0.3499293, 0.42577088, 1)
+
+[node name="Tile214" type="ColorRect" parent="FloorTiles" unique_id=1410000942]
+offset_left = 384.0
+offset_top = 141.0
+offset_right = 400.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.22806711, 0.29824284, 0.3801145, 1)
+
+[node name="Tile215" type="ColorRect" parent="FloorTiles" unique_id=673640815]
+offset_left = 400.0
+offset_top = 141.0
+offset_right = 416.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.23752695, 0.30684268, 0.38771105, 1)
+
+[node name="Tile216" type="ColorRect" parent="FloorTiles" unique_id=163873965]
+offset_left = 416.0
+offset_top = 141.0
+offset_right = 432.0
+offset_bottom = 157.0
+mouse_filter = 2
+color = Color(0.26850313, 0.33500287, 0.41258585, 1)
+
+[node name="Tile217" type="ColorRect" parent="FloorTiles" unique_id=1975810632]
+offset_top = 157.0
+offset_right = 16.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.26356134, 0.33051032, 0.40861747, 1)
+
+[node name="Tile218" type="ColorRect" parent="FloorTiles" unique_id=1230932893]
+offset_left = 16.0
+offset_top = 157.0
+offset_right = 32.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.25410366, 0.3219124, 0.40102264, 1)
+
+[node name="Tile219" type="ColorRect" parent="FloorTiles" unique_id=1632650398]
+offset_left = 32.0
+offset_top = 157.0
+offset_right = 48.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.2636891, 0.33062646, 0.40872005, 1)
+
+[node name="Tile220" type="ColorRect" parent="FloorTiles" unique_id=1032412213]
+offset_left = 48.0
+offset_top = 157.0
+offset_right = 64.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.2550793, 0.32279935, 0.40180612, 1)
+
+[node name="Tile221" type="ColorRect" parent="FloorTiles" unique_id=88149948]
+offset_left = 64.0
+offset_top = 157.0
+offset_right = 80.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.25065535, 0.31877762, 0.39825356, 1)
+
+[node name="Tile222" type="ColorRect" parent="FloorTiles" unique_id=1648275618]
+offset_left = 80.0
+offset_top = 157.0
+offset_right = 96.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.26510838, 0.33191672, 0.40985978, 1)
+
+[node name="Tile223" type="ColorRect" parent="FloorTiles" unique_id=314512953]
+offset_left = 96.0
+offset_top = 157.0
+offset_right = 112.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.24528524, 0.3138957, 0.3939412, 1)
+
+[node name="Tile224" type="ColorRect" parent="FloorTiles" unique_id=315907001]
+offset_left = 112.0
+offset_top = 157.0
+offset_right = 128.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.24791855, 0.3162896, 0.39605582, 1)
+
+[node name="Tile225" type="ColorRect" parent="FloorTiles" unique_id=769980582]
+offset_left = 128.0
+offset_top = 157.0
+offset_right = 144.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.2621764, 0.3292513, 0.4075053, 1)
+
+[node name="Tile226" type="ColorRect" parent="FloorTiles" unique_id=876233680]
+offset_left = 144.0
+offset_top = 157.0
+offset_right = 160.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.2573855, 0.32489592, 0.40365806, 1)
+
+[node name="Tile227" type="ColorRect" parent="FloorTiles" unique_id=421562585]
+offset_left = 160.0
+offset_top = 157.0
+offset_right = 176.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.2346235, 0.3042032, 0.3853795, 1)
+
+[node name="Tile228" type="ColorRect" parent="FloorTiles" unique_id=352893528]
+offset_left = 176.0
+offset_top = 157.0
+offset_right = 192.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.2589212, 0.326292, 0.40489128, 1)
+
+[node name="Tile229" type="ColorRect" parent="FloorTiles" unique_id=2015713277]
+offset_left = 192.0
+offset_top = 157.0
+offset_right = 208.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.26840335, 0.33491215, 0.41250572, 1)
+
+[node name="Tile230" type="ColorRect" parent="FloorTiles" unique_id=1943037397]
+offset_left = 208.0
+offset_top = 157.0
+offset_right = 224.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.28390217, 0.34900197, 0.42495176, 1)
+
+[node name="Tile231" type="ColorRect" parent="FloorTiles" unique_id=251513508]
+offset_left = 224.0
+offset_top = 157.0
+offset_right = 240.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.27106896, 0.3373354, 0.4146463, 1)
+
+[node name="Tile232" type="ColorRect" parent="FloorTiles" unique_id=1023585703]
+offset_left = 240.0
+offset_top = 157.0
+offset_right = 256.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.24184574, 0.31076887, 0.39117917, 1)
+
+[node name="Tile233" type="ColorRect" parent="FloorTiles" unique_id=1191144991]
+offset_left = 256.0
+offset_top = 157.0
+offset_right = 272.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.26911995, 0.3355636, 0.41308117, 1)
+
+[node name="Tile234" type="ColorRect" parent="FloorTiles" unique_id=560207024]
+offset_left = 272.0
+offset_top = 157.0
+offset_right = 288.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.24248242, 0.31134766, 0.39169043, 1)
+
+[node name="Tile235" type="ColorRect" parent="FloorTiles" unique_id=623168604]
+offset_left = 288.0
+offset_top = 157.0
+offset_right = 304.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.2749706, 0.34088236, 0.41777945, 1)
+
+[node name="Tile236" type="ColorRect" parent="FloorTiles" unique_id=226279426]
+offset_left = 304.0
+offset_top = 157.0
+offset_right = 320.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.26063815, 0.32785285, 0.40627003, 1)
+
+[node name="Tile237" type="ColorRect" parent="FloorTiles" unique_id=1392226128]
+offset_left = 320.0
+offset_top = 157.0
+offset_right = 336.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.22693935, 0.2972176, 0.3792089, 1)
+
+[node name="Tile238" type="ColorRect" parent="FloorTiles" unique_id=1330705043]
+offset_left = 336.0
+offset_top = 157.0
+offset_right = 352.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.27651882, 0.34228984, 0.41902268, 1)
+
+[node name="Tile239" type="ColorRect" parent="FloorTiles" unique_id=210064446]
+offset_left = 352.0
+offset_top = 157.0
+offset_right = 368.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.23300907, 0.30273554, 0.38408306, 1)
+
+[node name="Tile240" type="ColorRect" parent="FloorTiles" unique_id=1602154175]
+offset_left = 368.0
+offset_top = 157.0
+offset_right = 384.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.24855633, 0.3168694, 0.39656797, 1)
+
+[node name="Tile241" type="ColorRect" parent="FloorTiles" unique_id=630710169]
+offset_left = 384.0
+offset_top = 157.0
+offset_right = 400.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.2338904, 0.30353674, 0.38479078, 1)
+
+[node name="Tile242" type="ColorRect" parent="FloorTiles" unique_id=55323437]
+offset_left = 400.0
+offset_top = 157.0
+offset_right = 416.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.23910834, 0.30828032, 0.38898095, 1)
+
+[node name="Tile243" type="ColorRect" parent="FloorTiles" unique_id=1054812919]
+offset_left = 416.0
+offset_top = 157.0
+offset_right = 432.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.27916265, 0.3446933, 0.42114577, 1)
+
+[node name="Tile244" type="ColorRect" parent="FloorTiles" unique_id=1360097753]
+offset_top = 173.0
+offset_right = 16.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.25639856, 0.3239987, 0.4028655, 1)
+
+[node name="Tile245" type="ColorRect" parent="FloorTiles" unique_id=1987338532]
+offset_left = 16.0
+offset_top = 173.0
+offset_right = 32.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.25594422, 0.32358566, 0.40250066, 1)
+
+[node name="Tile246" type="ColorRect" parent="FloorTiles" unique_id=285156003]
+offset_left = 32.0
+offset_top = 173.0
+offset_right = 48.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.27271998, 0.33883637, 0.4159721, 1)
+
+[node name="Tile247" type="ColorRect" parent="FloorTiles" unique_id=2024082827]
+offset_left = 48.0
+offset_top = 173.0
+offset_right = 64.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.27528515, 0.34116834, 0.41803205, 1)
+
+[node name="Tile248" type="ColorRect" parent="FloorTiles" unique_id=1403936930]
+offset_left = 64.0
+offset_top = 173.0
+offset_right = 80.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.2472589, 0.31568992, 0.39552608, 1)
+
+[node name="Tile249" type="ColorRect" parent="FloorTiles" unique_id=1616159372]
+offset_left = 80.0
+offset_top = 173.0
+offset_right = 96.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.22889577, 0.29899615, 0.38077995, 1)
+
+[node name="Tile250" type="ColorRect" parent="FloorTiles" unique_id=212470889]
+offset_left = 96.0
+offset_top = 173.0
+offset_right = 112.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.26333502, 0.33030456, 0.4084357, 1)
+
+[node name="Tile251" type="ColorRect" parent="FloorTiles" unique_id=674040471]
+offset_left = 112.0
+offset_top = 173.0
+offset_right = 128.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.23610431, 0.30554938, 0.3865686, 1)
+
+[node name="Tile252" type="ColorRect" parent="FloorTiles" unique_id=722075489]
+offset_left = 128.0
+offset_top = 173.0
+offset_right = 144.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.23507455, 0.30461323, 0.38574168, 1)
+
+[node name="Tile253" type="ColorRect" parent="FloorTiles" unique_id=1626123068]
+offset_left = 144.0
+offset_top = 173.0
+offset_right = 160.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.24882106, 0.31711006, 0.39678055, 1)
+
+[node name="Tile254" type="ColorRect" parent="FloorTiles" unique_id=652316030]
+offset_left = 160.0
+offset_top = 173.0
+offset_right = 176.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.26641053, 0.33310047, 0.41090542, 1)
+
+[node name="Tile255" type="ColorRect" parent="FloorTiles" unique_id=1168698805]
+offset_left = 176.0
+offset_top = 173.0
+offset_right = 192.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.2803389, 0.34576264, 0.42209035, 1)
+
+[node name="Tile256" type="ColorRect" parent="FloorTiles" unique_id=1400996768]
+offset_left = 192.0
+offset_top = 173.0
+offset_right = 208.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.27814332, 0.34376666, 0.42032722, 1)
+
+[node name="Tile257" type="ColorRect" parent="FloorTiles" unique_id=1956418009]
+offset_left = 208.0
+offset_top = 173.0
+offset_right = 224.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.25782263, 0.3252933, 0.40400907, 1)
+
+[node name="Tile258" type="ColorRect" parent="FloorTiles" unique_id=673925263]
+offset_left = 224.0
+offset_top = 173.0
+offset_right = 240.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.2247856, 0.29525965, 0.37747934, 1)
+
+[node name="Tile259" type="ColorRect" parent="FloorTiles" unique_id=1543232639]
+offset_left = 240.0
+offset_top = 173.0
+offset_right = 256.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.28034586, 0.345769, 0.42209592, 1)
+
+[node name="Tile260" type="ColorRect" parent="FloorTiles" unique_id=1252465982]
+offset_left = 256.0
+offset_top = 173.0
+offset_right = 272.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.27163938, 0.33785397, 0.41510436, 1)
+
+[node name="Tile261" type="ColorRect" parent="FloorTiles" unique_id=243231332]
+offset_left = 272.0
+offset_top = 173.0
+offset_right = 288.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.26230344, 0.32936677, 0.40760732, 1)
+
+[node name="Tile262" type="ColorRect" parent="FloorTiles" unique_id=1068829537]
+offset_left = 288.0
+offset_top = 173.0
+offset_right = 304.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.231095, 0.30099547, 0.38254598, 1)
+
+[node name="Tile263" type="ColorRect" parent="FloorTiles" unique_id=1731486971]
+offset_left = 304.0
+offset_top = 173.0
+offset_right = 320.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.24014275, 0.3092207, 0.3898116, 1)
+
+[node name="Tile264" type="ColorRect" parent="FloorTiles" unique_id=159444359]
+offset_left = 320.0
+offset_top = 173.0
+offset_right = 336.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.26034322, 0.32758474, 0.4060332, 1)
+
+[node name="Tile265" type="ColorRect" parent="FloorTiles" unique_id=1778774673]
+offset_left = 336.0
+offset_top = 173.0
+offset_right = 352.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.23810014, 0.30736378, 0.38817132, 1)
+
+[node name="Tile266" type="ColorRect" parent="FloorTiles" unique_id=1328591011]
+offset_left = 352.0
+offset_top = 173.0
+offset_right = 368.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.22742423, 0.2976584, 0.37959826, 1)
+
+[node name="Tile267" type="ColorRect" parent="FloorTiles" unique_id=942289360]
+offset_left = 368.0
+offset_top = 173.0
+offset_right = 384.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.27807108, 0.34370098, 0.4202692, 1)
+
+[node name="Tile268" type="ColorRect" parent="FloorTiles" unique_id=1720428934]
+offset_left = 384.0
+offset_top = 173.0
+offset_right = 400.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.27739453, 0.34308594, 0.41972592, 1)
+
+[node name="Tile269" type="ColorRect" parent="FloorTiles" unique_id=1633152970]
+offset_left = 400.0
+offset_top = 173.0
+offset_right = 416.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.2380419, 0.30731082, 0.38812456, 1)
+
+[node name="Tile270" type="ColorRect" parent="FloorTiles" unique_id=179598990]
+offset_left = 416.0
+offset_top = 173.0
+offset_right = 432.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.23302622, 0.30275112, 0.38409683, 1)
+
+[node name="Tile271" type="ColorRect" parent="FloorTiles" unique_id=1731333530]
+offset_top = 189.0
+offset_right = 16.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.26840362, 0.3349124, 0.41250595, 1)
+
+[node name="Tile272" type="ColorRect" parent="FloorTiles" unique_id=971993548]
+offset_left = 16.0
+offset_top = 189.0
+offset_right = 32.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.26815644, 0.33468768, 0.41230744, 1)
+
+[node name="Tile273" type="ColorRect" parent="FloorTiles" unique_id=910929849]
+offset_left = 32.0
+offset_top = 189.0
+offset_right = 48.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.26721546, 0.33383226, 0.41155183, 1)
+
+[node name="Tile274" type="ColorRect" parent="FloorTiles" unique_id=1367158701]
+offset_left = 48.0
+offset_top = 189.0
+offset_right = 64.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.25311312, 0.32101193, 0.4002272, 1)
+
+[node name="Tile275" type="ColorRect" parent="FloorTiles" unique_id=1569657025]
+offset_left = 64.0
+offset_top = 189.0
+offset_right = 80.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.22432823, 0.29484385, 0.3771121, 1)
+
+[node name="Tile276" type="ColorRect" parent="FloorTiles" unique_id=56758621]
+offset_left = 80.0
+offset_top = 189.0
+offset_right = 96.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.26378357, 0.33071235, 0.40879592, 1)
+
+[node name="Tile277" type="ColorRect" parent="FloorTiles" unique_id=1883065100]
+offset_left = 96.0
+offset_top = 189.0
+offset_right = 112.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.27863747, 0.3442159, 0.42072403, 1)
+
+[node name="Tile278" type="ColorRect" parent="FloorTiles" unique_id=1572405754]
+offset_left = 112.0
+offset_top = 189.0
+offset_right = 128.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.23441587, 0.30401444, 0.38521275, 1)
+
+[node name="Tile279" type="ColorRect" parent="FloorTiles" unique_id=113504620]
+offset_left = 128.0
+offset_top = 189.0
+offset_right = 144.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.24535292, 0.3139572, 0.39399555, 1)
+
+[node name="Tile280" type="ColorRect" parent="FloorTiles" unique_id=1307893263]
+offset_left = 144.0
+offset_top = 189.0
+offset_right = 160.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.27575853, 0.34159866, 0.41841215, 1)
+
+[node name="Tile281" type="ColorRect" parent="FloorTiles" unique_id=1853413095]
+offset_left = 160.0
+offset_top = 189.0
+offset_right = 176.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.26344952, 0.33040866, 0.40852767, 1)
+
+[node name="Tile282" type="ColorRect" parent="FloorTiles" unique_id=1369026257]
+offset_left = 176.0
+offset_top = 189.0
+offset_right = 192.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.2553067, 0.3230061, 0.40198871, 1)
+
+[node name="Tile283" type="ColorRect" parent="FloorTiles" unique_id=1902126799]
+offset_left = 192.0
+offset_top = 189.0
+offset_right = 208.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.2815656, 0.34687784, 0.4230754, 1)
+
+[node name="Tile284" type="ColorRect" parent="FloorTiles" unique_id=343014442]
+offset_left = 208.0
+offset_top = 189.0
+offset_right = 224.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.27191356, 0.33810323, 0.41532454, 1)
+
+[node name="Tile285" type="ColorRect" parent="FloorTiles" unique_id=561381077]
+offset_left = 224.0
+offset_top = 189.0
+offset_right = 240.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.2538473, 0.32167935, 0.40081677, 1)
+
+[node name="Tile286" type="ColorRect" parent="FloorTiles" unique_id=873518504]
+offset_left = 240.0
+offset_top = 189.0
+offset_right = 256.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.2316649, 0.30151355, 0.38300362, 1)
+
+[node name="Tile287" type="ColorRect" parent="FloorTiles" unique_id=592196241]
+offset_left = 256.0
+offset_top = 189.0
+offset_right = 272.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.23888525, 0.3080775, 0.3888018, 1)
+
+[node name="Tile288" type="ColorRect" parent="FloorTiles" unique_id=569574709]
+offset_left = 272.0
+offset_top = 189.0
+offset_right = 288.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.24497202, 0.31361094, 0.39368966, 1)
+
+[node name="Tile289" type="ColorRect" parent="FloorTiles" unique_id=1111645282]
+offset_left = 288.0
+offset_top = 189.0
+offset_right = 304.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.2722411, 0.338401, 0.41558754, 1)
+
+[node name="Tile290" type="ColorRect" parent="FloorTiles" unique_id=55605961]
+offset_left = 304.0
+offset_top = 189.0
+offset_right = 320.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.25481427, 0.32255843, 0.4015933, 1)
+
+[node name="Tile291" type="ColorRect" parent="FloorTiles" unique_id=454362992]
+offset_left = 320.0
+offset_top = 189.0
+offset_right = 336.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.26273772, 0.32976156, 0.40795606, 1)
+
+[node name="Tile292" type="ColorRect" parent="FloorTiles" unique_id=1428506076]
+offset_left = 336.0
+offset_top = 189.0
+offset_right = 352.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.24010856, 0.30918962, 0.38978416, 1)
+
+[node name="Tile293" type="ColorRect" parent="FloorTiles" unique_id=1586780590]
+offset_left = 352.0
+offset_top = 189.0
+offset_right = 368.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.26560664, 0.3323697, 0.41025987, 1)
+
+[node name="Tile294" type="ColorRect" parent="FloorTiles" unique_id=1731235414]
+offset_left = 368.0
+offset_top = 189.0
+offset_right = 384.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.23451193, 0.30410177, 0.38528988, 1)
+
+[node name="Tile295" type="ColorRect" parent="FloorTiles" unique_id=1017857854]
+offset_left = 384.0
+offset_top = 189.0
+offset_right = 400.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.22833376, 0.29848525, 0.38032863, 1)
+
+[node name="Tile296" type="ColorRect" parent="FloorTiles" unique_id=444478476]
+offset_left = 400.0
+offset_top = 189.0
+offset_right = 416.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.2823805, 0.34761864, 0.4237298, 1)
+
+[node name="Tile297" type="ColorRect" parent="FloorTiles" unique_id=254621989]
+offset_left = 416.0
+offset_top = 189.0
+offset_right = 432.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0.26924327, 0.33567572, 0.41318023, 1)
+
+[node name="Walkway" type="ColorRect" parent="." unique_id=1321704496]
+offset_left = 16.0
+offset_top = 143.0
+offset_right = 410.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.38431373, 0.40392157, 0.4745098, 1)
+
+[node name="Paving" type="ColorRect" parent="." unique_id=223309129]
+offset_left = 20.0
+offset_top = 146.0
+offset_right = 40.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving2" type="ColorRect" parent="." unique_id=1744762996]
+offset_left = 44.0
+offset_top = 146.0
+offset_right = 64.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving3" type="ColorRect" parent="." unique_id=1000002025]
+offset_left = 68.0
+offset_top = 146.0
+offset_right = 88.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving4" type="ColorRect" parent="." unique_id=1246076492]
+offset_left = 92.0
+offset_top = 146.0
+offset_right = 112.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving5" type="ColorRect" parent="." unique_id=81487576]
+offset_left = 116.0
+offset_top = 146.0
+offset_right = 136.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving6" type="ColorRect" parent="." unique_id=2057168700]
+offset_left = 140.0
+offset_top = 146.0
+offset_right = 160.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving7" type="ColorRect" parent="." unique_id=2135522950]
+offset_left = 164.0
+offset_top = 146.0
+offset_right = 184.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving8" type="ColorRect" parent="." unique_id=881795983]
+offset_left = 188.0
+offset_top = 146.0
+offset_right = 208.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving9" type="ColorRect" parent="." unique_id=742320930]
+offset_left = 212.0
+offset_top = 146.0
+offset_right = 232.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving10" type="ColorRect" parent="." unique_id=945049971]
+offset_left = 236.0
+offset_top = 146.0
+offset_right = 256.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving11" type="ColorRect" parent="." unique_id=1345035967]
+offset_left = 260.0
+offset_top = 146.0
+offset_right = 280.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving12" type="ColorRect" parent="." unique_id=500529331]
+offset_left = 284.0
+offset_top = 146.0
+offset_right = 304.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving13" type="ColorRect" parent="." unique_id=1635060016]
+offset_left = 308.0
+offset_top = 146.0
+offset_right = 328.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving14" type="ColorRect" parent="." unique_id=1914530296]
+offset_left = 332.0
+offset_top = 146.0
+offset_right = 352.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving15" type="ColorRect" parent="." unique_id=84329894]
+offset_left = 356.0
+offset_top = 146.0
+offset_right = 376.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving16" type="ColorRect" parent="." unique_id=1665014239]
+offset_left = 380.0
+offset_top = 146.0
+offset_right = 400.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="Paving17" type="ColorRect" parent="." unique_id=1475250374]
+offset_left = 404.0
+offset_top = 146.0
+offset_right = 424.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.44705883, 0.47058824, 0.54509807, 1)
+
+[node name="NorthWall" type="StaticBody2D" parent="." unique_id=18600938]
+position = Vector2(213, 35)
+
+[node name="Collision" type="CollisionShape2D" parent="NorthWall" unique_id=19688315]
+shape = SubResource("RectangleShape2D_vkjf4")
+
+[node name="Visual" type="ColorRect" parent="NorthWall" unique_id=949543150]
+offset_left = -213.0
+offset_top = -6.0
+offset_right = 213.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.4, 0.48235294, 0.4392157, 1)
+
+[node name="SouthWall" type="StaticBody2D" parent="." unique_id=2134368903]
+position = Vector2(213, 202)
+
+[node name="Collision" type="CollisionShape2D" parent="SouthWall" unique_id=314123769]
+shape = SubResource("RectangleShape2D_xcuc0")
+
+[node name="Visual" type="ColorRect" parent="SouthWall" unique_id=1069616793]
+offset_left = -213.0
+offset_top = -4.0
+offset_right = 213.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.29803923, 0.39215687, 0.36078432, 1)
+
+[node name="WestWall" type="StaticBody2D" parent="." unique_id=321337064]
+position = Vector2(6, 117)
+
+[node name="Collision" type="CollisionShape2D" parent="WestWall" unique_id=1026855134]
+shape = SubResource("RectangleShape2D_3ca5j")
+
+[node name="Visual" type="ColorRect" parent="WestWall" unique_id=1236134137]
+offset_left = -6.0
+offset_top = -88.0
+offset_right = 6.0
+offset_bottom = 88.0
+mouse_filter = 2
+color = Color(0.3254902, 0.42745098, 0.3882353, 1)
+
+[node name="EastWall" type="StaticBody2D" parent="." unique_id=1403552185]
+position = Vector2(420, 117)
+
+[node name="Collision" type="CollisionShape2D" parent="EastWall" unique_id=768305780]
+shape = SubResource("RectangleShape2D_ksmhy")
+
+[node name="Visual" type="ColorRect" parent="EastWall" unique_id=1275504412]
+offset_left = -6.0
+offset_top = -88.0
+offset_right = 6.0
+offset_bottom = 88.0
+mouse_filter = 2
+color = Color(0.3254902, 0.42745098, 0.3882353, 1)
+
+[node name="Pillar" type="ColorRect" parent="." unique_id=1849173865]
+offset_left = 20.0
+offset_top = 42.0
+offset_right = 32.0
+offset_bottom = 64.0
+mouse_filter = 2
+color = Color(0.6392157, 0.6627451, 0.5686275, 1)
+
+[node name="PillarCap" type="ColorRect" parent="." unique_id=2012898122]
+offset_left = 18.0
+offset_top = 40.0
+offset_right = 34.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.7294118, 0.7529412, 0.63529414, 1)
+
+[node name="Pillar2" type="ColorRect" parent="." unique_id=1149455129]
+offset_left = 393.0
+offset_top = 42.0
+offset_right = 405.0
+offset_bottom = 64.0
+mouse_filter = 2
+color = Color(0.6392157, 0.6627451, 0.5686275, 1)
+
+[node name="PillarCap2" type="ColorRect" parent="." unique_id=146601659]
+offset_left = 391.0
+offset_top = 40.0
+offset_right = 407.0
+offset_bottom = 45.0
+mouse_filter = 2
+color = Color(0.7294118, 0.7529412, 0.63529414, 1)
+
+[node name="RoomCamera" type="Camera2D" parent="." unique_id=116142581]
+position = Vector2(213, 120)
+metadata/psx_id = "room_camera"
+
+[node name="MemoryShrine" type="Node2D" parent="." unique_id=901459647]
+position = Vector2(40, 120)
+script = ExtResource("3_da4wt")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=246621547 node_paths=PackedStringArray("input_source", "movement", "combat", "interaction", "equipment", "inventory", "health", "visual") instance=ExtResource("4_nfcox")]
+position = Vector2(40, 158)
+collision_layer = 2
+collision_mask = 13
+motion_mode = 1
+script = ExtResource("5_sbina")
+input_source = NodePath("InputSource")
+movement = NodePath("Movement")
+combat = NodePath("Combat")
+interaction = NodePath("Interaction")
+equipment = NodePath("Equipment")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=230875826]
+position = Vector2(40, 158)
+metadata/psx_id = "entry"
+
+[node name="PuzzleSign" type="Node2D" parent="." unique_id=465900310 node_paths=PackedStringArray("visual")]
+position = Vector2(67, 79)
+script = ExtResource("6_st6g2")
+prompt = "Read the seal"
+text = "Place a pot on the moon plate. Throw from about 64 pixels away. Lever + plate + key opens the seal."
+visual = NodePath("Visual")
+
+[node name="Visual" type="Sprite2D" parent="PuzzleSign" unique_id=310110484]
+texture = ExtResource("7_v1d5t")
+offset = Vector2(0, -10)
+
+[node name="Lever" type="Node2D" parent="." unique_id=130084847 node_paths=PackedStringArray("visual")]
+position = Vector2(101, 75)
+script = ExtResource("6_st6g2")
+kind = 1
+prompt = "Pull lever"
+text = "The lever shifts the moonwell's gears."
+state_key = &"adventure_lever"
+visual = NodePath("Visual")
+
+[node name="Visual" type="Sprite2D" parent="Lever" unique_id=5406380]
+texture = ExtResource("8_f3nki")
+offset = Vector2(0, -10)
+
+[node name="MoonPot" type="CharacterBody2D" parent="." unique_id=2013065942 node_paths=PackedStringArray("visual")]
+position = Vector2(102, 149)
+collision_layer = 8
+script = ExtResource("9_4v677")
+visual = NodePath("Visual")
+
+[node name="Collision" type="CollisionShape2D" parent="MoonPot" unique_id=969397501]
+shape = SubResource("RectangleShape2D_74vsr")
+
+[node name="Shadow" type="Polygon2D" parent="MoonPot" unique_id=684763768]
+color = Color(0.06, 0.1, 0.15, 0.45)
+polygon = PackedVector2Array(7, 0, 6.0621777, 1.5, 3.5, 2.598076, 4.2861222e-16, 3, -3.5, 2.598076, -6.0621777, 1.5, -7, 3.673819e-16, -6.0621777, -1.5, -3.5, -2.598076, -1.2858367e-15, -3, 3.5, -2.598076, 6.0621777, -1.5)
+
+[node name="Visual" type="Sprite2D" parent="MoonPot" unique_id=757963697]
+texture = ExtResource("10_m6c1r")
+offset = Vector2(0, -10)
+
+[node name="SparePot" type="CharacterBody2D" parent="." unique_id=957742860 node_paths=PackedStringArray("visual")]
+position = Vector2(91, 174)
+collision_layer = 8
+script = ExtResource("9_4v677")
+visual = NodePath("Visual")
+
+[node name="Collision" type="CollisionShape2D" parent="SparePot" unique_id=848011678]
+shape = SubResource("RectangleShape2D_kcex5")
+
+[node name="Shadow" type="Polygon2D" parent="SparePot" unique_id=1238231624]
+color = Color(0.06, 0.1, 0.15, 0.45)
+polygon = PackedVector2Array(7, 0, 6.0621777, 1.5, 3.5, 2.598076, 4.2861222e-16, 3, -3.5, 2.598076, -6.0621777, 1.5, -7, 3.673819e-16, -6.0621777, -1.5, -3.5, -2.598076, -1.2858367e-15, -3, 3.5, -2.598076, 6.0621777, -1.5)
+
+[node name="Visual" type="Sprite2D" parent="SparePot" unique_id=1478509735]
+texture = ExtResource("10_m6c1r")
+offset = Vector2(0, -10)
+
+[node name="MoonPlate" type="Node2D" parent="." unique_id=322272361 node_paths=PackedStringArray("visual")]
+position = Vector2(196, 149)
+script = ExtResource("11_5301b")
+visual = NodePath("Visual")
+
+[node name="Visual" type="ColorRect" parent="MoonPlate" unique_id=69316998]
+offset_left = -12.0
+offset_top = -8.0
+offset_right = 12.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.49803922, 0.5686275, 0.6392157, 1)
+
+[node name="Inset" type="ColorRect" parent="MoonPlate/Visual" unique_id=100574825]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 21.0
+offset_bottom = 13.0
+mouse_filter = 2
+color = Color(0.25490198, 0.36078432, 0.45490196, 1)
+
+[node name="KeyChest" type="Node2D" parent="." unique_id=615174531 node_paths=PackedStringArray("visual")]
+position = Vector2(239, 77)
+script = ExtResource("6_st6g2")
+kind = 2
+prompt = "Open key chest"
+text = ""
+state_key = &"adventure_key_chest"
+item = ExtResource("12_bxjn7")
+visual = NodePath("Visual")
+
+[node name="Visual" type="Sprite2D" parent="KeyChest" unique_id=149147993]
+texture = ExtResource("13_c8v1g")
+offset = Vector2(0, -10)
+
+[node name="MoonGate" type="StaticBody2D" parent="." unique_id=1267341460 node_paths=PackedStringArray("visual", "collision")]
+position = Vector2(378, 145)
+script = ExtResource("14_wdber")
+required_flags = Array[StringName]([&"adventure_lever", &"adventure_plate"])
+required_item = &"shrine_key"
+visual = NodePath("Visual")
+collision = NodePath("Collision")
+
+[node name="Visual" type="ColorRect" parent="MoonGate" unique_id=363411435]
+offset_left = -5.0
+offset_top = -28.0
+offset_right = 5.0
+offset_bottom = 28.0
+mouse_filter = 2
+color = Color(0.8, 0.6784314, 0.47058824, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="MoonGate" unique_id=1032365276]
+shape = SubResource("RectangleShape2D_md6lv")
+
+[node name="UpperGateWall" type="StaticBody2D" parent="." unique_id=1095523537]
+position = Vector2(378, 78.5)
+
+[node name="Collision" type="CollisionShape2D" parent="UpperGateWall" unique_id=796812051]
+shape = SubResource("RectangleShape2D_qnq7s")
+
+[node name="Visual" type="ColorRect" parent="UpperGateWall" unique_id=1219163043]
+offset_left = -5.0
+offset_top = -38.5
+offset_right = 5.0
+offset_bottom = 38.5
+mouse_filter = 2
+color = Color(0.35686275, 0.4117647, 0.4745098, 1)
+
+[node name="LowerGateWall" type="StaticBody2D" parent="." unique_id=530654327]
+position = Vector2(378, 189)
+
+[node name="Collision" type="CollisionShape2D" parent="LowerGateWall" unique_id=365116954]
+shape = SubResource("RectangleShape2D_0olbi")
+
+[node name="Visual" type="ColorRect" parent="LowerGateWall" unique_id=1840223338]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.35686275, 0.4117647, 0.4745098, 1)
+
+[node name="JumpPit" type="Area2D" parent="." unique_id=669337436]
+position = Vector2(164, 91)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("15_lsxro")
+
+[node name="Visual" type="ColorRect" parent="JumpPit" unique_id=1966253198]
+offset_left = -12.0
+offset_top = -17.0
+offset_right = 12.0
+offset_bottom = 17.0
+mouse_filter = 2
+color = Color(0.06666667, 0.12156863, 0.1882353, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="JumpPit" unique_id=1104626908]
+shape = SubResource("RectangleShape2D_7of80")
+
+[node name="Exit" type="Area2D" parent="." unique_id=916971239]
+position = Vector2(400, 145)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("16_7h1by")
+destination = "res://lost_echoes/content/sanctuary.tscn"
+required_flag = &"adventure_gate"
+profile = SubResource("Resource_i0swt")
+
+[node name="Collision" type="CollisionShape2D" parent="Exit" unique_id=1495247809]
+shape = SubResource("RectangleShape2D_d50kl")
+
+[node name="Visual" type="ColorRect" parent="Exit" unique_id=307652678]
+offset_left = -5.0
+offset_top = -16.0
+offset_right = 5.0
+offset_bottom = 16.0
+mouse_filter = 2
+color = Color(0.6313726, 0.7372549, 0.6313726, 1)
+
+[node name="@Polygon2D@21458" type="Polygon2D" parent="Exit" unique_id=2132182567]
+color = Color(0.9372549, 0.9411765, 0.7411765, 1)
+polygon = PackedVector2Array(-3, -4, 4, 0, -3, 4)

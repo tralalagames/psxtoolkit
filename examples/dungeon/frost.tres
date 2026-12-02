@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/dungeon_spell.gd" id="1_82ldr"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/spark.svg" id="2_qqksl"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_m0tu0"]
+
+[sub_resource type="Resource" id="Resource_aybxq"]
+script = ExtResource("1_82ldr")
+damage = 35
+mana_cost = 9
+projectile_speed = 9.0
+item_id = &"frost"
+
+[resource]
+script = ExtResource("3_m0tu0")
+id = &"frost"
+display_name = "Frost orb"
+icon = ExtResource("2_qqksl")
+category = 3
+equipment_kind = 3
+behavior = SubResource("Resource_aybxq")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXGameDefinition" format=3 uid="uid://nuwegosnxiim"]
+
+[ext_resource type="Resource" uid="uid://crrsgd13od6jh" path="res://games/hor_shoot/player_settings.tres" id="1_vngyc"]
+[ext_resource type="Script" uid="uid://cisjqqgl01j1v" path="res://addons/psx_toolkit/resources/game_definition.gd" id="2_4r3kj"]
+
+[resource]
+script = ExtResource("2_4r3kj")
+title = "My Game"
+genre = "shmup"
+folder = "res://games/hor_shoot"
+content_folder = "res://games/hor_shoot/content"
+entry_scene = "res://games/hor_shoot/content/channel.tscn"
+player_settings = ExtResource("1_vngyc")
+inventory_enabled = false
+options = {
+"camera": 0,
+"examples": true,
+"formation": 0,
+"inventory": false
+}

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/spark.svg" id="1_ursb1"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_0iefw"]
+
+[resource]
+script = ExtResource("2_0iefw")
+id = &"rounds"
+display_name = "Rounds"
+description = "Reserve ammunition for both weapons."
+icon = ExtResource("1_ursb1")

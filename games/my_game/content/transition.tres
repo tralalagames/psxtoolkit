@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PSXTransition" format=3 uid="uid://d0sj14xfn2ghy"]
+
+[ext_resource type="Script" uid="uid://jqjsvv0vpml0" path="res://addons/psx_toolkit/resources/transition.gd" id="1_7pdsg"]
+
+[resource]
+script = ExtResource("1_7pdsg")
+duration = 0.4

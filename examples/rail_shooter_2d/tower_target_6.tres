@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXRailTarget" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rail_target.gd" id="1_tp6ny"]
+
+[resource]
+script = ExtResource("1_tp6ny")
+at_seconds = 20.0
+lifetime = 7.0
+location = Vector3(0.25, 0.38, 12)
+attack_delay = 2.5
+civilian = true

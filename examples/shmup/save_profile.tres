@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_n786o"]
+
+[resource]
+script = ExtResource("1_n786o")
+game_id = "shmup_0f60d1571b1e"
+currency_id = &"score"
+currency_title = "Score"

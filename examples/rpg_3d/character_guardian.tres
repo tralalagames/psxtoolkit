@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PSXRPGCharacter" format=3]
+
+[ext_resource type="PackedScene" path="res://examples/rpg_3d/model_guardian.tscn" id="1_lh2st"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="2_o3k8t"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="3_vi04g"]
+[ext_resource type="Resource" path="res://examples/rpg_3d/skill_starfall.tres" id="4_8pamy"]
+
+[resource]
+script = ExtResource("2_o3k8t")
+id = &"guardian"
+title = "Starwell Warden"
+role = ""
+health = 125
+mana = 20
+attack = 12
+defense = 5
+magic = 10
+speed = 6
+skills = Array[ExtResource("3_vi04g")]([ExtResource("4_8pamy")])
+color = Color(0.5176471, 0.6117647, 0.7607843, 1)
+model = ExtResource("1_lh2st")
+monster = true
+weakness = &"ice"

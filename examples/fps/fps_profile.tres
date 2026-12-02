@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="PSXFPSProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/fps/controls.tres" id="1_7qfk2"]
+[ext_resource type="Resource" path="res://examples/fps/inventory_layout.tres" id="2_lk8ww"]
+[ext_resource type="Resource" path="res://examples/fps/save_profile.tres" id="3_7s1tb"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/fps_profile.gd" id="4_c2jqs"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_tos5l"]
+[ext_resource type="Resource" path="res://examples/fps/pistol.tres" id="6_eiu8b"]
+[ext_resource type="Resource" path="res://examples/fps/rounds.tres" id="7_7w6t5"]
+[ext_resource type="Resource" path="res://examples/fps/medkit.tres" id="8_tl8ns"]
+[ext_resource type="Resource" path="res://examples/fps/transition.tres" id="9_1vsks"]
+
+[resource]
+script = ExtResource("4_c2jqs")
+jump_speed = 6.0
+combat_view = 1
+allow_view_switch = false
+walk_speed = 4.8
+run_multiplier = 1.5
+inventory_capacity = 16
+stack_limits = {
+"medkit": 9,
+"rounds": 240
+}
+starting_items = Array[ExtResource("5_tos5l")]([ExtResource("6_eiu8b"), ExtResource("7_7w6t5"), ExtResource("8_tl8ns")])
+starting_quantities = Array[int]([1, 64, 2])
+controls = ExtResource("1_7qfk2")
+inventory_layout = ExtResource("2_lk8ww")
+save_profile = ExtResource("3_7s1tb")
+transition = ExtResource("9_1vsks")
+entry_scene = "res://examples/fps/outpost.tscn"
+menu_scene = "res://examples/timeline/workshop.tscn"
+menu_caption = "Return to workshop"
+pitch_limit_degrees = 85.0

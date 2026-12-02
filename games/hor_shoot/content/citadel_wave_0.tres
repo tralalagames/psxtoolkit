@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PSXShmupWave" format=3 uid="uid://destkmfcvhphk"]
+
+[ext_resource type="Script" uid="uid://hey6lgaay5lm" path="res://addons/psx_toolkit/resources/shmup_wave.gd" id="1_i4vok"]
+
+[resource]
+script = ExtResource("1_i4vok")
+speed = 48.0
+drops_power = true

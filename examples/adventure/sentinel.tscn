@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/enemy.gd" id="1_xbv6k"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/slime.svg" id="2_nywnf"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_s7lgu"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/enemy_brain.gd" id="4_hoy20"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/boss_phase.gd" id="5_2iax5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r4gln"]
+size = Vector2(12, 8)
+
+[sub_resource type="Resource" id="Resource_e3qf5"]
+resource_name = "Phase 1 - marked charge"
+script = ExtResource("5_2iax5")
+recovery_seconds = 0.8
+speed = 55.0
+
+[node name="Sentinel" type="CharacterBody2D" unique_id=156788386 node_paths=PackedStringArray("health", "brain", "visual")]
+collision_layer = 2
+collision_mask = 13
+motion_mode = 1
+script = ExtResource("1_xbv6k")
+health = NodePath("Health")
+brain = NodePath("Brain")
+visual = NodePath("Visual")
+title = "Moss Sentinel"
+defeated_flag = &"adventure_sentinel_defeated"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=879619022]
+shape = SubResource("RectangleShape2D_r4gln")
+
+[node name="Shadow" type="Polygon2D" parent="." unique_id=860043519]
+color = Color(0.06, 0.1, 0.15, 0.45)
+polygon = PackedVector2Array(8, 0, 6.928203, 1.5, 4, 2.598076, 4.8984254e-16, 3, -4, 2.598076, -6.928203, 1.5, -8, 3.673819e-16, -6.928203, -1.5, -4, -2.598076, -1.4695276e-15, -3, 4, -2.598076, 6.928203, -1.5)
+
+[node name="Visual" type="Sprite2D" parent="." unique_id=2012614874]
+texture = ExtResource("2_nywnf")
+offset = Vector2(0, -10)
+
+[node name="Health" type="Node" parent="." unique_id=924145476]
+script = ExtResource("3_s7lgu")
+maximum = 3
+invulnerability_seconds = 0.25
+
+[node name="Brain" type="Node" parent="." unique_id=995834881]
+script = ExtResource("4_hoy20")
+phases = Array[ExtResource("5_2iax5")]([SubResource("Resource_e3qf5")])

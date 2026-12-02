@@ -1,0 +1,292 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/stage.gd" id="1_67t4k"]
+[ext_resource type="Resource" path="res://examples/metroidvania/world.tres" id="2_3kpyc"]
+[ext_resource type="PackedScene" path="res://examples/metroidvania/player.tscn" id="3_tto0u"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/player.gd" id="4_pilhs"]
+[ext_resource type="Resource" path="res://examples/metroidvania/preset.tres" id="5_q842x"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/marker.gd" id="6_u8h85"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/pickup.gd" id="7_w8xye"]
+[ext_resource type="Resource" path="res://examples/metroidvania/wing_charm.tres" id="8_638y3"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/enemy.gd" id="9_q716w"]
+[ext_resource type="Resource" path="res://examples/metroidvania/trail_gun.tres" id="10_y7cir"]
+[ext_resource type="Resource" path="res://examples/metroidvania/trail_coins.tres" id="11_sdnv2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r6ef2"]
+size = Vector2(760, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8iu1w"]
+size = Vector2(8, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pudsp"]
+size = Vector2(8, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cteko"]
+size = Vector2(60, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_en8k7"]
+size = Vector2(65, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12gki"]
+size = Vector2(28, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_me8uq"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_erlma"]
+size = Vector2(28, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ybf8w"]
+size = Vector2(18, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s285d"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cgeg7"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ic6wx"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nolnv"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kmcu7"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ni040"]
+size = Vector2(14, 18)
+
+[node name="Laboratory" type="Node2D" unique_id=1878267902]
+script = ExtResource("1_67t4k")
+world = ExtResource("2_3kpyc")
+stage_id = &"laboratory"
+title = "Root Laboratory"
+stage_width = 760.0
+background = Color(0.1882353, 0.18039216, 0.2901961, 1)
+
+[node name="Terrain" type="Node2D" parent="." unique_id=1639140428]
+
+[node name="Floor" type="StaticBody2D" parent="Terrain" unique_id=540250104]
+position = Vector2(380, 215.5)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/Floor" unique_id=378416887]
+shape = SubResource("RectangleShape2D_r6ef2")
+
+[node name="@Polygon2D@118" type="Polygon2D" parent="Terrain/Floor" unique_id=860491812]
+color = Color(0.38431373, 0.4, 0.4862745, 1)
+polygon = PackedVector2Array(-380, -17.5, 380, -17.5, 380, 17.5, -380, 17.5)
+
+[node name="@Line2D@119" type="Line2D" parent="Terrain/Floor" unique_id=2097769549]
+points = PackedVector2Array(-380, -16.5, 380, -16.5)
+width = 3.0
+default_color = Color(0.5382353, 0.55, 0.6147059, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Terrain" unique_id=845263054]
+position = Vector2(-4, 120)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/LeftWall" unique_id=677188335]
+shape = SubResource("RectangleShape2D_8iu1w")
+
+[node name="@Polygon2D@120" type="Polygon2D" parent="Terrain/LeftWall" unique_id=1695344653]
+color = Color(0.38431373, 0.4, 0.4862745, 1)
+polygon = PackedVector2Array(-4, -120, 4, -120, 4, 120, -4, 120)
+
+[node name="@Line2D@121" type="Line2D" parent="Terrain/LeftWall" unique_id=460092062]
+points = PackedVector2Array(-4, -119, 4, -119)
+width = 3.0
+default_color = Color(0.5382353, 0.55, 0.6147059, 1)
+
+[node name="RightWall" type="StaticBody2D" parent="Terrain" unique_id=1440533531]
+position = Vector2(764, 120)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/RightWall" unique_id=108854153]
+shape = SubResource("RectangleShape2D_pudsp")
+
+[node name="@Polygon2D@122" type="Polygon2D" parent="Terrain/RightWall" unique_id=2042059374]
+color = Color(0.38431373, 0.4, 0.4862745, 1)
+polygon = PackedVector2Array(-4, -120, 4, -120, 4, 120, -4, 120)
+
+[node name="@Line2D@123" type="Line2D" parent="Terrain/RightWall" unique_id=1430523297]
+points = PackedVector2Array(-4, -119, 4, -119)
+width = 3.0
+default_color = Color(0.5382353, 0.55, 0.6147059, 1)
+
+[node name="StepOne" type="StaticBody2D" parent="Terrain" unique_id=1267000890]
+position = Vector2(210, 172)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/StepOne" unique_id=470197679]
+shape = SubResource("RectangleShape2D_cteko")
+one_way_collision = true
+
+[node name="@Polygon2D@124" type="Polygon2D" parent="Terrain/StepOne" unique_id=164111176]
+color = Color(0.44313726, 0.45882353, 0.5529412, 1)
+polygon = PackedVector2Array(-30, -5, 30, -5, 30, 5, -30, 5)
+
+[node name="@Line2D@125" type="Line2D" parent="Terrain/StepOne" unique_id=468940362]
+points = PackedVector2Array(-30, -4, 30, -4)
+width = 3.0
+default_color = Color(0.58235294, 0.59411764, 0.6647059, 1)
+
+[node name="StepTwo" type="StaticBody2D" parent="Terrain" unique_id=2073759294]
+position = Vector2(318.5, 140)
+collision_mask = 0
+
+[node name="Collision" type="CollisionShape2D" parent="Terrain/StepTwo" unique_id=1456713109]
+shape = SubResource("RectangleShape2D_en8k7")
+one_way_collision = true
+
+[node name="@Polygon2D@126" type="Polygon2D" parent="Terrain/StepTwo" unique_id=77510397]
+color = Color(0.44313726, 0.45882353, 0.5529412, 1)
+polygon = PackedVector2Array(-32.5, -5, 32.5, -5, 32.5, 5, -32.5, 5)
+
+[node name="@Line2D@127" type="Line2D" parent="Terrain/StepTwo" unique_id=1922325870]
+points = PackedVector2Array(-32.5, -4, 32.5, -4)
+width = 3.0
+default_color = Color(0.58235294, 0.59411764, 0.6647059, 1)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1398747211]
+position = Vector2(213, 120)
+limit_left = 0
+limit_top = 0
+limit_right = 760
+limit_bottom = 240
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=605617456 node_paths=PackedStringArray("input_source", "movement", "combat", "inventory", "equipment", "health") instance=ExtResource("3_tto0u")]
+position = Vector2(46, 196)
+collision_layer = 2
+floor_snap_length = 4.0
+script = ExtResource("4_pilhs")
+preset = ExtResource("5_q842x")
+input_source = NodePath("InputSource")
+movement = NodePath("Movement")
+combat = NodePath("Combat")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+health = NodePath("Health")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1552312452]
+position = Vector2(46, 196)
+metadata/psx_id = "entry"
+
+[node name="FromRight" type="Marker2D" parent="." unique_id=593183564]
+position = Vector2(660, 196)
+metadata/psx_id = "from_right"
+
+[node name="Door" type="Area2D" parent="." unique_id=572116833]
+position = Vector2(22, 198)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_u8h85")
+kind = 4
+target_id = &"atrium"
+spawn_id = &"from_right"
+
+[node name="Collision" type="CollisionShape2D" parent="Door" unique_id=1233234995]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_12gki")
+
+[node name="WingCharm" type="Area2D" parent="." unique_id=938517268]
+position = Vector2(620, 177)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_w8xye")
+item = ExtResource("8_638y3")
+state_key = &"world:side_f257597a970e:laboratory:wing"
+presentation = true
+
+[node name="Collision" type="CollisionShape2D" parent="WingCharm" unique_id=1085328040]
+shape = SubResource("RectangleShape2D_me8uq")
+
+[node name="Checkpoint" type="Area2D" parent="." unique_id=557317797]
+position = Vector2(395, 198)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("6_u8h85")
+
+[node name="Collision" type="CollisionShape2D" parent="Checkpoint" unique_id=1141466108]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_erlma")
+
+[node name="Turret" type="CharacterBody2D" parent="." unique_id=1713256842]
+position = Vector2(470, 198)
+collision_layer = 4
+script = ExtResource("9_q716w")
+hit_points = 3
+shooter = true
+
+[node name="Collision" type="CollisionShape2D" parent="Turret" unique_id=394519016]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_ybf8w")
+
+[node name="TrailGun" type="Area2D" parent="." unique_id=147146819]
+position = Vector2(320, 113)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_w8xye")
+item = ExtResource("10_y7cir")
+state_key = &"world:side_f257597a970e:laboratory:gun"
+presentation = true
+
+[node name="Collision" type="CollisionShape2D" parent="TrailGun" unique_id=216841282]
+shape = SubResource("RectangleShape2D_s285d")
+
+[node name="TrailCoins" type="Area2D" parent="." unique_id=1520375749]
+position = Vector2(165, 177)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_w8xye")
+item = ExtResource("11_sdnv2")
+state_key = &"world:side_f257597a970e:laboratory:coin_165"
+
+[node name="Collision" type="CollisionShape2D" parent="TrailCoins" unique_id=1770168946]
+shape = SubResource("RectangleShape2D_cgeg7")
+
+[node name="TrailCoins2" type="Area2D" parent="." unique_id=658301960]
+position = Vector2(235, 144)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_w8xye")
+item = ExtResource("11_sdnv2")
+state_key = &"world:side_f257597a970e:laboratory:coin_235"
+
+[node name="Collision" type="CollisionShape2D" parent="TrailCoins2" unique_id=1529810232]
+shape = SubResource("RectangleShape2D_ic6wx")
+
+[node name="TrailCoins3" type="Area2D" parent="." unique_id=1399309454]
+position = Vector2(340, 112)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_w8xye")
+item = ExtResource("11_sdnv2")
+state_key = &"world:side_f257597a970e:laboratory:coin_340"
+
+[node name="Collision" type="CollisionShape2D" parent="TrailCoins3" unique_id=777100068]
+shape = SubResource("RectangleShape2D_nolnv")
+
+[node name="TrailCoins4" type="Area2D" parent="." unique_id=753556936]
+position = Vector2(580, 177)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_w8xye")
+item = ExtResource("11_sdnv2")
+state_key = &"world:side_f257597a970e:laboratory:coin_580"
+
+[node name="Collision" type="CollisionShape2D" parent="TrailCoins4" unique_id=665300417]
+shape = SubResource("RectangleShape2D_kmcu7")
+
+[node name="TrailCoins5" type="Area2D" parent="." unique_id=737314443]
+position = Vector2(670, 177)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_w8xye")
+item = ExtResource("11_sdnv2")
+state_key = &"world:side_f257597a970e:laboratory:coin_670"
+
+[node name="Collision" type="CollisionShape2D" parent="TrailCoins5" unique_id=18865333]
+shape = SubResource("RectangleShape2D_ni040")

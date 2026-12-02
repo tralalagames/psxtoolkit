@@ -1,0 +1,248 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/field_room.gd" id="1_8tawh"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/rpg_profile.tres" id="2_evoqm"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/field_art_2d.gd" id="3_adglk"]
+[ext_resource type="PackedScene" path="res://examples/rpg_2d/player.tscn" id="4_q5vy5"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/player_2d.gd" id="5_seh4w"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/marker.gd" id="6_f4p2r"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/encounter_0.tres" id="7_65uc7"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/turn_based_rpg/actor_2d.gd" id="8_6fifp"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/character_bramble.tres" id="9_6g8tu"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/encounter_1.tres" id="10_nkswr"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/encounter_2.tres" id="11_s3ky7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uktd5"]
+size = Vector2(426, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wtdqo"]
+size = Vector2(426, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qroc8"]
+size = Vector2(12, 195)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjddl"]
+size = Vector2(12, 195)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cjdm7"]
+size = Vector2(16, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vl5te"]
+size = Vector2(16, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnh3q"]
+size = Vector2(16, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2h2n7"]
+size = Vector2(16, 20)
+
+[node name="StarwellHamlet" type="Node2D" unique_id=850741020]
+script = ExtResource("1_8tawh")
+rpg_profile = ExtResource("2_evoqm")
+title = "STARWELL HAMLET"
+
+[node name="GroundArt" type="Node2D" parent="." unique_id=1689866296]
+script = ExtResource("3_adglk")
+
+[node name="@StaticBody2D@4" type="StaticBody2D" parent="." unique_id=420528345]
+position = Vector2(213, 25)
+
+[node name="@CollisionShape2D@3" type="CollisionShape2D" parent="@StaticBody2D@4" unique_id=622634182]
+shape = SubResource("RectangleShape2D_uktd5")
+
+[node name="@StaticBody2D@6" type="StaticBody2D" parent="." unique_id=1437344189]
+position = Vector2(213, 210)
+
+[node name="@CollisionShape2D@5" type="CollisionShape2D" parent="@StaticBody2D@6" unique_id=1400868683]
+shape = SubResource("RectangleShape2D_wtdqo")
+
+[node name="@StaticBody2D@8" type="StaticBody2D" parent="." unique_id=1854420256]
+position = Vector2(6, 117.5)
+
+[node name="@CollisionShape2D@7" type="CollisionShape2D" parent="@StaticBody2D@8" unique_id=1885501705]
+shape = SubResource("RectangleShape2D_qroc8")
+
+[node name="@StaticBody2D@10" type="StaticBody2D" parent="." unique_id=1063984516]
+position = Vector2(420, 117.5)
+
+[node name="@CollisionShape2D@9" type="CollisionShape2D" parent="@StaticBody2D@10" unique_id=723249115]
+shape = SubResource("RectangleShape2D_xjddl")
+
+[node name="@StaticBody2D@12" type="StaticBody2D" parent="." unique_id=689494795]
+position = Vector2(40, 116)
+
+[node name="@CollisionShape2D@11" type="CollisionShape2D" parent="@StaticBody2D@12" unique_id=1851165866]
+shape = SubResource("RectangleShape2D_cjdm7")
+
+[node name="@Polygon2D@13" type="Polygon2D" parent="." unique_id=225143083]
+position = Vector2(40, 116)
+color = Color(0.23529412, 0.36078432, 0.3254902, 1)
+polygon = PackedVector2Array(-13, -6, -10, -25, 0, -34, 12, -23, 15, -6)
+
+[node name="@StaticBody2D@15" type="StaticBody2D" parent="." unique_id=2027594102]
+position = Vector2(150, 115)
+
+[node name="@CollisionShape2D@14" type="CollisionShape2D" parent="@StaticBody2D@15" unique_id=1099276472]
+shape = SubResource("RectangleShape2D_vl5te")
+
+[node name="@Polygon2D@16" type="Polygon2D" parent="." unique_id=1460649006]
+position = Vector2(150, 115)
+color = Color(0.23529412, 0.36078432, 0.3254902, 1)
+polygon = PackedVector2Array(-13, -6, -10, -25, 0, -34, 12, -23, 15, -6)
+
+[node name="@StaticBody2D@18" type="StaticBody2D" parent="." unique_id=1316457501]
+position = Vector2(280, 115)
+
+[node name="@CollisionShape2D@17" type="CollisionShape2D" parent="@StaticBody2D@18" unique_id=749296684]
+shape = SubResource("RectangleShape2D_tnh3q")
+
+[node name="@Polygon2D@19" type="Polygon2D" parent="." unique_id=1288721484]
+position = Vector2(280, 115)
+color = Color(0.23529412, 0.36078432, 0.3254902, 1)
+polygon = PackedVector2Array(-13, -6, -10, -25, 0, -34, 12, -23, 15, -6)
+
+[node name="@StaticBody2D@21" type="StaticBody2D" parent="." unique_id=293610105]
+position = Vector2(390, 116)
+
+[node name="@CollisionShape2D@20" type="CollisionShape2D" parent="@StaticBody2D@21" unique_id=1493139421]
+shape = SubResource("RectangleShape2D_2h2n7")
+
+[node name="@Polygon2D@22" type="Polygon2D" parent="." unique_id=114962228]
+position = Vector2(390, 116)
+color = Color(0.23529412, 0.36078432, 0.3254902, 1)
+polygon = PackedVector2Array(-13, -6, -10, -25, 0, -34, 12, -23, 15, -6)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=683817878 node_paths=PackedStringArray("party", "inventory", "health", "equipment", "input_source", "explorer") instance=ExtResource("4_q5vy5")]
+position = Vector2(210, 175)
+collision_layer = 2
+script = ExtResource("5_seh4w")
+profile = ExtResource("2_evoqm")
+party = NodePath("Party")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+explorer = NodePath("Explorer")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1214693140]
+position = Vector2(210, 175)
+metadata/psx_id = "entry"
+
+[node name="Sideformation" type="Node2D" parent="." unique_id=49303907]
+position = Vector2(80, 86)
+script = ExtResource("6_f4p2r")
+caption = "Side formation"
+encounter = ExtResource("7_65uc7")
+
+[node name="@Node2D@23" type="Node2D" parent="Sideformation" unique_id=201734761]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("8_6fifp")
+definition = ExtResource("9_6g8tu")
+
+[node name="@Label@24" type="Label" parent="Sideformation" unique_id=907211866]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 67.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Side formation"
+horizontal_alignment = 1
+
+[node name="Enemyfront" type="Node2D" parent="." unique_id=210000948]
+position = Vector2(210, 86)
+script = ExtResource("6_f4p2r")
+caption = "Enemy front"
+encounter = ExtResource("10_nkswr")
+
+[node name="@Node2D@25" type="Node2D" parent="Enemyfront" unique_id=1396463776]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("8_6fifp")
+definition = ExtResource("9_6g8tu")
+
+[node name="@Label@26" type="Label" parent="Enemyfront" unique_id=1656633530]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Enemy front"
+horizontal_alignment = 1
+
+[node name="Visibleparty" type="Node2D" parent="." unique_id=852699541]
+position = Vector2(340, 86)
+script = ExtResource("6_f4p2r")
+caption = "Visible party"
+encounter = ExtResource("11_s3ky7")
+
+[node name="@Node2D@27" type="Node2D" parent="Visibleparty" unique_id=2040834646]
+scale = Vector2(0.6, 0.6)
+script = ExtResource("8_6fifp")
+definition = ExtResource("9_6g8tu")
+
+[node name="@Label@28" type="Label" parent="Visibleparty" unique_id=200907636]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Visible party"
+horizontal_alignment = 1
+
+[node name="Savecrystal" type="Node2D" parent="." unique_id=1121409110]
+position = Vector2(42, 166)
+script = ExtResource("6_f4p2r")
+kind = 1
+caption = "Save crystal"
+
+[node name="@Polygon2D@29" type="Polygon2D" parent="Savecrystal" unique_id=1563699420]
+color = Color(0.5529412, 0.84313726, 0.827451, 1)
+polygon = PackedVector2Array(0, -19, 7, -10, 0, -1, -7, -10)
+
+[node name="@Label@30" type="Label" parent="Savecrystal" unique_id=817613864]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Save crystal"
+horizontal_alignment = 1
+
+[node name="Rest" type="Node2D" parent="." unique_id=1152184483]
+position = Vector2(112, 166)
+script = ExtResource("6_f4p2r")
+kind = 2
+caption = "Rest"
+
+[node name="@Polygon2D@31" type="Polygon2D" parent="Rest" unique_id=1894572580]
+color = Color(0.8666667, 0.7294118, 0.49411765, 1)
+polygon = PackedVector2Array(0, -19, 7, -10, 0, -1, -7, -10)
+
+[node name="@Label@32" type="Label" parent="Rest" unique_id=1198190580]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Rest"
+horizontal_alignment = 1
+
+[node name="Sanctum" type="Node2D" parent="." unique_id=1004017530]
+position = Vector2(381, 166)
+script = ExtResource("6_f4p2r")
+kind = 3
+caption = "Sanctum"
+destination = "res://examples/rpg_2d/sanctum.tscn"
+
+[node name="@Polygon2D@33" type="Polygon2D" parent="Sanctum" unique_id=2020207283]
+color = Color(0.8666667, 0.7294118, 0.49411765, 1)
+polygon = PackedVector2Array(0, -19, 7, -10, 0, -1, -7, -10)
+
+[node name="@Label@34" type="Label" parent="Sanctum" unique_id=1136160104]
+offset_left = -48.0
+offset_top = 3.0
+offset_right = 48.0
+offset_bottom = 26.0
+theme_override_font_sizes/font_size = 8
+text = "Sanctum"
+horizontal_alignment = 1

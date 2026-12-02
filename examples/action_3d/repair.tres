@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/heal_action.gd" id="1_eo0c0"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/herb.svg" id="2_s2vm8"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_tf7pv"]
+
+[sub_resource type="Resource" id="Resource_grkjc"]
+script = ExtResource("1_eo0c0")
+healing = 40
+item_id = &"repair"
+title = "Repair pack"
+
+[resource]
+script = ExtResource("3_tf7pv")
+id = &"repair"
+display_name = "Repair pack"
+description = "Restores 40 HP. Equip or use from the inventory."
+icon = ExtResource("2_s2vm8")
+category = 1
+behavior = SubResource("Resource_grkjc")

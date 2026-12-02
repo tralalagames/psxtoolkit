@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_tumag"]
+
+[resource]
+script = ExtResource("1_tumag")
+game_id = "side_73ea1f569e89"
+currency_id = &"trail_coins"
+menu_title = "TRAIL JOURNAL"

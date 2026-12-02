@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/dungeon/player.gd" id="1_morx4"]
+[ext_resource type="Resource" path="res://examples/dungeon/dungeon_profile.tres" id="2_fdpod"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_as866"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/survival_horror/inventory.gd" id="4_jbbc1"]
+[ext_resource type="Resource" path="res://examples/dungeon/inventory_layout.tres" id="5_yquad"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_qqvfn"]
+[ext_resource type="Resource" path="res://examples/dungeon/blade.tres" id="7_kir4a"]
+[ext_resource type="Resource" path="res://examples/dungeon/tonic.tres" id="8_n48ky"]
+[ext_resource type="Resource" path="res://examples/dungeon/ether.tres" id="9_lmc57"]
+[ext_resource type="Resource" path="res://examples/dungeon/ember.tres" id="10_4xwg8"]
+[ext_resource type="Resource" path="res://examples/dungeon/coins.tres" id="11_oyjup"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="12_d6fws"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="13_uhnqu"]
+[ext_resource type="Resource" path="res://examples/dungeon/controls.tres" id="14_2ogl7"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/dungeon/combat.gd" id="15_rikkt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mlbs0"]
+size = Vector3(0.6, 1.75, 0.6)
+
+[node name="Player" type="CharacterBody3D" unique_id=1385554975 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "combat", "visual")]
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 0.2
+safe_margin = 0.02
+script = ExtResource("1_morx4")
+profile = ExtResource("2_fdpod")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+combat = NodePath("Combat")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="." unique_id=1670072687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("BoxShape3D_mlbs0")
+
+[node name="Health" type="Node" parent="." unique_id=1859249225]
+script = ExtResource("3_as866")
+
+[node name="Inventory" type="Node" parent="." unique_id=2102976631]
+script = ExtResource("4_jbbc1")
+profile = ExtResource("2_fdpod")
+layout = ExtResource("5_yquad")
+starting_items = Array[ExtResource("6_qqvfn")]([ExtResource("7_kir4a"), ExtResource("8_n48ky"), ExtResource("9_lmc57"), ExtResource("10_4xwg8"), ExtResource("11_oyjup")])
+starting_quantities = Array[int]([1, 2, 2, 1, 10])
+starter_grant_key = &"dungeon:starter:dungeon_a7e58c03f95c"
+
+[node name="Equipment" type="Node" parent="." unique_id=1195886261]
+script = ExtResource("12_d6fws")
+
+[node name="InputSource" type="Node" parent="." unique_id=1009388099]
+script = ExtResource("13_uhnqu")
+profile = ExtResource("14_2ogl7")
+
+[node name="Combat" type="Node" parent="." unique_id=323603855]
+script = ExtResource("15_rikkt")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1633356919]

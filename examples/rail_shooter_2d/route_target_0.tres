@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PSXRailTarget" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rail_target.gd" id="1_sxap5"]
+
+[resource]
+script = ExtResource("1_sxap5")
+lifetime = 7.0
+location = Vector3(0.25, 0.38, 12)
+attack_delay = 3.5

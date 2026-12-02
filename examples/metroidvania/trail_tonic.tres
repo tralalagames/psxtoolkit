@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/heal_action.gd" id="1_v1uta"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/herb.svg" id="2_uvxxl"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_18i81"]
+
+[sub_resource type="Resource" id="Resource_f1uxv"]
+script = ExtResource("1_v1uta")
+healing = 3
+item_id = &"trail_tonic"
+title = "Trail Tonic"
+
+[resource]
+script = ExtResource("3_18i81")
+id = &"trail_tonic"
+display_name = "Trail Tonic"
+description = "L / B: restore 3 HP. Consumed only when healing."
+icon = ExtResource("2_uvxxl")
+category = 1
+behavior = SubResource("Resource_f1uxv")

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PSXRPGSkill" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="1_qcuaw"]
+
+[resource]
+script = ExtResource("1_qcuaw")
+id = &"mend"
+effect = 1
+target = 2
+magic = true
+mp_cost = 3
+power = 22
+tint = Color(0.627451, 0.9098039, 0.70980394, 1)
+melee_motion = false
+title = "Mend"

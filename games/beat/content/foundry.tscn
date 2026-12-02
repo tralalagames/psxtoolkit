@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://cw3qllplvo5a4"]
+
+[ext_resource type="Script" uid="uid://djk8abga153e4" path="res://addons/psx_toolkit/primers/brawler/stage.gd" id="1_y0ibo"]
+[ext_resource type="Resource" uid="uid://b2gakbc8tjws8" path="res://games/beat/content/brawler_profile.tres" id="2_j6gr7"]
+[ext_resource type="Script" uid="uid://h4irim0d2t3d" path="res://addons/psx_toolkit/runtime/player_manager.gd" id="3_ouaqf"]
+[ext_resource type="PackedScene" uid="uid://caec8ltbriaxa" path="res://games/beat/content/player.tscn" id="3_x6yxf"]
+[ext_resource type="Resource" uid="uid://dvsyahwp5b7qv" path="res://games/beat/player_settings.tres" id="4_8sh4u"]
+[ext_resource type="Script" uid="uid://c2gx2133tp8vp" path="res://addons/psx_toolkit/primers/brawler/player.gd" id="4_ouaqf"]
+[ext_resource type="Script" uid="uid://bxvb13uirrkjp" path="res://addons/psx_toolkit/primers/brawler/encounter.gd" id="5_8sh4u"]
+[ext_resource type="Script" uid="uid://dqj5tx10bik5r" path="res://addons/psx_toolkit/primers/brawler/enemy.gd" id="6_a52og"]
+[ext_resource type="Resource" uid="uid://utpw2p23gm6u" path="res://games/beat/content/coins.tres" id="7_husob"]
+[ext_resource type="Script" uid="uid://d3mkot12lyxpp" path="res://addons/psx_toolkit/primers/brawler/prop.gd" id="8_h6kjd"]
+[ext_resource type="Resource" uid="uid://c3n7si8ja3cbj" path="res://games/beat/content/food.tres" id="9_bt85o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pch22"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kc6p1"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3m48i"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sg6x0"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n37x7"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ajpcb"]
+size = Vector2(16, 8)
+
+[node name="Foundry" type="Node2D" unique_id=1681992249]
+script = ExtResource("1_y0ibo")
+profile = ExtResource("2_j6gr7")
+title = "IRON FOUNDRY"
+stage_id = &"foundry"
+metadata/psx_game = "res://games/beat/game.tres"
+
+[node name="PlayerManager" type="Node" parent="." unique_id=173231936]
+script = ExtResource("3_ouaqf")
+settings = ExtResource("4_8sh4u")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1843616331 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "combat", "visual") instance=ExtResource("3_x6yxf")]
+position = Vector2(55, 178)
+collision_layer = 2
+script = ExtResource("4_ouaqf")
+profile = ExtResource("2_j6gr7")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+combat = NodePath("Combat")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=1967268642]
+position = Vector2(55, 178)
+metadata/psx_id = "entry"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1641739072]
+position = Vector2(213, 120)
+metadata/psx_id = "room_camera"
+
+[node name="Encounter0" type="Node2D" parent="." unique_id=361549587]
+script = ExtResource("5_8sh4u")
+start_x = 180.0
+clear_flag = &"brawler:foundry:arena0"
+
+[node name="Enemy0" type="CharacterBody2D" parent="Encounter0" unique_id=395387764]
+position = Vector2(310, 150)
+collision_layer = 4
+script = ExtResource("6_a52og")
+maximum_health = 30
+defeated_flag = &"brawler:foundry:0:0"
+reward = ExtResource("7_husob")
+
+[node name="@CollisionShape2D@21723" type="CollisionShape2D" parent="Encounter0/Enemy0" unique_id=1794259485]
+shape = SubResource("RectangleShape2D_pch22")
+
+[node name="Enemy1" type="CharacterBody2D" parent="Encounter0" unique_id=147504905]
+position = Vector2(345, 170)
+collision_layer = 4
+script = ExtResource("6_a52og")
+maximum_health = 30
+defeated_flag = &"brawler:foundry:0:1"
+reward = ExtResource("7_husob")
+
+[node name="@CollisionShape2D@21724" type="CollisionShape2D" parent="Encounter0/Enemy1" unique_id=1720408053]
+shape = SubResource("RectangleShape2D_kc6p1")
+
+[node name="Enemy2" type="CharacterBody2D" parent="Encounter0" unique_id=428523607]
+position = Vector2(380, 190)
+collision_layer = 4
+script = ExtResource("6_a52og")
+maximum_health = 30
+defeated_flag = &"brawler:foundry:0:2"
+reward = ExtResource("7_husob")
+
+[node name="@CollisionShape2D@21725" type="CollisionShape2D" parent="Encounter0/Enemy2" unique_id=1601983073]
+shape = SubResource("RectangleShape2D_3m48i")
+
+[node name="Encounter1" type="Node2D" parent="." unique_id=1671532312]
+script = ExtResource("5_8sh4u")
+start_x = 600.0
+end_x = 890.0
+clear_flag = &"brawler:foundry:arena1"
+
+[node name="Enemy0" type="CharacterBody2D" parent="Encounter1" unique_id=648204841]
+position = Vector2(730, 150)
+collision_layer = 4
+script = ExtResource("6_a52og")
+maximum_health = 30
+defeated_flag = &"brawler:foundry:1:0"
+reward = ExtResource("7_husob")
+
+[node name="@CollisionShape2D@21726" type="CollisionShape2D" parent="Encounter1/Enemy0" unique_id=1688124278]
+shape = SubResource("RectangleShape2D_sg6x0")
+
+[node name="Enemy1" type="CharacterBody2D" parent="Encounter1" unique_id=1843534211]
+position = Vector2(765, 170)
+collision_layer = 4
+script = ExtResource("6_a52og")
+maximum_health = 100
+damage = 5
+speed = 28.0
+boss = true
+defeated_flag = &"brawler:foundry:1:1"
+reward = ExtResource("7_husob")
+
+[node name="@CollisionShape2D@21727" type="CollisionShape2D" parent="Encounter1/Enemy1" unique_id=926099649]
+shape = SubResource("RectangleShape2D_n37x7")
+
+[node name="Enemy2" type="CharacterBody2D" parent="Encounter1" unique_id=1590675304]
+position = Vector2(800, 190)
+collision_layer = 4
+script = ExtResource("6_a52og")
+maximum_health = 30
+defeated_flag = &"brawler:foundry:1:2"
+reward = ExtResource("7_husob")
+
+[node name="@CollisionShape2D@21728" type="CollisionShape2D" parent="Encounter1/Enemy2" unique_id=458192490]
+shape = SubResource("RectangleShape2D_ajpcb")
+
+[node name="SupplyCrate" type="Node2D" parent="." unique_id=379936539]
+position = Vector2(125, 175)
+script = ExtResource("8_h6kjd")
+state_key = &"brawler:foundry:crate"
+item = ExtResource("9_bt85o")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXRPGCharacter" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_njdmn"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="2_8lnle"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/skill_frost.tres" id="3_x7bw5"]
+
+[resource]
+script = ExtResource("1_njdmn")
+id = &"kite"
+title = "Dusk Kite"
+role = ""
+health = 21
+mana = 4
+attack = 7
+defense = 1
+magic = 5
+speed = 9
+skills = Array[ExtResource("2_8lnle")]([ExtResource("3_x7bw5")])
+color = Color(0.78431374, 0.58431375, 0.54901963, 1)
+monster = true

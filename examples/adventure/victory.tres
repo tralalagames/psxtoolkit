@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXSequence" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/sequence.gd" id="1_t0u1t"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/segment.gd" id="2_cdmay"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/step.gd" id="3_5wcau"]
+
+[sub_resource type="Resource" id="Resource_twlbg"]
+script = ExtResource("3_5wcau")
+kind = 1
+text = "The Warden rests. The shrine is yours to rebuild."
+
+[sub_resource type="Resource" id="Resource_eu4r3"]
+script = ExtResource("3_5wcau")
+kind = 5
+flag_name = &"adventure_complete"
+
+[resource]
+script = ExtResource("1_t0u1t")
+title = "The shrine awakens"
+steps = Array[ExtResource("3_5wcau")]([SubResource("Resource_twlbg"), SubResource("Resource_eu4r3")])

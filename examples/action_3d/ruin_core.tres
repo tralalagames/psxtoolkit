@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_6xi06"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_27uex"]
+
+[resource]
+script = ExtResource("2_27uex")
+id = &"ruin_core"
+display_name = "Ancient core"
+description = "Recovered from the ruin guardian. Return it to the plaza terminal."
+icon = ExtResource("1_6xi06")

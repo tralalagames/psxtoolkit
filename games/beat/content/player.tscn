@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://caec8ltbriaxa"]
+
+[ext_resource type="Script" uid="uid://c2gx2133tp8vp" path="res://addons/psx_toolkit/primers/brawler/player.gd" id="1_8c41m"]
+[ext_resource type="Resource" uid="uid://b2gakbc8tjws8" path="res://games/beat/content/brawler_profile.tres" id="2_c60i2"]
+[ext_resource type="Script" uid="uid://b311erommas48" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_kfv8d"]
+[ext_resource type="Script" uid="uid://ctqfchglipae7" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="4_dhcpi"]
+[ext_resource type="Resource" uid="uid://buunu2mfa7sf7" path="res://games/beat/content/inventory_layout.tres" id="5_ic5r2"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="6_lyr0b"]
+[ext_resource type="Resource" uid="uid://b6fgsnplulr6g" path="res://games/beat/content/gloves.tres" id="7_2t7bb"]
+[ext_resource type="Resource" uid="uid://c3n7si8ja3cbj" path="res://games/beat/content/food.tres" id="8_w6ruy"]
+[ext_resource type="Script" uid="uid://6oe036pxs7nk" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="9_eap3s"]
+[ext_resource type="Script" uid="uid://c2q4onm567aoi" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="10_cb0va"]
+[ext_resource type="Resource" uid="uid://by5w1fxf0yihk" path="res://games/beat/content/controls.tres" id="11_bxx14"]
+[ext_resource type="Script" uid="uid://b8sth21bkfamo" path="res://addons/psx_toolkit/primers/brawler/combat.gd" id="12_qsabb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_baol8"]
+size = Vector2(14, 8)
+
+[node name="Player" type="CharacterBody2D" unique_id=1843616331 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "combat", "visual")]
+collision_layer = 2
+script = ExtResource("1_8c41m")
+profile = ExtResource("2_c60i2")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+combat = NodePath("Combat")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Health" type="Node" parent="." unique_id=1422590811]
+script = ExtResource("3_kfv8d")
+
+[node name="Inventory" type="Node" parent="." unique_id=492675003]
+script = ExtResource("4_dhcpi")
+layout = ExtResource("5_ic5r2")
+starting_items = Array[ExtResource("6_lyr0b")]([ExtResource("7_2t7bb"), ExtResource("8_w6ruy")])
+starting_quantities = Array[int]([1, 2])
+starter_grant_key = &"brawler:starter:brawler_ff2704765e1c"
+
+[node name="Equipment" type="Node" parent="." unique_id=429039067]
+script = ExtResource("9_eap3s")
+
+[node name="InputSource" type="Node" parent="." unique_id=1054292756]
+script = ExtResource("10_cb0va")
+profile = ExtResource("11_bxx14")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1455031162]
+
+[node name="Combat" type="Node" parent="." unique_id=500202830]
+script = ExtResource("12_qsabb")
+
+[node name="@CollisionShape2D@21716" type="CollisionShape2D" parent="." unique_id=40623375]
+shape = SubResource("RectangleShape2D_baol8")

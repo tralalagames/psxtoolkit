@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/armor.gd" id="1_8atod"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/armor.svg" id="2_i8ena"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_ikalx"]
+
+[sub_resource type="Resource" id="Resource_pun8o"]
+script = ExtResource("1_8atod")
+
+[resource]
+script = ExtResource("3_ikalx")
+id = &"tunic"
+display_name = "Traveler Tunic"
+description = "Reduces incoming damage by 1, with a minimum of 1."
+icon = ExtResource("2_i8ena")
+category = 3
+equipment_kind = 2
+behavior = SubResource("Resource_pun8o")

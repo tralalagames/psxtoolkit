@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PSXRPGSkill" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="1_r8mc7"]
+
+[resource]
+script = ExtResource("1_r8mc7")
+id = &"starfall"
+target = 1
+magic = true
+mp_cost = 4
+power = 6
+tint = Color(0.60784316, 0.87058824, 0.9411765, 1)
+melee_motion = false
+title = "Starfall"

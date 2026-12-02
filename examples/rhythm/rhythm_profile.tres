@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXRhythmProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/rhythm/controls.tres" id="1_i4rbq"]
+[ext_resource type="Resource" path="res://examples/rhythm/inventory_layout.tres" id="2_vxdc3"]
+[ext_resource type="Resource" path="res://examples/rhythm/save_profile.tres" id="3_p83dc"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rhythm_profile.gd" id="4_1fouv"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_vk7n2"]
+[ext_resource type="Resource" path="res://examples/rhythm/stage_pass.tres" id="6_fmsna"]
+[ext_resource type="Resource" path="res://examples/rhythm/transition.tres" id="7_cfiyi"]
+
+[resource]
+script = ExtResource("4_1fouv")
+maximum_health = 16
+controls = ExtResource("1_i4rbq")
+inventory_layout = ExtResource("2_vxdc3")
+starting_items = Array[ExtResource("5_vk7n2")]([ExtResource("6_fmsna")])
+starting_quantities = Array[int]([1])
+save_profile = ExtResource("3_p83dc")
+transition = ExtResource("7_cfiyi")
+entry_scene = "res://examples/rhythm/pulse.tscn"
+menu_scene = "res://examples/timeline/workshop.tscn"

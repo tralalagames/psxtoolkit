@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PSXBrawlerProfile" format=3 uid="uid://b2gakbc8tjws8"]
+
+[ext_resource type="Resource" uid="uid://by5w1fxf0yihk" path="res://games/beat/content/controls.tres" id="1_cpuj2"]
+[ext_resource type="Resource" uid="uid://buunu2mfa7sf7" path="res://games/beat/content/inventory_layout.tres" id="2_2ukie"]
+[ext_resource type="Resource" uid="uid://dukvemqg3lggl" path="res://games/beat/content/save_profile.tres" id="3_v3swh"]
+[ext_resource type="Script" uid="uid://507yiws657tm" path="res://addons/psx_toolkit/resources/brawler_profile.gd" id="4_uh8q6"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="5_ujegi"]
+[ext_resource type="Resource" uid="uid://b6fgsnplulr6g" path="res://games/beat/content/gloves.tres" id="6_f86w7"]
+[ext_resource type="Resource" uid="uid://c3n7si8ja3cbj" path="res://games/beat/content/food.tres" id="7_4sot5"]
+[ext_resource type="Resource" uid="uid://dyi38ireyigy2" path="res://games/beat/content/transition.tres" id="8_fi24b"]
+
+[resource]
+script = ExtResource("4_uh8q6")
+maximum_health = 30
+walk_speed = 90.0
+run_speed = 135.0
+controls = ExtResource("1_cpuj2")
+inventory_layout = ExtResource("2_2ukie")
+starting_items = Array[ExtResource("5_ujegi")]([ExtResource("6_f86w7"), ExtResource("7_4sot5")])
+starting_quantities = Array[int]([1, 2])
+save_profile = ExtResource("3_v3swh")
+transition = ExtResource("8_fi24b")
+entry_scene = "res://games/beat/content/docks.tscn"

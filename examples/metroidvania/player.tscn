@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/player.gd" id="1_4t3n3"]
+[ext_resource type="Resource" path="res://examples/metroidvania/preset.tres" id="2_3s688"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="3_lavth"]
+[ext_resource type="Resource" path="res://examples/metroidvania/controls.tres" id="4_f7qhl"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/motor.gd" id="5_astxc"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/combat.gd" id="6_8dmh6"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="7_2mt5d"]
+[ext_resource type="Resource" path="res://examples/metroidvania/inventory_layout.tres" id="8_olufh"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="9_m0myv"]
+[ext_resource type="Resource" path="res://examples/metroidvania/trail_coins.tres" id="10_g1n7j"]
+[ext_resource type="Resource" path="res://examples/metroidvania/trail_tonic.tres" id="11_43si2"]
+[ext_resource type="Resource" path="res://examples/metroidvania/trail_sword.tres" id="12_bua54"]
+[ext_resource type="Resource" path="res://examples/metroidvania/moon_bolt.tres" id="13_tcuwp"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="14_be74y"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="15_40dwx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smlca"]
+size = Vector2(12, 25)
+
+[node name="Player" type="CharacterBody2D" unique_id=605617456 node_paths=PackedStringArray("input_source", "movement", "combat", "inventory", "equipment", "health")]
+collision_layer = 2
+floor_snap_length = 4.0
+script = ExtResource("1_4t3n3")
+preset = ExtResource("2_3s688")
+input_source = NodePath("InputSource")
+movement = NodePath("Movement")
+combat = NodePath("Combat")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+health = NodePath("Health")
+metadata/psx_id = "hero"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1872743592]
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_smlca")
+
+[node name="InputSource" type="Node" parent="." unique_id=2124029128]
+script = ExtResource("3_lavth")
+profile = ExtResource("4_f7qhl")
+
+[node name="Movement" type="Node" parent="." unique_id=1203079689]
+script = ExtResource("5_astxc")
+
+[node name="Combat" type="Node" parent="." unique_id=1637493038]
+script = ExtResource("6_8dmh6")
+
+[node name="Inventory" type="Node" parent="." unique_id=890113510]
+script = ExtResource("7_2mt5d")
+layout = ExtResource("8_olufh")
+starting_items = Array[ExtResource("9_m0myv")]([ExtResource("10_g1n7j"), ExtResource("11_43si2"), ExtResource("12_bua54"), ExtResource("13_tcuwp")])
+starting_quantities = Array[int]([1, 2, 1, 1])
+starter_grant_key = &"side_starter:f257597a970e"
+
+[node name="Equipment" type="Node" parent="." unique_id=287073012]
+script = ExtResource("14_be74y")
+
+[node name="Health" type="Node" parent="." unique_id=1913136446]
+script = ExtResource("15_40dwx")

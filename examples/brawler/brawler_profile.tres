@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="PSXBrawlerProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/brawler/controls.tres" id="1_5856w"]
+[ext_resource type="Resource" path="res://examples/brawler/inventory_layout.tres" id="2_i0ra8"]
+[ext_resource type="Resource" path="res://examples/brawler/save_profile.tres" id="3_4ns7r"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/brawler_profile.gd" id="4_ceqrs"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_6lqjk"]
+[ext_resource type="Resource" path="res://examples/brawler/gloves.tres" id="6_djnsr"]
+[ext_resource type="Resource" path="res://examples/brawler/food.tres" id="7_mww28"]
+[ext_resource type="Resource" path="res://examples/brawler/transition.tres" id="8_8omre"]
+
+[resource]
+script = ExtResource("4_ceqrs")
+maximum_health = 30
+walk_speed = 90.0
+run_speed = 135.0
+controls = ExtResource("1_5856w")
+inventory_layout = ExtResource("2_i0ra8")
+starting_items = Array[ExtResource("5_6lqjk")]([ExtResource("6_djnsr"), ExtResource("7_mww28")])
+starting_quantities = Array[int]([1, 2])
+save_profile = ExtResource("3_4ns7r")
+transition = ExtResource("8_8omre")
+entry_scene = "res://examples/brawler/docks.tscn"
+menu_scene = "res://examples/timeline/workshop.tscn"

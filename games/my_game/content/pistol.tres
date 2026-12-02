@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://371e347s0kvr"]
+
+[ext_resource type="Script" uid="uid://dym7bw44ix5y0" path="res://addons/psx_toolkit/resources/fps_weapon.gd" id="1_xp0wj"]
+[ext_resource type="Texture2D" uid="uid://cs6wp6p2amosv" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_lml5b"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_25loq"]
+
+[sub_resource type="Resource" id="Resource_dpqdb"]
+script = ExtResource("1_xp0wj")
+magazine_size = 8
+reload_seconds = 1.0
+ammunition = &"rounds"
+fire_interval = 0.28
+damage = 25
+
+[resource]
+script = ExtResource("3_25loq")
+id = &"pistol"
+display_name = "Service pistol"
+description = "Reload from shared rounds. Equip in the inventory or cycle owned weapons."
+icon = ExtResource("2_lml5b")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_dpqdb")

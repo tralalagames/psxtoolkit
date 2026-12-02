@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="PSXRPGProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/rpg_2d/skill_attack.tres" id="1_f0r3a"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/controls.tres" id="2_71oe5"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/rpg_gold.tres" id="3_xoqh4"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/skill_guard.tres" id="4_0vche"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/inventory_layout.tres" id="5_spup1"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_iie8x"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/tonic.tres" id="7_mapsy"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/ether.tres" id="8_jtydv"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/revival_seed.tres" id="9_vywdf"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/copper_sabre.tres" id="10_q7vn5"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/willow_staff.tres" id="11_bnxd7"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/ranger_bow.tres" id="12_k5s4e"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/woven_cloak.tres" id="13_bwlli"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/layout_0.tres" id="14_06p1h"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="15_8jaxe"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/character_arin.tres" id="16_kq1ap"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/character_mira.tres" id="17_u7hvh"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/character_tavi.tres" id="18_kih8x"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/rules.tres" id="19_y1sx0"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/save_profile.tres" id="20_nu8k7"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_profile.gd" id="21_nxakt"]
+[ext_resource type="Resource" path="res://examples/rpg_2d/battle_transition.tres" id="22_qp4e5"]
+
+[resource]
+script = ExtResource("21_nxakt")
+party = Array[ExtResource("15_8jaxe")]([ExtResource("16_kq1ap"), ExtResource("17_u7hvh"), ExtResource("18_kih8x")])
+rules = ExtResource("19_y1sx0")
+attack = ExtResource("1_f0r3a")
+guard = ExtResource("4_0vche")
+layout = ExtResource("14_06p1h")
+transition = ExtResource("22_qp4e5")
+save_profile = ExtResource("20_nu8k7")
+currency = ExtResource("3_xoqh4")
+controls = ExtResource("2_71oe5")
+items = Array[ExtResource("6_iie8x")]([ExtResource("3_xoqh4"), ExtResource("7_mapsy"), ExtResource("8_jtydv"), ExtResource("9_vywdf"), ExtResource("10_q7vn5"), ExtResource("11_bnxd7"), ExtResource("12_k5s4e"), ExtResource("13_bwlli")])
+quantities = Array[int]([25, 5, 3, 2, 1, 1, 1, 3])
+inventory_layout = ExtResource("5_spup1")
+entry_scene = "res://examples/rpg_2d/hamlet.tscn"

@@ -1,0 +1,205 @@
+[gd_resource type="Resource" script_class="PSXRhythmChart" format=3]
+
+[ext_resource type="AudioStream" path="res://examples/rhythm/pulse_audio.tres" id="1_7757w"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rhythm_note.gd" id="2_l27hr"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rhythm_chart.gd" id="3_x1fk1"]
+
+[sub_resource type="Resource" id="Resource_cyfrl"]
+script = ExtResource("2_l27hr")
+lane = 1
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_0kgqc"]
+script = ExtResource("2_l27hr")
+beat = 5.0
+
+[sub_resource type="Resource" id="Resource_oa6o7"]
+script = ExtResource("2_l27hr")
+beat = 6.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_ioacy"]
+script = ExtResource("2_l27hr")
+beat = 7.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_siaxg"]
+script = ExtResource("2_l27hr")
+beat = 8.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_qt4si"]
+script = ExtResource("2_l27hr")
+beat = 9.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_rqrh0"]
+script = ExtResource("2_l27hr")
+beat = 10.0
+
+[sub_resource type="Resource" id="Resource_0heyt"]
+script = ExtResource("2_l27hr")
+beat = 11.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_8g0ie"]
+script = ExtResource("2_l27hr")
+beat = 12.0
+lane = 3
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_thyi1"]
+script = ExtResource("2_l27hr")
+beat = 13.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_trrav"]
+script = ExtResource("2_l27hr")
+beat = 14.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_hxk5c"]
+script = ExtResource("2_l27hr")
+beat = 15.0
+
+[sub_resource type="Resource" id="Resource_uxg0c"]
+script = ExtResource("2_l27hr")
+beat = 16.0
+
+[sub_resource type="Resource" id="Resource_8sl2c"]
+script = ExtResource("2_l27hr")
+beat = 17.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_m54e8"]
+script = ExtResource("2_l27hr")
+beat = 18.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_t8blh"]
+script = ExtResource("2_l27hr")
+beat = 19.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_7sjuf"]
+script = ExtResource("2_l27hr")
+beat = 20.0
+lane = 1
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_hto3i"]
+script = ExtResource("2_l27hr")
+beat = 21.0
+
+[sub_resource type="Resource" id="Resource_23xot"]
+script = ExtResource("2_l27hr")
+beat = 22.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_03be3"]
+script = ExtResource("2_l27hr")
+beat = 23.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_3c13e"]
+script = ExtResource("2_l27hr")
+beat = 24.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_ynysn"]
+script = ExtResource("2_l27hr")
+beat = 25.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_hyjb2"]
+script = ExtResource("2_l27hr")
+beat = 26.0
+
+[sub_resource type="Resource" id="Resource_bouhe"]
+script = ExtResource("2_l27hr")
+beat = 27.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_y17ii"]
+script = ExtResource("2_l27hr")
+beat = 28.0
+lane = 3
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_3dmlr"]
+script = ExtResource("2_l27hr")
+beat = 29.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_halfn"]
+script = ExtResource("2_l27hr")
+beat = 30.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_lc4v3"]
+script = ExtResource("2_l27hr")
+beat = 31.0
+
+[sub_resource type="Resource" id="Resource_s8jv5"]
+script = ExtResource("2_l27hr")
+beat = 32.0
+
+[sub_resource type="Resource" id="Resource_uhc2l"]
+script = ExtResource("2_l27hr")
+beat = 33.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_e61yi"]
+script = ExtResource("2_l27hr")
+beat = 34.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_k0xn4"]
+script = ExtResource("2_l27hr")
+beat = 35.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_17dtq"]
+script = ExtResource("2_l27hr")
+beat = 36.0
+lane = 1
+duration = 1.0
+
+[sub_resource type="Resource" id="Resource_is5a3"]
+script = ExtResource("2_l27hr")
+beat = 37.0
+
+[sub_resource type="Resource" id="Resource_c5vhl"]
+script = ExtResource("2_l27hr")
+beat = 38.0
+lane = 3
+
+[sub_resource type="Resource" id="Resource_bk614"]
+script = ExtResource("2_l27hr")
+beat = 39.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_3vlmb"]
+script = ExtResource("2_l27hr")
+beat = 40.0
+lane = 2
+
+[sub_resource type="Resource" id="Resource_idbqo"]
+script = ExtResource("2_l27hr")
+beat = 41.0
+lane = 1
+
+[sub_resource type="Resource" id="Resource_b8hi5"]
+script = ExtResource("2_l27hr")
+beat = 42.0
+
+[sub_resource type="Resource" id="Resource_1thhs"]
+script = ExtResource("2_l27hr")
+beat = 43.0
+lane = 3
+
+[resource]
+script = ExtResource("3_x1fk1")
+title = "NEON PULSE"
+audio = ExtResource("1_7757w")
+notes = Array[ExtResource("2_l27hr")]([SubResource("Resource_cyfrl"), SubResource("Resource_0kgqc"), SubResource("Resource_oa6o7"), SubResource("Resource_ioacy"), SubResource("Resource_siaxg"), SubResource("Resource_qt4si"), SubResource("Resource_rqrh0"), SubResource("Resource_0heyt"), SubResource("Resource_8g0ie"), SubResource("Resource_thyi1"), SubResource("Resource_trrav"), SubResource("Resource_hxk5c"), SubResource("Resource_uxg0c"), SubResource("Resource_8sl2c"), SubResource("Resource_m54e8"), SubResource("Resource_t8blh"), SubResource("Resource_7sjuf"), SubResource("Resource_hto3i"), SubResource("Resource_23xot"), SubResource("Resource_03be3"), SubResource("Resource_3c13e"), SubResource("Resource_ynysn"), SubResource("Resource_hyjb2"), SubResource("Resource_bouhe"), SubResource("Resource_y17ii"), SubResource("Resource_3dmlr"), SubResource("Resource_halfn"), SubResource("Resource_lc4v3"), SubResource("Resource_s8jv5"), SubResource("Resource_uhc2l"), SubResource("Resource_e61yi"), SubResource("Resource_k0xn4"), SubResource("Resource_17dtq"), SubResource("Resource_is5a3"), SubResource("Resource_c5vhl"), SubResource("Resource_bk614"), SubResource("Resource_3vlmb"), SubResource("Resource_idbqo"), SubResource("Resource_b8hi5"), SubResource("Resource_1thhs")])

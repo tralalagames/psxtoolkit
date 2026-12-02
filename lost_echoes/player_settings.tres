@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PSXPlayerSettings" format=3 uid="uid://bh0yw324x8iod"]
+
+[ext_resource type="Script" uid="uid://didmjgupf54fv" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_drk10"]
+[ext_resource type="Script" uid="uid://c0au0s1pswxle" path="res://addons/psx_toolkit/resources/player_settings.gd" id="2_atr1e"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_fk1vk"]
+[ext_resource type="Resource" uid="uid://5xtxrkk01qpa" path="res://lost_echoes/content/sword.tres" id="4_madhe"]
+[ext_resource type="Resource" uid="uid://cfqme5h6ifa5s" path="res://lost_echoes/content/tunic.tres" id="5_c07wy"]
+[ext_resource type="Resource" uid="uid://civcif150riw" path="res://lost_echoes/content/herb.tres" id="6_y31d3"]
+[ext_resource type="Resource" uid="uid://bl431w1rh8r5e" path="res://lost_echoes/content/spark.tres" id="8_77l1s"]
+[ext_resource type="Resource" uid="uid://dxn7oxq0mcabl" path="res://lost_echoes/items/fireball.tres" id="9_5sspl"]
+[ext_resource type="Resource" uid="uid://djfs7coaidirb" path="res://lost_echoes/content/coins.tres" id="10_rm6gr"]
+
+[resource]
+script = ExtResource("2_atr1e")
+walk_speed = 80.0
+run_speed = 110.0
+jump_height = 25.0
+starting_items = Array[ExtResource("3_fk1vk")]([ExtResource("4_madhe"), ExtResource("5_c07wy"), ExtResource("6_y31d3"), ExtResource("8_77l1s"), ExtResource("10_rm6gr"), ExtResource("9_5sspl")])
+starting_quantities = Array[int]([1, 1, 3, 1, 1, 20, 25, 1])

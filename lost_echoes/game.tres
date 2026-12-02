@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PSXGameDefinition" format=3 uid="uid://x4eoefu85xj7"]
+
+[ext_resource type="Resource" uid="uid://bh0yw324x8iod" path="res://lost_echoes/player_settings.tres" id="1_bp0yd"]
+[ext_resource type="Script" uid="uid://cisjqqgl01j1v" path="res://addons/psx_toolkit/resources/game_definition.gd" id="2_7l662"]
+
+[resource]
+script = ExtResource("2_7l662")
+title = "Lost Echoes"
+folder = "res://lost_echoes"
+content_folder = "res://lost_echoes/content"
+entry_scene = "res://lost_echoes/start_room.tscn"
+player_settings = ExtResource("1_bp0yd")
+options = {
+"camera": 0,
+"examples": false,
+"formation": 0,
+"inventory": true
+}

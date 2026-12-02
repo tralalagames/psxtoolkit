@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_lo2ou"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_dm3nn"]
+
+[resource]
+script = ExtResource("2_dm3nn")
+id = &"stage_pass"
+display_name = "Stage pass"
+icon = ExtResource("1_lo2ou")

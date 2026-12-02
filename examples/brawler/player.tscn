@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/brawler/player.gd" id="1_mt2p3"]
+[ext_resource type="Resource" path="res://examples/brawler/brawler_profile.tres" id="2_j3vln"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_k72vp"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="4_4p4fe"]
+[ext_resource type="Resource" path="res://examples/brawler/inventory_layout.tres" id="5_fu7hx"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_qmon1"]
+[ext_resource type="Resource" path="res://examples/brawler/gloves.tres" id="7_anq32"]
+[ext_resource type="Resource" path="res://examples/brawler/food.tres" id="8_em5ce"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="9_yrlyx"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="10_2ml2e"]
+[ext_resource type="Resource" path="res://examples/brawler/controls.tres" id="11_l2f5h"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/brawler/combat.gd" id="12_l8cmx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnx37"]
+size = Vector2(14, 8)
+
+[node name="Player" type="CharacterBody2D" unique_id=204212046 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "combat", "visual")]
+collision_layer = 2
+script = ExtResource("1_mt2p3")
+profile = ExtResource("2_j3vln")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+combat = NodePath("Combat")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Health" type="Node" parent="." unique_id=1593294458]
+script = ExtResource("3_k72vp")
+
+[node name="Inventory" type="Node" parent="." unique_id=396945652]
+script = ExtResource("4_4p4fe")
+layout = ExtResource("5_fu7hx")
+starting_items = Array[ExtResource("6_qmon1")]([ExtResource("7_anq32"), ExtResource("8_em5ce")])
+starting_quantities = Array[int]([1, 2])
+starter_grant_key = &"brawler:starter:brawler_efd069fff052"
+
+[node name="Equipment" type="Node" parent="." unique_id=1744688287]
+script = ExtResource("9_yrlyx")
+
+[node name="InputSource" type="Node" parent="." unique_id=1690522272]
+script = ExtResource("10_2ml2e")
+profile = ExtResource("11_l2f5h")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1459027806]
+
+[node name="Combat" type="Node" parent="." unique_id=743538343]
+script = ExtResource("12_l8cmx")
+
+[node name="@CollisionShape2D@2" type="CollisionShape2D" parent="." unique_id=1624319559]
+shape = SubResource("RectangleShape2D_gnx37")

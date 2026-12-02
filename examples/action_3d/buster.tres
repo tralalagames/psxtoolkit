@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/horror_weapon.gd" id="1_1hted"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_gchob"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_eddou"]
+
+[sub_resource type="Resource" id="Resource_kx26n"]
+script = ExtResource("1_1hted")
+ammunition = &""
+fire_interval = 0.22
+automatic = true
+tracer_color = Color(0.5137255, 0.88235295, 0.94509804, 1)
+damage = 12
+
+[resource]
+script = ExtResource("3_eddou")
+id = &"buster"
+display_name = "Pulse buster"
+description = "Unlimited energy. Fire while moving. Hold focus for a closer aim view."
+icon = ExtResource("2_gchob")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_kx26n")

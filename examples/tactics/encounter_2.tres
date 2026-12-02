@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PSXRPGEncounter" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_ud7jj"]
+[ext_resource type="Resource" path="res://examples/tactics/character_bramble.tres" id="2_pls6o"]
+[ext_resource type="Resource" path="res://examples/tactics/character_kite.tres" id="3_dbl86"]
+[ext_resource type="Resource" path="res://examples/tactics/enemy_ai.tres" id="4_fi8am"]
+[ext_resource type="Resource" path="res://examples/tactics/layout_2.tres" id="5_woxlj"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_dq1hq"]
+[ext_resource type="Resource" path="res://examples/tactics/tonic.tres" id="7_2up16"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_encounter.gd" id="8_mi3bh"]
+
+[resource]
+script = ExtResource("8_mi3bh")
+id = &"trial_2"
+title = "Starwell trail"
+enemies = Array[ExtResource("1_ud7jj")]([ExtResource("2_pls6o"), ExtResource("3_dbl86")])
+enemy_ai = ExtResource("4_fi8am")
+layout = ExtResource("5_woxlj")
+experience = 20
+money = 12
+loot = Array[ExtResource("6_dq1hq")]([ExtResource("7_2up16")])
+victory_flags = Array[StringName]([&"rpg_trial_clear"])

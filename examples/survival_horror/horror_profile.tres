@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PSXHorrorProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/survival_horror/controls.tres" id="1_mnvfl"]
+[ext_resource type="Resource" path="res://examples/survival_horror/inventory_layout.tres" id="2_j4ks1"]
+[ext_resource type="Resource" path="res://examples/survival_horror/save_profile.tres" id="3_jsfjb"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/horror_profile.gd" id="4_hfsr7"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_aejgv"]
+[ext_resource type="Resource" path="res://examples/survival_horror/handgun.tres" id="6_3c02a"]
+[ext_resource type="Resource" path="res://examples/survival_horror/handgun_ammo.tres" id="7_tccra"]
+[ext_resource type="Resource" path="res://examples/survival_horror/herb.tres" id="8_d3r4n"]
+[ext_resource type="Resource" path="res://examples/survival_horror/door_transition.tres" id="9_gasw8"]
+
+[resource]
+script = ExtResource("4_hfsr7")
+starting_items = Array[ExtResource("5_aejgv")]([ExtResource("6_3c02a"), ExtResource("7_tccra"), ExtResource("8_d3r4n")])
+starting_quantities = Array[int]([1, 18, 2])
+controls = ExtResource("1_mnvfl")
+inventory_layout = ExtResource("2_j4ks1")
+save_profile = ExtResource("3_jsfjb")
+transition = ExtResource("9_gasw8")
+entry_scene = "res://examples/survival_horror/entrance.tscn"
+menu_scene = "res://examples/timeline/workshop.tscn"
+menu_caption = "Return to workshop"

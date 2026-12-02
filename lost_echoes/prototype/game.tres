@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PSXGameDefinition" format=3]
+
+[ext_resource type="Resource" path="res://lost_echoes/prototype/player_settings.tres" id="1_ecg2g"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/game_definition.gd" id="2_gh26t"]
+
+[resource]
+script = ExtResource("2_gh26t")
+title = "Lost Echoes"
+genre = "action_3d"
+folder = "res://lost_echoes/prototype"
+content_folder = "res://lost_echoes/prototype/content"
+entry_scene = "res://lost_echoes/prototype/courtyard.tscn"
+player_settings = ExtResource("1_ecg2g")
+options = {
+"examples": false,
+"inventory": true
+}

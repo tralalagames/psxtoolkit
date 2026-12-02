@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="PSXStageWorld" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_node.gd" id="1_f81ju"]
+[ext_resource type="Resource" path="res://examples/metroidvania/preset.tres" id="2_ly585"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_route.gd" id="3_a7ca1"]
+[ext_resource type="Resource" path="res://examples/metroidvania/save_profile.tres" id="4_4vlp4"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/stage_world.gd" id="5_d44bj"]
+
+[sub_resource type="Resource" id="Resource_jxiut"]
+script = ExtResource("1_f81ju")
+id = &"atrium"
+title = "Moon Atrium"
+position = Vector2(110, 125)
+map_position = Vector2i(0, 2)
+map_size = Vector2i(6, 2)
+map_save_room = true
+scene_path = "res://examples/metroidvania/atrium.tscn"
+
+[sub_resource type="Resource" id="Resource_5l7og"]
+script = ExtResource("1_f81ju")
+id = &"laboratory"
+title = "Root Laboratory"
+position = Vector2(270, 180)
+map_position = Vector2i(6, 2)
+map_size = Vector2i(6, 2)
+scene_path = "res://examples/metroidvania/laboratory.tscn"
+
+[sub_resource type="Resource" id="Resource_070nh"]
+script = ExtResource("1_f81ju")
+id = &"archive"
+title = "Sealed Archive"
+position = Vector2(275, 65)
+map_position = Vector2i(4, 0)
+map_size = Vector2i(6, 2)
+map_save_room = true
+scene_path = "res://examples/metroidvania/archive.tscn"
+
+[sub_resource type="Resource" id="Resource_t84k1"]
+script = ExtResource("3_a7ca1")
+from = &"atrium"
+to = &"laboratory"
+
+[sub_resource type="Resource" id="Resource_agyc7"]
+script = ExtResource("3_a7ca1")
+from = &"atrium"
+to = &"archive"
+required_item = &"wing_charm"
+
+[resource]
+script = ExtResource("5_d44bj")
+title = "The Hollow Archive"
+id = &"side_f257597a970e"
+exploration = true
+start = &"atrium"
+save_profile = ExtResource("4_4vlp4")
+preset = ExtResource("2_ly585")
+nodes = Array[ExtResource("1_f81ju")]([SubResource("Resource_jxiut"), SubResource("Resource_5l7og"), SubResource("Resource_070nh")])
+routes = Array[ExtResource("3_a7ca1")]([SubResource("Resource_t84k1"), SubResource("Resource_agyc7")])

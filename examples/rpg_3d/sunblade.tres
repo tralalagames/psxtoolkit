@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_gear.gd" id="1_be6je"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/sword.svg" id="2_yd66k"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_7pvm6"]
+
+[sub_resource type="Resource" id="Resource_urxi5"]
+script = ExtResource("1_be6je")
+attack = 6
+
+[resource]
+script = ExtResource("3_7pvm6")
+id = &"sunblade"
+display_name = "Sunblade"
+description = "ATK +6 / DEF +0
+MAG +0 / SPD +0
+U/O: choose party member."
+icon = ExtResource("2_yd66k")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_urxi5")

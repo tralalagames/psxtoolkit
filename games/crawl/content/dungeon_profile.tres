@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="PSXDungeonProfile" format=3 uid="uid://vvttv0j47bjd"]
+
+[ext_resource type="Resource" uid="uid://c00x4unb2maxk" path="res://games/crawl/content/controls.tres" id="1_llr3x"]
+[ext_resource type="Resource" uid="uid://cwms832ngmvyi" path="res://games/crawl/content/inventory_layout.tres" id="2_e2x1e"]
+[ext_resource type="Resource" uid="uid://dn861yidmkxna" path="res://games/crawl/content/save_profile.tres" id="3_yexji"]
+[ext_resource type="Script" uid="uid://b1b1xryact4yv" path="res://addons/psx_toolkit/resources/dungeon_profile.gd" id="4_vv6iv"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="5_d302g"]
+[ext_resource type="Resource" uid="uid://bgdcaunv5g43p" path="res://games/crawl/content/blade.tres" id="6_tfsg4"]
+[ext_resource type="Resource" uid="uid://d2b8u50kh4kd0" path="res://games/crawl/content/tonic.tres" id="7_wtatd"]
+[ext_resource type="Resource" uid="uid://bfsxkefof13bn" path="res://games/crawl/content/ether.tres" id="8_i4v7v"]
+[ext_resource type="Resource" uid="uid://hh1g2n4lfo7m" path="res://games/crawl/content/ember.tres" id="9_1cm40"]
+[ext_resource type="Resource" uid="uid://dsrb3ogf718h4" path="res://games/crawl/content/coins.tres" id="10_vd5u7"]
+[ext_resource type="Resource" uid="uid://cj1ko301bgqut" path="res://games/crawl/content/transition.tres" id="11_fetep"]
+
+[resource]
+script = ExtResource("4_vv6iv")
+field_of_view = 75.0
+zoom_field_of_view = 75.0
+jump_speed = 5.0
+combat_view = 1
+allow_view_switch = false
+walk_speed = 3.1
+run_multiplier = 1.4
+maximum_health = 80
+inventory_capacity = 24
+stack_limits = {
+"coins": 99999,
+"ether": 9,
+"tonic": 9
+}
+starting_items = Array[ExtResource("5_d302g")]([ExtResource("6_tfsg4"), ExtResource("7_wtatd"), ExtResource("8_i4v7v"), ExtResource("9_1cm40"), ExtResource("10_vd5u7")])
+starting_quantities = Array[int]([1, 2, 2, 1, 10])
+controls = ExtResource("1_llr3x")
+inventory_layout = ExtResource("2_e2x1e")
+save_profile = ExtResource("3_yexji")
+transition = ExtResource("11_fetep")
+entry_scene = "res://games/crawl/content/vestibule.tscn"
+menu_caption = "Return to workshop"
+pitch_limit_degrees = 80.0

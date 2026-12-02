@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://bhwv4q18fqrd"]
+
+[ext_resource type="Texture2D" uid="uid://bdpk26tuvy0ig" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_lf3ng"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="2_we0o5"]
+
+[resource]
+script = ExtResource("2_we0o5")
+id = &"power"
+display_name = "Power chip"
+icon = ExtResource("1_lf3ng")

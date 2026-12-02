@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://dv75vmuj3r3l6"]
+
+[ext_resource type="Texture2D" uid="uid://d2syi2mqeui3x" path="res://addons/psx_toolkit/primers/action_adventure/art/spark.svg" id="1_4n6sg"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="2_lnxmc"]
+
+[resource]
+script = ExtResource("2_lnxmc")
+id = &"relay_core"
+display_name = "Relay core"
+description = "Return this core to the outpost uplink."
+icon = ExtResource("1_4n6sg")

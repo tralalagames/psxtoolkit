@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3 uid="uid://d0el43w62tw2c"]
+
+[ext_resource type="Script" uid="uid://dac8frvim86pv" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_s01e0"]
+
+[resource]
+script = ExtResource("1_s01e0")
+game_id = "fps_01fc3e44b4cd"
+currency_id = &"rounds"
+currency_title = "Reserve rounds"
+menu_title = "FIELD TERMINAL"

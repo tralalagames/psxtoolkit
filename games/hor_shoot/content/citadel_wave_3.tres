@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PSXShmupWave" format=3 uid="uid://bphdlakmtfjla"]
+
+[ext_resource type="Script" uid="uid://hey6lgaay5lm" path="res://addons/psx_toolkit/resources/shmup_wave.gd" id="1_4vtsu"]
+
+[resource]
+script = ExtResource("1_4vtsu")
+at_seconds = 20.0
+count = 1
+hit_points = 90
+speed = 35.0
+score = 2000
+boss = true

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/heal_action.gd" id="1_7gc5r"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/herb.svg" id="2_mn6mq"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_j7pni"]
+
+[sub_resource type="Resource" id="Resource_dyigw"]
+script = ExtResource("1_7gc5r")
+healing = 3
+item_id = &"sky_tonic"
+title = "Cloud Tonic"
+
+[resource]
+script = ExtResource("3_j7pni")
+id = &"sky_tonic"
+display_name = "Cloud Tonic"
+description = "L / B: restore 3 HP. Uses the shared item system."
+icon = ExtResource("2_mn6mq")
+category = 1
+behavior = SubResource("Resource_dyigw")

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="1_nlvvr"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/herb.svg" id="2_i8ojq"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_ctde1"]
+
+[sub_resource type="Resource" id="Resource_dewe7"]
+script = ExtResource("1_nlvvr")
+id = &"tonic"
+effect = 1
+target = 2
+power = 28
+tint = Color(0.627451, 0.9098039, 0.70980394, 1)
+melee_motion = false
+item_id = &"tonic"
+title = "Tonic"
+
+[resource]
+script = ExtResource("3_ctde1")
+id = &"tonic"
+display_name = "Tonic"
+description = "Restore 28 HP to a living ally."
+icon = ExtResource("2_i8ojq")
+category = 1
+behavior = SubResource("Resource_dewe7")

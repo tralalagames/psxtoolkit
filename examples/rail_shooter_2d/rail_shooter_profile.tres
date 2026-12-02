@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXRailShooterProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/controls.tres" id="1_q0mh8"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/inventory_layout.tres" id="2_vt6h5"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/save_profile.tres" id="3_27hn8"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rail_shooter_profile.gd" id="4_hvhxg"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_362yk"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/stage_pass.tres" id="6_s422e"]
+[ext_resource type="Resource" path="res://examples/rail_shooter_2d/transition.tres" id="7_7kken"]
+
+[resource]
+script = ExtResource("4_hvhxg")
+maximum_health = 8
+controls = ExtResource("1_q0mh8")
+inventory_layout = ExtResource("2_vt6h5")
+starting_items = Array[ExtResource("5_362yk")]([ExtResource("6_s422e")])
+starting_quantities = Array[int]([1])
+save_profile = ExtResource("3_27hn8")
+transition = ExtResource("7_7kken")
+entry_scene = "res://examples/rail_shooter_2d/route.tscn"
+menu_scene = "res://examples/timeline/workshop.tscn"

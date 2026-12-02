@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3 uid="uid://dukvemqg3lggl"]
+
+[ext_resource type="Script" uid="uid://dac8frvim86pv" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_htyp3"]
+
+[resource]
+script = ExtResource("1_htyp3")
+game_id = "brawler_ff2704765e1c"

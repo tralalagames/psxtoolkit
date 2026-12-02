@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cufyootisbly6"]
+
+[ext_resource type="Script" uid="uid://dfne3dqbh83vn" path="res://addons/psx_toolkit/primers/shmup/stage.gd" id="1_45dm1"]
+[ext_resource type="Resource" uid="uid://dsmbqrbsxmc4y" path="res://games/hor_shoot/content/shmup_profile.tres" id="2_c2t6e"]
+[ext_resource type="Script" uid="uid://hey6lgaay5lm" path="res://addons/psx_toolkit/resources/shmup_wave.gd" id="3_1dgtl"]
+[ext_resource type="Resource" uid="uid://d3cydfehum0ke" path="res://games/hor_shoot/content/channel_wave_0.tres" id="4_bpqen"]
+[ext_resource type="Resource" uid="uid://o67jq32fb8ul" path="res://games/hor_shoot/content/channel_wave_1.tres" id="5_2ysek"]
+[ext_resource type="Resource" uid="uid://bo73ms4ayaf4t" path="res://games/hor_shoot/content/channel_wave_2.tres" id="6_we7vh"]
+[ext_resource type="Resource" uid="uid://bgwah0xys7r" path="res://games/hor_shoot/content/channel_wave_3.tres" id="7_ldkr8"]
+[ext_resource type="Resource" uid="uid://dgv3k3ih3h8o4" path="res://games/hor_shoot/content/score.tres" id="8_sp1uw"]
+[ext_resource type="Resource" uid="uid://bhwv4q18fqrd" path="res://games/hor_shoot/content/power.tres" id="9_7fuhl"]
+[ext_resource type="Script" uid="uid://h4irim0d2t3d" path="res://addons/psx_toolkit/runtime/player_manager.gd" id="10_1dgtl"]
+[ext_resource type="PackedScene" uid="uid://whgw2yenoc36" path="res://games/hor_shoot/content/player.tscn" id="10_gti7c"]
+[ext_resource type="Resource" uid="uid://crrsgd13od6jh" path="res://games/hor_shoot/player_settings.tres" id="11_bpqen"]
+[ext_resource type="Script" uid="uid://c3uv7marpiiwh" path="res://addons/psx_toolkit/primers/shmup/player.gd" id="11_wp4wm"]
+
+[node name="Channel" type="Node2D" unique_id=874173770]
+script = ExtResource("1_45dm1")
+profile = ExtResource("2_c2t6e")
+waves = Array[ExtResource("3_1dgtl")]([ExtResource("4_bpqen"), ExtResource("5_2ysek"), ExtResource("6_we7vh"), ExtResource("7_ldkr8")])
+score_item = ExtResource("8_sp1uw")
+power_item = ExtResource("9_7fuhl")
+next_scene = "res://games/hor_shoot/content/citadel.tscn"
+metadata/psx_game = "res://games/hor_shoot/game.tres"
+
+[node name="PlayerManager" type="Node" parent="." unique_id=981320022]
+script = ExtResource("10_1dgtl")
+settings = ExtResource("11_bpqen")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1445654843 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "visual") instance=ExtResource("10_gti7c")]
+collision_layer = 2
+script = ExtResource("11_wp4wm")
+profile = ExtResource("2_c2t6e")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="Entry" type="Marker2D" parent="." unique_id=2100488085]
+position = Vector2(55, 120)
+metadata/psx_id = "entry"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=933404488]
+position = Vector2(213, 120)
+metadata/psx_id = "room_camera"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://dc7dajyo6jxwh"]
+
+[ext_resource type="Texture2D" uid="uid://d2syi2mqeui3x" path="res://addons/psx_toolkit/primers/action_adventure/art/spark.svg" id="1_wpw71"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="2_3lamw"]
+
+[resource]
+script = ExtResource("2_3lamw")
+id = &"bomb"
+display_name = "Screen bomb"
+icon = ExtResource("1_wpw71")

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_skill.gd" id="1_rymsr"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="2_hcxhi"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_ovbjr"]
+
+[sub_resource type="Resource" id="Resource_qslrx"]
+script = ExtResource("1_rymsr")
+id = &"revival_seed"
+effect = 3
+target = 5
+power = 14
+tint = Color(0.627451, 0.9098039, 0.70980394, 1)
+melee_motion = false
+item_id = &"revival_seed"
+title = "Revival Seed"
+
+[resource]
+script = ExtResource("3_ovbjr")
+id = &"revival_seed"
+display_name = "Revival Seed"
+description = "Revive a fallen ally with 14 HP."
+icon = ExtResource("2_hcxhi")
+category = 1
+behavior = SubResource("Resource_qslrx")

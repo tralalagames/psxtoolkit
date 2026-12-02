@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/projectile_action.gd" id="1_45571"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/spark.svg" id="2_5x1ah"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_3q7yu"]
+
+[sub_resource type="Resource" id="Resource_c6l60"]
+script = ExtResource("1_45571")
+speed = 230.0
+cooldown_seconds = 0.55
+
+[resource]
+script = ExtResource("3_3q7yu")
+id = &"moon_bolt"
+display_name = "Moon Bolt"
+description = "I / Y: cast a projectile. No ammo cost."
+icon = ExtResource("2_5x1ah")
+category = 3
+equipment_kind = 3
+behavior = SubResource("Resource_c6l60")

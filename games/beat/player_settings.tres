@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PSXPlayerSettings" format=3 uid="uid://dvsyahwp5b7qv"]
+
+[ext_resource type="Script" uid="uid://didmjgupf54fv" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_n6bbi"]
+[ext_resource type="Script" uid="uid://c0au0s1pswxle" path="res://addons/psx_toolkit/resources/player_settings.gd" id="2_gsu8g"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_m8voj"]
+[ext_resource type="Resource" uid="uid://b6fgsnplulr6g" path="res://games/beat/content/gloves.tres" id="4_4lj12"]
+[ext_resource type="Resource" uid="uid://c3n7si8ja3cbj" path="res://games/beat/content/food.tres" id="5_byrs2"]
+
+[resource]
+script = ExtResource("2_gsu8g")
+genre = "brawler"
+maximum_health = 30
+starting_health = 30
+walk_speed = 90.0
+run_speed = 135.0
+jump_height = 32.4
+gravity = 500.0
+starting_items = Array[ExtResource("3_m8voj")]([ExtResource("4_4lj12"), ExtResource("5_byrs2")])
+starting_quantities = Array[int]([1, 2])

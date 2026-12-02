@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://ccg1tt8okoaqh"]
+
+[ext_resource type="Texture2D" uid="uid://bdpk26tuvy0ig" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_sc4mw"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="2_k74y7"]
+
+[resource]
+script = ExtResource("2_k74y7")
+id = &"crypt_key"
+display_name = "Crypt key"
+icon = ExtResource("1_sc4mw")

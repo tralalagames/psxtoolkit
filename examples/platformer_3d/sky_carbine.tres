@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_weapon.gd" id="1_icqil"]
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_xj0qa"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_algl2"]
+
+[sub_resource type="Resource" id="Resource_yholh"]
+script = ExtResource("1_icqil")
+mode = 1
+cooldown = 0.28
+projectile_speed = 17.0
+damage = 2
+reach = 1.7
+
+[resource]
+script = ExtResource("3_algl2")
+id = &"sky_carbine"
+display_name = "Cloud Carbine"
+description = "Optional weapon: enable Melee or Shooting in preset.tres, then equip. Distances use 3D units."
+icon = ExtResource("2_xj0qa")
+category = 3
+equipment_kind = 1
+behavior = SubResource("Resource_yholh")
