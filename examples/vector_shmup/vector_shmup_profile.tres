@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PSXVectorShmupProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/vector_shmup/controls.tres" id="1_oe0wg"]
+[ext_resource type="Resource" path="res://examples/vector_shmup/inventory_layout.tres" id="2_0nh0w"]
+[ext_resource type="Resource" path="res://examples/vector_shmup/save_profile.tres" id="3_k86bk"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/vector_shmup/profile.gd" id="4_g135t"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_qm64l"]
+[ext_resource type="Resource" path="res://examples/vector_shmup/stage_pass.tres" id="6_b6xhm"]
+[ext_resource type="Resource" path="res://examples/vector_shmup/transition.tres" id="7_bje6d"]
+
+[resource]
+script = ExtResource("4_g135t")
+maximum_health = 8
+controls = ExtResource("1_oe0wg")
+inventory_layout = ExtResource("2_0nh0w")
+starting_items = Array[ExtResource("5_qm64l")]([ExtResource("6_b6xhm")])
+starting_quantities = Array[int]([1])
+save_profile = ExtResource("3_k86bk")
+transition = ExtResource("7_bje6d")
+entry_scene = "res://examples/vector_shmup/sortie.tscn"
+menu_scene = "res://examples/timeline/workshop.tscn"

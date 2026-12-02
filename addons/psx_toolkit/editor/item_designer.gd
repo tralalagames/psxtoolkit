@@ -57,7 +57,7 @@ func _new() -> void:
 	_render()
 func _select(index: int) -> void:
 	editing_path = paths[index]; draft = LIB.describe(load(editing_path))
-	if game.genre in ["survival_horror", "action_3d", "fps", "dungeon"]:
+	if game.genre in ["survival_horror", "action_rpg", "roam_platformer", "stealth_shooter", "action_3d", "fps", "dungeon"]:
 		var profile: PSXHorrorProfile = load(game.combat_profile_path()); draft.stack_limit = profile.limit(StringName(draft.id))
 	_render()
 func _row(title: String, control: Control) -> void:
@@ -98,7 +98,7 @@ func _render() -> void:
 			if draft.type == "Weapon":
 				_number("range", "Reach (metres)", 0.5, 10, 0.1); _number("stamina_cost", "Stamina per swing", 0, 999)
 			else: _number("mana_cost", "Mana per cast", 0, 999)
-		if game.genre in ["survival_horror", "action_3d", "fps"]:
+		if game.genre in ["survival_horror", "action_rpg", "action_3d", "fps"]:
 			_number("range", "Range (metres)", 1, 100); _text("ammo", "Ammo item ID (blank = unlimited)")
 			var automatic := CheckBox.new(); automatic.text = "Hold to fire"; automatic.button_pressed = draft.automatic; fields.automatic = automatic; _row("Automatic", automatic)
 		if game.genre == "fps":
@@ -109,7 +109,7 @@ func _render() -> void:
 	if game.is_rpg() and draft.type in ["Weapon", "Armor"]: _number("magic", "Magic bonus", 0, 99); _number("speed", "Speed bonus", 0, 99)
 	if draft.type == "Consumable":
 		_choice("effect", "Use effect", LIB.effects(game), int(draft.effect)); _number("amount", "Effect amount", 1)
-	if game.genre in ["survival_horror", "action_3d", "fps", "dungeon"]: _number("stack_limit", "Maximum per stack", 1, 99999)
+	if game.genre in ["survival_horror", "action_rpg", "roam_platformer", "stealth_shooter", "action_3d", "fps", "dungeon"]: _number("stack_limit", "Maximum per stack", 1, 99999)
 	status.text = "New item" if editing_path.is_empty() else editing_path
 func _preview_icon() -> void:
 	var path: String = fields.icon.text

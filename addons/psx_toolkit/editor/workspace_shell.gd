@@ -139,7 +139,7 @@ func _build_overview() -> void:
 		_overview_sidebar = sidebar
 	var hero := UI.panel(content, 20)
 	var hero_panel := hero.get_parent(); hero_panel.custom_minimum_size.y = 260 * UI.scale()
-	var artwork := UI.picture(hero_panel, PSXGameDefinition.GENRES.find(game.genre) if game != null else 17, 0); hero_panel.move_child(artwork, 0)
+	var artwork := UI.picture(hero_panel, PSXGameDefinition.GENRES.find(game.genre) if game != null else -1, 0); hero_panel.move_child(artwork, 0)
 	var gradient := Gradient.new(); gradient.set_color(0, Color("171b20f5")); gradient.set_color(1, Color("171b2044"))
 	var fade := GradientTexture2D.new(); fade.gradient = gradient; fade.fill_from = Vector2.ZERO; fade.fill_to = Vector2(1, 0)
 	var shade := TextureRect.new(); shade.texture = fade; shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; shade.mouse_filter = Control.MOUSE_FILTER_IGNORE; hero_panel.add_child(shade); hero_panel.move_child(shade, 1)

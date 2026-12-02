@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXFlightLeg" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/vector_shmup/leg.gd" id="1_j6agp"]
+
+[resource]
+script = ExtResource("1_j6agp")
+caption = "Convoy intercept"
+seconds = 17.0
+formation = 1
+ships_per_wave = 2

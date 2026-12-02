@@ -19,8 +19,17 @@ func select_game(next: PSXSaveProfile) -> void:
 		_game_sessions[profile.game_id] = _session_snapshot()
 		if _game_sessions.has(next.game_id): _restore_session(_game_sessions[next.game_id])
 		else:
-			_restore_session({"inventory": {}, "catalog": {}, "equipment": {}, "abilities": [], "flags": {}, "awards": {}, "rooms": {}, "play_seconds": 0.0})
+			_clear_session()
 	profile = next
+
+## Start a fresh run for this profile while keeping its on-disk slots.
+func start_new_game(next: PSXSaveProfile) -> void:
+	if next == null: return
+	select_game(next)
+	_clear_session()
+
+func _clear_session() -> void:
+	_restore_session({"inventory": {}, "catalog": {}, "equipment": {}, "abilities": [], "flags": {}, "awards": {}, "rooms": {}, "play_seconds": 0.0})
 
 func _ready() -> void:
 	director = get_parent()

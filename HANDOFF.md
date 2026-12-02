@@ -1,12 +1,28 @@
 # PSX Toolkit / Lost Echoes handoff
 
-Updated December 1, 2026. Start here when continuing on the laptop.
+Updated December 2, 2026. Start here when continuing on the laptop.
+
+## Template playtest and concept-art follow-up
+
+**Night Signal is ready for the fourth playtest.** Open [the tram depot](examples/stealth_shooter/depot.tscn) and press F6. The **Third-Person Stealth Shooter** wizard card creates a blank room or the full depot example. Open the shutter at the teal relay, recover the signal reel, then extract at the tram. Try crouching behind the luggage for a ghost run, or focus and fire to engage the patrol drones. C/B toggles crouch, RMB/LT focuses, LMB/RT fires and E/X interacts.
+
+**Bellwind Isle.** Open [the isle](examples/roam_platformer/isle.tscn) and press F6. The **Free-Roaming 3D Platformer** wizard card offers a blank meadow or the example. Find two wind bells, return to the mill and keep exploring for the third. The capture net and meadow sprite are optional.
+
+**F5 opens the [Demo Disc](examples/demo_disc/launcher.tscn).** All 21 playable genres use their wizard artwork. The four recent examples lead the selection and Lost Echoes appears as a bonus prototype. Left/Right or the D-pad browses, Enter/A plays, and F1 or holding Start for one second returns to the selected cover.
+
+**Copper Meridian** is playable from [the sortie](examples/vector_shmup/sortie.tscn). Its chase reticle acquires nearby targets, leads moving enemies, and signals when the flagship is shielded.
+
+**Final Broadcast** opens at the [public lift](examples/action_rpg/headquarters/vestibule.tscn) from F5. Explore the three [headquarters rooms](design/glass-ward/headquarters/README.md), meet Keiko’s former partner, and use the shutter winch. The stairs continue to the [Glass Ward combat example](examples/action_rpg/relay.tscn), which the Cinematic Action RPG wizard can still generate independently.
+
+Keiko uses the supplied [Tripo mesh, rig and animation source](<design/glass-ward/keiko-tripo/Keiko Tripo.blend>) in both chapters. Preview the [current walk](design/glass-ward/keiko-tripo/walk.gif), [run](design/glass-ward/keiko-tripo/run.gif) and [lobby close-up](design/glass-ward/headquarters/keiko-lobby.png). The previous [Rigify character](<design/glass-ward/Keiko Matsura.blend>) remains available as an earlier study. See the [game brief](design/glass-ward/game-brief.md) for the setting.
+
+**For the full Glass Ward location, revisit the [full-resolution Glass Ward concept art](design/glass-ward/containment-concept.png) and build that shot as an actual playable 3D scene.** Use the low, oblique view across the reflective tile floor, the glowing specimen behind turquoise glass, the amber rail lights, and the jacketed investigator facing a crystalline creature. The current two-room example is the combat playtest. The original image is archived separately from the smaller wizard card.
 
 ## Current focus
 
 The project contains the PSX Toolkit editor plugin, shared runtime, genre primers, and the active **Lost Echoes** game prototype. Lost Echoes follows a swordswoman who finds echoes of the past and uses them to change the present. Its visual direction is low-poly 3D scenery with low-resolution textures and four-direction 2D character sprites.
 
-The active playable scene is [lost_echoes/prototype/courtyard.tscn](lost_echoes/prototype/courtyard.tscn), the Remembering Court. Both the F5 main scene and selected toolkit game point at this prototype. The earlier `lost_echoes/start_room.tscn` remains intact. Some older toolkit guides describe F5 opening the workshop; for this snapshot, open `examples/timeline/workshop.tscn` and use F6 to run the workshop instead.
+The Lost Echoes entry scene is [lost_echoes/prototype/courtyard.tscn](lost_echoes/prototype/courtyard.tscn), the Remembering Court. The editor workspace still selects this prototype for authoring. The earlier `lost_echoes/start_room.tscn` remains intact. Some older toolkit guides describe F5 opening the workshop; for this snapshot, open `examples/timeline/workshop.tscn` and use F6 to run the workshop instead.
 
 The most recent completed feature is the four-phase jump animation, usable from standing, walking and running. No further gameplay feature has been selected yet; the immediate next step is verifying this snapshot on the laptop.
 
@@ -15,7 +31,7 @@ The most recent completed feature is the four-phase jump animation, usable from 
 1. Clone/download the complete repository, including the source and runtime artwork. Open its root `project.godot`; `lost_echoes/prototype` is not a separate Godot project.
 2. Use **Godot 4.7.2 standard**, the version tested on the desktop. The project uses GDScript and the Compatibility renderer. Other Godot versions have not been validated for this snapshot.
 3. Let the editor finish its first asset import and script scan. Keep the **PSX Toolkit** plugin enabled and the `PSX` autoload installed; both are configured in `project.godot`.
-4. Press **F5** for Lost Echoes, or open the courtyard scene and press F6. The PSX Toolkit workspace can open `lost_echoes/prototype/game.tres`.
+4. Press **F5** for the demo disc and select **Lost Echoes**, or open the courtyard scene and press F6. The PSX Toolkit workspace can open `lost_echoes/prototype/game.tres`.
 5. Run the verification commands below using the laptop's Godot executable path.
 
 The viewport is **426 × 240**, displayed at integer scale (1278 × 720 by default). **2× MSAA** softens 3D geometry; textures retain nearest filtering. The elevated orthographic camera faces north toward the entrance. Keep this cardinal composition: the heroine has no diagonal sprite views.

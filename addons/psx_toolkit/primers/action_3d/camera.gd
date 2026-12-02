@@ -8,9 +8,11 @@ func snap() -> void:
 	track(0)
 func begin_aim() -> void: pass
 func update_shoulder() -> void: track(0)
+func focus_height() -> float:
+	return actor.profile.camera_height
 func track(delta: float) -> void:
 	var profile := actor.profile as PSXAction3DProfile
-	var focus := actor.global_position + Vector3.UP * profile.camera_height
+	var focus := actor.global_position + Vector3.UP * focus_height()
 	var right := Vector3(-cos(yaw), 0, sin(yaw))
 	var distance := profile.focused_distance if actor.aiming else profile.camera_distance
 	var desired := focus + right * 0.55 - direction() * distance

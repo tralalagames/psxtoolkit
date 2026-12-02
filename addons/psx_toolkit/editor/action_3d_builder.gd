@@ -49,8 +49,8 @@ static func _model(enemy: bool) -> Node3D:
 	ART.box(model, "ArmCannon", Vector3(-0.45, 0.95, 0.3), Vector3(0.34, 0.34, 0.8), definition.color.darkened(0.25))
 	ART.box(model, "Emitter", Vector3(-0.45, 0.95, 0.72), Vector3(0.24, 0.24, 0.05), Color("b5f1ed") if not enemy else Color("ffe0a1"))
 	return model
-static func _player(profile: PSXAction3DProfile, folder: String) -> PSXAction3DPlayer:
-	var player := PSXAction3DPlayer.new(); player.name = "Player"; player.profile = profile; player.set_meta("psx_id", "hero"); player.collision_layer = 2; player.collision_mask = 1 | 4; player.floor_snap_length = 0.2; player.safe_margin = 0.02
+static func _player(profile: PSXAction3DProfile, folder: String, player := PSXAction3DPlayer.new()) -> PSXAction3DPlayer:
+	player.name = "Player"; player.profile = profile; player.set_meta("psx_id", "hero"); player.collision_layer = 2; player.collision_mask = 1 | 4; player.floor_snap_length = 0.2; player.safe_margin = 0.02
 	BOX._shape(player, Vector3(0.6, 1.7, 0.6), Vector3.UP * 0.85)
 	player.health = PSXAdventureHealth.new(); player.inventory = PSXHorrorInventory.new(); player.inventory.profile = profile; player.inventory.layout = profile.inventory_layout; player.inventory.starting_items = profile.starting_items; player.inventory.starting_quantities = profile.starting_quantities; player.inventory.starter_grant_key = StringName("action3d:starter:" + profile.save_profile.game_id)
 	player.equipment = PSXAdventureEquipment.new(); player.input_source = PSXSideInput.new(); player.input_source.profile = profile.controls; player.combat = PSXAction3DCombat.new()

@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://examples/action_rpg/headquarters/headquarters.gd" id="room"]
+[ext_resource type="Resource" path="res://examples/action_rpg/ward_profile.tres" id="profile"]
+[ext_resource type="PackedScene" path="res://examples/action_rpg/player.tscn" id="hero"]
+[ext_resource type="Script" path="res://examples/action_rpg/headquarters/explorer.gd" id="explorer"]
+[ext_resource type="Script" path="res://examples/action_rpg/headquarters/room_cameras.gd" id="rail"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/survival_horror/interaction.gd" id="interact"]
+[ext_resource type="PackedScene" path="res://examples/action_rpg/headquarters/models/vestibule-shell.glb" id="mesh_Architecture"]
+[ext_resource type="PackedScene" path="res://examples/action_rpg/headquarters/models/lift-door.glb" id="mesh_Lift"]
+[ext_resource type="PackedScene" path="res://examples/action_rpg/headquarters/models/badge-reader.glb" id="mesh_Reader"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.10,0.145,0.16,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.83,0.87,0.90,1)
+ambient_light_energy = 0.70
+
+[sub_resource type="BoxShape3D" id="shape_Floor"]
+size = Vector3(8.2, 0.2, 6.25)
+
+[sub_resource type="BoxShape3D" id="shape_North"]
+size = Vector3(8, 3, 0.22)
+
+[sub_resource type="BoxShape3D" id="shape_South"]
+size = Vector3(8, 1.5, 0.18)
+
+[sub_resource type="BoxShape3D" id="shape_West"]
+size = Vector3(0.2, 3, 6)
+
+[sub_resource type="BoxShape3D" id="shape_East"]
+size = Vector3(0.2, 3, 6)
+
+[sub_resource type="BoxShape3D" id="shape_Reader"]
+size = Vector3(0.43, 1.12, 0.4)
+
+[sub_resource type="BoxShape3D" id="shape_Planter"]
+size = Vector3(0.55, 0.7, 0.55)
+
+[sub_resource type="Curve3D" id="curve"]
+_data = {"points": PackedVector3Array(-0.184, -0.127, -0.184, 0.184, 0.127, 0.184, -0.5, 3.4, 6.8, -0.271, -0.166, -0.368, 0.271, 0.166, 0.368, 0.3, 3.95, 7.6, -0.087, -0.039, -0.184, 0.087, 0.039, 0.184, 0.68, 4.12, 8.4), "tilts": PackedFloat32Array(0,0,0)}
+point_count = 3
+
+[node name="Vestibule" type="Node3D"]
+script = ExtResource("room")
+profile = ExtResource("profile")
+title = "Public lift vestibule"
+chapter_room = 0
+
+[node name="World" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="LateDay" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48,-28,0)
+light_color = Color(1,0.89,0.76,1)
+light_energy = 0.50
+shadow_enabled = true
+directional_shadow_max_distance = 24.0
+
+[node name="DoorLight" type="OmniLight3D" parent="."]
+position = Vector3(2.7, 2.2, -2.0)
+light_color = Color(0.49,0.89,0.94,1)
+light_energy = 0.62
+omni_range = 4.8
+
+[node name="WarmPractical" type="OmniLight3D" parent="."]
+position = Vector3(-2.66667, 2.55, -1.85)
+light_color = Color(1,0.66,0.36,1)
+light_energy = 0.72
+omni_range = 5.5
+
+[node name="Architecture" parent="." instance=ExtResource("mesh_Architecture")]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Lift" parent="." instance=ExtResource("mesh_Lift")]
+position = Vector3(-1.35, 0, -2.78)
+rotation = Vector3(0, 0, 0)
+
+[node name="Reader" parent="." instance=ExtResource("mesh_Reader")]
+position = Vector3(0.67, 0, -1.18)
+rotation = Vector3(0, -0.16, 0)
+
+[node name="RoomCollision" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="CollisionShape3D" parent="RoomCollision"]
+shape = SubResource("shape_Floor")
+position = Vector3(0, -0.1, 0)
+
+[node name="North" type="CollisionShape3D" parent="RoomCollision"]
+shape = SubResource("shape_North")
+position = Vector3(0, 1.5, -3.0)
+
+[node name="South" type="CollisionShape3D" parent="RoomCollision"]
+shape = SubResource("shape_South")
+position = Vector3(0, 0.75, 3.0)
+
+[node name="West" type="CollisionShape3D" parent="RoomCollision"]
+shape = SubResource("shape_West")
+position = Vector3(-4.0, 1.5, 0)
+
+[node name="East" type="CollisionShape3D" parent="RoomCollision"]
+shape = SubResource("shape_East")
+position = Vector3(4.0, 1.5, 0)
+
+[node name="Reader" type="CollisionShape3D" parent="RoomCollision"]
+shape = SubResource("shape_Reader")
+position = Vector3(0.67, 0.56, -1.18)
+
+[node name="Planter" type="CollisionShape3D" parent="RoomCollision"]
+shape = SubResource("shape_Planter")
+position = Vector3(-3.1, 0.35, -2.08)
+
+[node name="CameraRail" type="Path3D" parent="."]
+curve = SubResource("curve")
+
+[node name="RoomCamera" type="Camera3D" parent="."]
+projection = 1
+size = 4.35
+current = true
+position = Vector3(0.3, 3.95, 7.6)
+rotation_degrees = Vector3(-32, 7, 0)
+
+[node name="Cameras" type="Node" parent="." node_paths=PackedStringArray("rail","fallback")]
+script = ExtResource("rail")
+rail = NodePath("../CameraRail")
+fallback = NodePath("../RoomCamera")
+lateral_limit = 0.5
+floor_depth = Vector2(-3.0,3.0)
+
+[node name="Entry" type="Marker3D" parent="."]
+position = Vector3(-1.35, 0.05, -1.4)
+metadata/psx_id = "entry"
+
+[node name="Player" parent="." instance=ExtResource("hero")]
+script = ExtResource("explorer")
+position = Vector3(-1.35, 0.05, -1.4)
+
+[node name="ReaderUse" type="Node3D" parent="."]
+position = Vector3(0.67, 0.03, -0.92)
+script = ExtResource("interact")
+caption = "Scan retired badge"
+show_world_label = false
+
+[node name="LobbyDoor" type="Node3D" parent="."]
+position = Vector3(2.58, 0.03, -2.42)
+script = ExtResource("interact")
+caption = "Enter street lobby"
+show_world_label = false

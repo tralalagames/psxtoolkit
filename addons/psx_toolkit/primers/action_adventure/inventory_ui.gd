@@ -39,6 +39,7 @@ func _ready() -> void:
 	_fit()
 	screen.hide()
 func _fit() -> void:
+	if not is_inside_tree(): return
 	var extent := get_viewport().get_visible_rect().size
 	var factor := minf(extent.x / view.layout.canvas_size.x, extent.y / view.layout.canvas_size.y)
 	_content.size = view.layout.canvas_size

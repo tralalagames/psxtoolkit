@@ -9,7 +9,6 @@ const MUTED := Color("a4afbd")
 const ACCENT := Color("8bd9c8")
 const ART := "res://addons/psx_toolkit/editor/art/"
 static var _icons: Dictionary = {}
-static var _atlas: Texture2D
 
 static func scale() -> float:
 	return EditorInterface.get_editor_scale() if Engine.is_editor_hint() else 1.0
@@ -74,13 +73,7 @@ static func icon(key: String) -> Texture2D:
 	return _icons[key]
 
 static func art(index: int) -> AtlasTexture:
-	if _atlas == null: _atlas = load(ART + "genre-atlas.png")
-	var texture := AtlasTexture.new()
-	texture.atlas = _atlas
-	var cell := _atlas.get_size() / Vector2(4, 5)
-	texture.region = Rect2(Vector2(index % 4, floori(index / 4.0)) * cell, cell)
-	texture.filter_clip = true
-	return texture
+	return preload("res://addons/psx_toolkit/resources/genre_art.gd").art(index)
 
 static func picture(parent: Node, index: int, height := 120.0) -> TextureRect:
 	var image := TextureRect.new()

@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="PSXSideControls" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_0q0ut"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_vmgiw"]
+
+[sub_resource type="Resource" id="Resource_p448w"]
+script = ExtResource("1_0q0ut")
+action = &"sh_left"
+title = "Left"
+key = 65
+alternate_key = 4194319
+button = 13
+axis = 0
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_htcds"]
+script = ExtResource("1_0q0ut")
+action = &"sh_right"
+title = "Right"
+key = 68
+alternate_key = 4194321
+button = 14
+axis = 0
+
+[sub_resource type="Resource" id="Resource_meccn"]
+script = ExtResource("1_0q0ut")
+action = &"sh_up"
+title = "Up"
+key = 87
+alternate_key = 4194320
+button = 11
+axis = 1
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_qwkke"]
+script = ExtResource("1_0q0ut")
+action = &"sh_down"
+title = "Down"
+key = 83
+alternate_key = 4194322
+button = 12
+axis = 1
+
+[sub_resource type="Resource" id="Resource_rv5ji"]
+script = ExtResource("1_0q0ut")
+action = &"sh_fire"
+title = "Fire"
+button = -1
+mouse_button = 1
+axis = 5
+
+[sub_resource type="Resource" id="Resource_j2qsy"]
+script = ExtResource("1_0q0ut")
+action = &"sh_run"
+title = "Run"
+key = 4194325
+button = 7
+
+[sub_resource type="Resource" id="Resource_ustsn"]
+script = ExtResource("1_0q0ut")
+action = &"sh_interact"
+title = "Interact"
+key = 69
+alternate_key = 4194309
+button = 0
+
+[sub_resource type="Resource" id="Resource_fucst"]
+script = ExtResource("1_0q0ut")
+action = &"sh_item"
+title = "Item"
+key = 76
+button = 1
+
+[sub_resource type="Resource" id="Resource_uaswd"]
+script = ExtResource("1_0q0ut")
+action = &"sh_inventory"
+title = "Inventory"
+key = 4194306
+button = 4
+
+[sub_resource type="Resource" id="Resource_f1oim"]
+script = ExtResource("1_0q0ut")
+action = &"ar_command"
+title = "Field command"
+key = 81
+button = 3
+
+[resource]
+script = ExtResource("2_vmgiw")
+bindings = Array[ExtResource("1_0q0ut")]([SubResource("Resource_p448w"), SubResource("Resource_htcds"), SubResource("Resource_meccn"), SubResource("Resource_qwkke"), SubResource("Resource_rv5ji"), SubResource("Resource_j2qsy"), SubResource("Resource_ustsn"), SubResource("Resource_fucst"), SubResource("Resource_uaswd"), SubResource("Resource_f1oim")])

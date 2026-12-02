@@ -73,3 +73,12 @@ func finish() -> bool:
 	busy = false
 	battle_finished.emit(result)
 	return true
+
+## Release a live encounter when leaving the game after its current fade.
+func leave_battle() -> void:
+	if is_instance_valid(ui): ui.queue_free()
+	if is_instance_valid(battle): battle.queue_free()
+	ui = null
+	battle = null
+	actor = null
+	busy = false

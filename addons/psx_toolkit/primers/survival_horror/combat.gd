@@ -27,7 +27,7 @@ func fire() -> bool:
 	if gun.ammunition != &"" and not actor.inventory.consume(gun.ammunition):
 		actor.message.emit("No ammunition."); cooldown = 0.3; return false
 	cooldown = gun.fire_interval
-	var start: Vector3 = actor.global_position + Vector3.UP * 1.2
+	var start := muzzle_position()
 	var direction: Vector3 = actor.facing.normalized()
 	var target: Vector3 = start + direction * gun.range_metres
 	if actor.combat_view == PSXHorrorProfile.CombatView.SHOULDER:
@@ -44,6 +44,8 @@ func fire() -> bool:
 	_tracer(start, end, gun.tracer_color)
 	fired.emit(hit)
 	return true
+func muzzle_position() -> Vector3:
+	return actor.global_position + Vector3.UP * 1.2
 func can_fire() -> bool:
 	return enabled and actor.aiming and not actor.dead and not get_node("/root/PSX").player_locked and cooldown <= 0
 func _ray(start: Vector3, end: Vector3) -> Dictionary:

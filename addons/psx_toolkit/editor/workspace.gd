@@ -72,12 +72,16 @@ func edit_game(value: PSXGameDefinition) -> void:
 	if game.is_rpg() and game.genre != "tactics":
 		button(actions, "Edit party / battle rules", func(): DESIGN.inspect_resource(load(game.content_folder + "/rpg_profile.tres")))
 		if game.genre == "rpg_3d": button(actions, "Edit exploration camera spline", host._edit_rpg_camera)
-	if game.genre in ["survival_horror", "action_3d", "fps", "dungeon"]:
+	if game.genre in ["survival_horror", "action_rpg", "action_3d", "fps", "dungeon"]:
 		button(actions, "Edit combat / camera settings", func(): DESIGN.inspect_resource(load(game.combat_profile_path())))
 		if game.genre == "survival_horror": button(actions, "Edit fixed-camera zones", host._edit_horror_cameras)
 	if game.genre in ["shmup", "brawler"]: button(actions, "Edit ship / combat rules" if game.genre == "shmup" else "Edit brawler combat rules", func(): DESIGN.inspect_resource(load(game.combat_profile_path())))
+	if game.genre == "stealth_shooter": button(actions, "Edit crouch and focus aim", func(): DESIGN.inspect_resource(load(game.combat_profile_path())))
+	if game.genre == "roam_platformer": button(actions, "Edit jumps, glide and field actions", func(): DESIGN.inspect_resource(load(game.combat_profile_path())))
 	if game.genre == "tactics": button(actions,"Edit party / jobs / tactical rules",func(): DESIGN.inspect_resource(load(game.combat_profile_path())))
-	if game.is_session(): button(actions,"Edit rhythm timing" if game.genre == "rhythm" else "Edit rail shooter rules",func(): DESIGN.inspect_resource(load(game.combat_profile_path())))
+	if game.is_session():
+		var caption: String = {"rhythm": "Edit rhythm timing", "vector_shmup": "Edit flight and weapon settings"}.get(game.genre, "Edit rail shooter rules")
+		button(actions, caption, func(): DESIGN.inspect_resource(load(game.combat_profile_path())))
 	if game.genre == "rhythm": button(actions,"Edit current beat chart",func():
 		var room := EditorInterface.get_edited_scene_root()
 		if room != null and room.get("chart") is PSXRhythmChart: rhythm_editor.edit(room.chart)

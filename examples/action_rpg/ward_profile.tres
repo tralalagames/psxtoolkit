@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PSXActionRPGProfile" format=3]
+
+[ext_resource type="Resource" path="res://examples/action_rpg/controls.tres" id="1_si7d2"]
+[ext_resource type="Resource" path="res://examples/action_rpg/inventory_layout.tres" id="2_je3m0"]
+[ext_resource type="Resource" path="res://examples/action_rpg/save_profile.tres" id="3_ppi6j"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_rpg/profile.gd" id="4_2tfcw"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_cni7t"]
+[ext_resource type="Resource" path="res://examples/action_rpg/sidearm.tres" id="6_qor1x"]
+[ext_resource type="Resource" path="res://examples/action_rpg/transition.tres" id="7_1fhrt"]
+
+[resource]
+script = ExtResource("4_2tfcw")
+allow_view_switch = false
+double_resolution = true
+walk_speed = 2.2
+run_multiplier = 2.0
+starting_items = Array[ExtResource("5_cni7t")]([ExtResource("6_qor1x")])
+starting_quantities = Array[int]([1])
+controls = ExtResource("1_si7d2")
+inventory_layout = ExtResource("2_je3m0")
+save_profile = ExtResource("3_ppi6j")
+transition = ExtResource("7_1fhrt")
+entry_scene = "res://examples/action_rpg/relay.tscn"

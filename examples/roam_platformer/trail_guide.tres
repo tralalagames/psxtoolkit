@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXItem" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/key.svg" id="1_55aai"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="2_foa24"]
+
+[resource]
+script = ExtResource("2_foa24")
+id = &"trail_guide"
+display_name = "Trail guide"
+icon = ExtResource("1_55aai")

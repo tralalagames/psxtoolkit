@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_bq2ns"]
+
+[resource]
+script = ExtResource("1_bq2ns")
+game_id = "night_signal_3db8b1e3d43e"
+menu_title = "DEPOT DISPATCH LOG"

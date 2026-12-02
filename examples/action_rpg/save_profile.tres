@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_irq5y"]
+
+[resource]
+script = ExtResource("1_irq5y")
+game_id = "action_rpg_55bd10efcb6f"
+menu_title = "WARD RECORDS"

@@ -1,7 +1,7 @@
 @tool
 extends RefCounted
 const SAVE = preload("res://addons/psx_toolkit/editor/adventure_builder.gd")
-const SOURCES := {"adventure": "courtyard", "platformer": "meadow", "run_and_gun": "meadow", "metroidvania": "atrium", "platformer_3d": "windway", "rpg_2d": "hamlet", "rpg_3d": "hamlet", "survival_horror": "entrance", "action_3d": "plaza", "fps": "outpost", "shmup": "channel", "brawler": "docks", "dungeon": "vestibule", "tactics": "crossing", "rail_shooter_2d": "route", "rail_shooter_3d": "route", "rhythm": "pulse"}
+const SOURCES := PSXGameDefinition.EXAMPLE_ROOMS
 static func create_game(title: String, genre: String, folder: String, options: Dictionary = {}) -> Dictionary:
 	if not PSXGameDefinition.GENRES.has(genre): return {"error": ERR_INVALID_PARAMETER, "message": "Choose a supported game type."}
 	if not folder.begins_with("res://") or ".." in folder or folder.trim_prefix("res://").is_empty(): return {"error": ERR_INVALID_PARAMETER, "message": "Choose a new folder inside the project."}
@@ -21,6 +21,10 @@ static func create_game(title: String, genre: String, folder: String, options: D
 		"dungeon": result = preload("res://addons/psx_toolkit/editor/dungeon_builder.gd").generate(content)
 		"tactics": result = preload("res://addons/psx_toolkit/editor/tactics_builder.gd").generate(content)
 		"rail_shooter_2d", "rail_shooter_3d": result = preload("res://addons/psx_toolkit/editor/rail_shooter_builder.gd").generate(content,genre == "rail_shooter_3d")
+		"vector_shmup": result = preload("res://addons/psx_toolkit/editor/vector_shmup_builder.gd").generate(content)
+		"stealth_shooter": result = preload("res://addons/psx_toolkit/editor/stealth_shooter_builder.gd").generate(content)
+		"roam_platformer": result = preload("res://addons/psx_toolkit/editor/roam_platformer_builder.gd").generate(content)
+		"action_rpg": result = preload("res://addons/psx_toolkit/editor/action_rpg_builder.gd").generate(content)
 		"rhythm": result = preload("res://addons/psx_toolkit/editor/rhythm_builder.gd").generate(content)
 	if result.error != OK: return result
 	var game := PSXGameDefinition.new(); game.title = title.strip_edges(); game.genre = genre; game.folder = folder; game.content_folder = content; game.options = options.duplicate(true)
@@ -43,10 +47,11 @@ static func create_game(title: String, genre: String, folder: String, options: D
 			else: settings.starting_items[index] = item; settings.starting_quantities[index] = 1
 	var error := ResourceSaver.save(game.player_settings, folder + "/player_settings.tres")
 	game.player_settings = load(folder + "/player_settings.tres")
-	if genre in ["survival_horror", "action_3d", "fps", "shmup", "brawler", "dungeon", "tactics"] or game.is_session():
+	if genre in ["survival_horror", "action_rpg", "roam_platformer", "stealth_shooter", "action_3d", "fps", "shmup", "brawler", "dungeon", "tactics"] or game.is_session():
 		var path := game.combat_profile_path()
 		var profile: Resource = load(path)
 		profile.menu_scene = "" # A new game supplies its own title screen.
+		if genre == "roam_platformer": profile.capture_enabled = options.get("capture", true)
 		if genre == "survival_horror": profile.combat_view = int(options.get("camera", 0))
 		if genre == "shmup": profile.vertical = int(options.get("camera", 0)) == 1
 		if genre in ["rail_shooter_2d","rail_shooter_3d"]: profile.mode = int(options.get("camera",0))
@@ -91,7 +96,7 @@ static func create_game(title: String, genre: String, folder: String, options: D
 					map_room.remove_child(child); child.free()
 			error |= SAVE._save(map_room, world.map_scene)
 		error |= ResourceSaver.save(world, world.resource_path)
-	if game.is_rpg() or game.is_session() or genre in ["survival_horror", "action_3d", "fps", "shmup", "brawler", "dungeon"]:
+	if game.is_rpg() or game.is_session() or genre in ["survival_horror", "action_rpg", "roam_platformer", "stealth_shooter", "action_3d", "fps", "shmup", "brawler", "dungeon"]:
 		var profile_path := (content + "/rpg_profile.tres") if game.is_rpg() and genre != "tactics" else game.combat_profile_path()
 		var profile: Resource = load(profile_path)
 		profile.entry_scene = game.entry_scene
@@ -138,6 +143,13 @@ static func attach_manager(room: Node, game: PSXGameDefinition) -> void:
 	manager.settings = game.player_settings; room.move_child(manager, 0)
 	manager.apply_settings(actor)
 static func clean_room(room: Node) -> void:
+	if room.get("horror_profile") is PSXStealthShooterProfile and room.has_node("Mission"):
+		room.get_node("Mission").free()
+	if room.get("horror_profile") is PSXRoamProfile and room.has_node("Course"):
+		room.get_node("Course").free()
+	if room.get("profile") is PSXVectorShmupProfile:
+		room.legs.clear(); room.next_scene = ""
+	if room.get("profile") is PSXActionRPGProfile: room.mode = 0
 	if room.get("profile") is PSXTacticsProfile:
 		room.board = room.board.duplicate(true); room.board.enemies.clear(); room.board.enemy_cells.clear(); room.next_scene = ""
 	if room.get("profile") is PSXRailShooterProfile:

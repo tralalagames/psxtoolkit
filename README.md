@@ -1,12 +1,30 @@
 # PSX Toolkit — prototype 0.14
 
-**Continuing on another machine?** Read [HANDOFF.md](HANDOFF.md) for the current Lost Echoes snapshot, laptop setup and verification. F5 currently opens the Lost Echoes courtyard; run `examples/timeline/workshop.tscn` with F6 for the workshop described below.
+**Continuing on another machine?** Read [HANDOFF.md](HANDOFF.md) for the current Lost Echoes snapshot, laptop setup and verification. Press **F5** for the illustrated [Demo Disc](examples/demo_disc/launcher.tscn). Browse with Left/Right or the D-pad and press Enter or A to play. You can also click a cover and **Play demo**. F1 or holding Start for a second returns to that cover. Each launch starts a fresh run, and each game's save slots persist. Lost Echoes is the bonus entry.
 
 A room-based Godot toolkit for original games inspired by the PlayStation era. The intended audience is creators who want minimal scripting, with editable scenes, replaceable components, and custom behavior when needed.
 
 This is a working foundation, not the finished game-making toolkit. It was tested with the locally installed **Godot 4.7.2**, using the Compatibility renderer. Godot 4.6+ is the intended API baseline; other versions have not been validated.
 
 ## Create a game in the PSX Toolkit workspace
+
+**Night Signal playtest.** Open [the tram depot](examples/stealth_shooter/depot.tscn) and press F6. Use the teal relay, recover the amber signal reel and board the last tram at Platform 4. The dispatch report awards a ghost run for reaching the tram without raising an alarm. Patrols show their scan areas on the floor. Crouching slows detection, luggage breaks sight, and firing the pulse caster draws nearby drones' attention.
+
+Move with WASD or the left stick, look with the mouse or right stick, toggle crouch with C or B, and interact with E or X. Hold RMB or LT to focus. The reticle turns green when it acquires a drone. Fire with LMB or RT. Escape or Start pauses. The terminal near the entrance saves the mission. In **New Game**, choose **Third-Person Stealth Shooter** and enable example content for this mission. Edit patrol routes, scan angles and detection times on the drones under **Mission**, and crouch speed and focus assist on the stealth profile.
+
+**Bellwind Isle playtest.** Open [the isle](examples/roam_platformer/isle.tscn) and press F6. Find two of the three wind bells and ring them at the mill. Jump up the west terraces, glide from the bluff to the northern garden, or ride the timber ferry east. You can keep exploring after the sails start. Spin through seed crates and try to net the patrolling meadow sprite for a bonus.
+
+Choose **New game → Free-Roaming 3D Platformer** for a blank meadow or an editable example. **Enable creature capture** controls the net and sprite encounter. Move relative to the camera with WASD or the left stick. Orbit with the mouse or right stick. Press Space / A to jump, press again for an air jump, and hold during descent to glide. Shift / L3 runs, J / X spins, F / Y swings the net, E / B interacts, and V / RB recenters the camera. Save at the trail lantern beside the starting point.
+
+Select **PlayerManager** for speed, jump height and gravity, or **Edit jumps, glide and field actions** to enable individual moves, adjust glide speed and change tool reach. The example's **Course** node contains its routes. Each field object has an item, quantity and persistent collection flag. Give each new pickup a unique flag. Set **Bells Required** on **MillBell** and edit **Travel** and **Crossing Seconds** on **Ferry** to tune the course.
+
+**Copper Meridian playtest.** Open [the sortie](examples/vector_shmup/sortie.tscn), press F6, and choose **Start**. Fly alongside the convoy, climb above the switchyard batteries, then aim through the chase reticle at the flagship's lit core. Fly with WASD, arrows, or the left stick. Hold J or X to fire, tap K or Y for a defensive pulse, and pause with Escape or Start. The cyan gate on the final approach repairs two hull points.
+
+In chase view, the cyan reticle turns green and gains a center dot when it acquires a vulnerable enemy. Fire while green to lead that target at its current depth. Amber marks the flagship's active shield. **Chase Snap Pixels** in the flight profile sets the near-miss margin, which defaults to five pixels at the native resolution.
+
+Choose **New game → Perspective-Shifting 3D Shmup** and enable **Include the playable example adventure** for your own sortie. On the stage root, edit the **Legs** array to change the order, view, blend time, duration, formations, repair gate and flagship encounter. The flight profile controls handling, scroll speed, cannon timing, pulse recharge and flagship health. Save from the ready or results screen.
+
+**Final Broadcast playtest.** F5 starts the demo disc. Choose Final Broadcast to play the three-room headquarters opening and continue into Glass Ward. For a direct combat playtest, open [the relay gallery](examples/action_rpg/relay.tscn) and press F6. Restore the amber relay, enter the north airlock, and clear two containment waves. Hold J or the right trigger to fire while moving. When CMD is full, press Q or Y to pause and choose Arc Burst or Mend. Use up/down to select and E or A to confirm. Transmit the sample at the gold console to finish. To create your own copy, choose **New game → Cinematic Action RPG** and enable **Include the playable example adventure**. The generated ward profile controls charge speed, burst damage and radius, and healing.
 
 Enable the plugin, then use **PSX Toolkit** beside Godot's **2D / 3D / Script / Game** views. The first-start wizard selects a genre, relevant attack/camera options, optional inventory, and a cleared starting room or playable example adventure. It creates a separate game folder and makes its entry scene playable with F5 at **426×240**.
 
@@ -81,7 +99,7 @@ Interact with the **Memory Shrine** crystal near each room's entrance to save or
 ## Try the cutscene workshop
 
 1. Import `project.godot` in Godot and open the project.
-2. Press **F5** to open the cutscene workshop. Choose all four rooms, the 2D pair, or the 3D pair.
+2. Open [the cutscene workshop](examples/timeline/workshop.tscn) and press **F6**. Choose all four rooms, the 2D pair, or the 3D pair.
 3. Advance dialogue with **Enter or Space**. The timeline coordinates two characters, camera motion, dialogue, event responses, and an item award.
 4. The complete tour visits the **archive → observatory (2D) → gallery → vault (3D)** with fade, dissolve, and crack-and-fall transitions. The vault awards an item, then resumes the cutscene. Camera resets happen under cover before player controls return.
 5. Open `examples/timeline/four_rooms.tres` in the FileSystem panel to edit it. Maximize Godot for a comfortable timeline workspace.

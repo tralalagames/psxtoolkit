@@ -35,13 +35,14 @@ func visible_fields() -> Array[String]:
 	var fields: Array[String] = ["walk_speed", "run_speed", "starting_items", "starting_quantities"]
 	if genre == "tactics": return ["party","party_starting_health","party_starting_mana","starting_items","starting_quantities"]
 	if genre in ["rail_shooter_2d","rail_shooter_3d"]: return ["maximum_health","starting_health","reticle_speed","starting_items","starting_quantities"]
+	if genre == "vector_shmup": return ["maximum_health", "starting_health", "starting_items", "starting_quantities"]
 	if genre == "rhythm": return ["maximum_health","starting_health","rhythm_offset_ms","rhythm_note_speed","starting_items","starting_quantities"]
 	if genre in ["rpg_2d", "rpg_3d"]: fields.append_array(["party", "party_starting_health", "party_starting_mana"]); return fields
 	fields.append_array(["maximum_health", "starting_health"])
-	if genre not in ["survival_horror", "shmup"]: fields.append_array(["jump_height", "gravity"])
+	if genre not in ["survival_horror", "action_rpg", "shmup"]: fields.append_array(["jump_height", "gravity"])
 	if genre == "adventure": fields.append_array(["jump_enabled", "run_enabled", "tackle_enabled", "melee"])
 	if genre in ["platformer", "run_and_gun", "metroidvania", "platformer_3d"]: fields.append_array(["stomp", "melee", "shooting"])
-	if genre in ["survival_horror", "action_3d", "fps", "dungeon"]: fields.append("inventory_capacity")
+	if genre in ["survival_horror", "action_rpg", "roam_platformer", "stealth_shooter", "action_3d", "fps", "dungeon"]: fields.append("inventory_capacity")
 	if genre in ["fps", "dungeon"]: fields.append_array(["field_of_view", "mouse_sensitivity", "look_speed", "invert_look_y"])
 	if genre == "dungeon": fields.append_array(["maximum_mana", "maximum_stamina"])
 	if genre == "shmup": fields.erase("run_speed"); fields.append_array(["starting_lives", "focus_speed_multiplier"])

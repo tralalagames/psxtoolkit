@@ -18,7 +18,11 @@ const FEATURES := [
 	"Grid movement & elevation\nParty, jobs & turn order\nSkills, equipment & leveling",
 	"Targets, cover & reloads\nRail flight option\nCombos, civilians & bosses",
 	"Spline camera & target waves\nLight-gun or flight controls\nBosses, combos & scores",
-	"Visual beat-chart editor\nTap & hold notes\nTiming, calibration & results"
+	"Visual beat-chart editor\nTap & hold notes\nTiming, calibration & results",
+	"Fixed-camera exploration\nRun-and-fire arena combat\nCharge, pause & issue commands",
+	"Continuous 3D camera changes\nEscort waves & repair gates\nShielded flagship pursuit",
+	"Free camera & analog movement\nDouble jumps, glides & collectibles\nMoving platforms & optional capture",
+	"Shoulder aiming & pulse combat\nPatrol routes & sight cones\nCrouch, recover a reel & extract"
 ]
 var pages: TabContainer
 var cards: GridContainer
@@ -79,7 +83,7 @@ func _ignore_mouse(node: Node) -> void:
 	for child in node.get_children(): _ignore_mouse(child)
 
 func _is_3d(index: int) -> bool:
-	return PSXGameDefinition.GENRES[index] in ["platformer_3d", "rpg_3d", "survival_horror", "action_3d", "fps", "dungeon", "tactics", "rail_shooter_3d"]
+	return PSXGameDefinition.GENRES[index] in ["platformer_3d", "rpg_3d", "survival_horror", "action_3d", "fps", "dungeon", "tactics", "rail_shooter_3d", "action_rpg", "vector_shmup", "roam_platformer", "stealth_shooter"]
 
 func _responsive_cards() -> void:
 	if cards == null: return

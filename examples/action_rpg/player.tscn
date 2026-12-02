@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_rpg/player.gd" id="1_so2wc"]
+[ext_resource type="Resource" path="res://examples/action_rpg/ward_profile.tres" id="2_3lgjt"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_j0ai1"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/survival_horror/inventory.gd" id="4_76vqb"]
+[ext_resource type="Resource" path="res://examples/action_rpg/inventory_layout.tres" id="5_b3qgk"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_avw61"]
+[ext_resource type="Resource" path="res://examples/action_rpg/sidearm.tres" id="7_2nvn0"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="8_2xmyr"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="9_tww6n"]
+[ext_resource type="Resource" path="res://examples/action_rpg/controls.tres" id="10_w8tcg"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_rpg/combat.gd" id="11_b4t6h"]
+[ext_resource type="PackedScene" path="res://examples/action_rpg/survivor.tscn" id="12_xyn6a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dcdph"]
+size = Vector3(0.55, 1.7, 0.55)
+
+[node name="Player" type="CharacterBody3D" unique_id=1054644600 node_paths=PackedStringArray("inventory", "health", "equipment", "input_source", "combat", "visual")]
+collision_layer = 2
+collision_mask = 5
+floor_snap_length = 0.2
+safe_margin = 0.02
+script = ExtResource("1_so2wc")
+profile = ExtResource("2_3lgjt")
+inventory = NodePath("Inventory")
+health = NodePath("Health")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+combat = NodePath("Combat")
+visual = NodePath("Visual")
+metadata/psx_id = "hero"
+
+[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="." unique_id=705165489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape3D_dcdph")
+
+[node name="Health" type="Node" parent="." unique_id=1591993058]
+script = ExtResource("3_j0ai1")
+
+[node name="Inventory" type="Node" parent="." unique_id=2018694813]
+script = ExtResource("4_76vqb")
+profile = ExtResource("2_3lgjt")
+layout = ExtResource("5_b3qgk")
+starting_items = Array[ExtResource("6_avw61")]([ExtResource("7_2nvn0")])
+starting_quantities = Array[int]([1])
+starter_grant_key = &"horror:starter:action_rpg_55bd10efcb6f"
+
+[node name="Equipment" type="Node" parent="." unique_id=600493405]
+script = ExtResource("8_2xmyr")
+
+[node name="InputSource" type="Node" parent="." unique_id=260198473]
+script = ExtResource("9_tww6n")
+profile = ExtResource("10_w8tcg")
+
+[node name="Combat" type="Node" parent="." unique_id=156564539]
+script = ExtResource("11_b4t6h")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1270474519 instance=ExtResource("12_xyn6a")]

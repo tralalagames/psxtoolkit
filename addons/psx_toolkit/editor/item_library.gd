@@ -2,6 +2,7 @@
 extends RefCounted
 static func types(game: PSXGameDefinition) -> Array[String]:
 	if game.is_session(): return ["Key item","Currency"]
+	if game.genre == "roam_platformer": return ["Key item", "Currency", "Armor", "Consumable"]
 	var result: Array[String] = ["Key item", "Currency", "Weapon", "Armor", "Consumable"]
 	if game.genre in ["adventure", "platformer", "run_and_gun", "metroidvania", "platformer_3d", "dungeon"]: result.append("Ability")
 	return result
@@ -51,7 +52,7 @@ static func make(game: PSXGameDefinition, data: Dictionary) -> PSXItem:
 				var armor := PSXAdventureArmor.new(); armor.defense = int(data.get("defense", 1)); item.behavior = armor
 			elif game.genre == "dungeon":
 				var weapon := PSXDungeonWeapon.new(); weapon.damage = int(data.get("attack", 18)); weapon.fire_interval = float(data.get("rate", 0.55)); weapon.range_metres = float(data.get("range", 2.3)); weapon.stamina_cost = float(data.get("stamina_cost", 20)); weapon.magazine_size = 0; weapon.ammunition = &""; item.behavior = weapon
-			elif game.genre in ["survival_horror", "action_3d", "fps"]:
+			elif game.genre in ["survival_horror", "action_rpg", "action_3d", "fps"]:
 				var gun: PSXHorrorWeapon = PSXFPSWeapon.new() if game.genre == "fps" else PSXHorrorWeapon.new(); gun.damage = int(data.get("attack", 10)); gun.fire_interval = float(data.get("rate", 0.3)); gun.range_metres = float(data.get("range", 30)); gun.ammunition = StringName(data.get("ammo", "")); gun.automatic = data.get("automatic", false); item.behavior = gun
 				if gun is PSXFPSWeapon: gun.magazine_size = int(data.get("magazine", 12)); gun.reload_seconds = float(data.get("reload_seconds", 1.2))
 			elif game.is_side() or game.genre in ["platformer_3d", "shmup"]:
@@ -129,7 +130,7 @@ static func save_item(game: PSXGameDefinition, data: Dictionary, editing_path :=
 		item = existing; item.emit_changed()
 	error = ResourceSaver.save(item, target)
 	if error != OK: return {"ok": false, "error": error_string(error)}
-	if game.genre in ["survival_horror", "action_3d", "fps", "dungeon"]:
+	if game.genre in ["survival_horror", "action_rpg", "roam_platformer", "stealth_shooter", "action_3d", "fps", "dungeon"]:
 		var profile: PSXHorrorProfile = load(game.combat_profile_path()); profile.stack_limits[id] = maxi(1, int(data.get("stack_limit", 1))); ResourceSaver.save(profile, profile.resource_path)
 	return {"ok": true, "item": load(target), "path": target}
 static func add_starting(game: PSXGameDefinition, item: PSXItem, quantity: int) -> Dictionary:
@@ -137,7 +138,7 @@ static func add_starting(game: PSXGameDefinition, item: PSXItem, quantity: int) 
 	if quantity < 1: return {"ok": false, "error": "Quantity must be positive."}
 	var settings := game.player_settings
 	var index := settings.starting_items.find(item)
-	if game.genre in ["survival_horror", "action_3d", "fps", "dungeon"]:
+	if game.genre in ["survival_horror", "action_rpg", "roam_platformer", "stealth_shooter", "action_3d", "fps", "dungeon"]:
 		var profile: PSXHorrorProfile = load(game.combat_profile_path())
 		if quantity > profile.limit(item.id) or (index < 0 and settings.starting_items.size() >= settings.inventory_capacity): return {"ok": false, "error": "Starting inventory exceeds this game's slot or stack limits."}
 	if index < 0: settings.starting_items.append(item); settings.starting_quantities.append(quantity)

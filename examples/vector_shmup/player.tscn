@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/session/player.gd" id="1_flbn5"]
+[ext_resource type="Resource" path="res://examples/vector_shmup/vector_shmup_profile.tres" id="2_5kste"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/health.gd" id="3_r8cgo"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/inventory.gd" id="4_pyy4g"]
+[ext_resource type="Resource" path="res://examples/vector_shmup/inventory_layout.tres" id="5_qelnm"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="6_uiur7"]
+[ext_resource type="Resource" path="res://examples/vector_shmup/stage_pass.tres" id="7_n6ajo"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/equipment.gd" id="8_htk0o"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/side_scroller/input.gd" id="9_5v8h6"]
+[ext_resource type="Resource" path="res://examples/vector_shmup/controls.tres" id="10_x53jt"]
+
+[node name="Player" type="Node3D" unique_id=847108919 node_paths=PackedStringArray("health", "inventory", "equipment", "input_source")]
+script = ExtResource("1_flbn5")
+profile = ExtResource("2_5kste")
+health = NodePath("Health")
+inventory = NodePath("Inventory")
+equipment = NodePath("Equipment")
+input_source = NodePath("InputSource")
+metadata/psx_id = "hero"
+
+[node name="Health" type="Node" parent="." unique_id=2141604236]
+script = ExtResource("3_r8cgo")
+
+[node name="Inventory" type="Node" parent="." unique_id=1477418109]
+script = ExtResource("4_pyy4g")
+show_inventory = false
+layout = ExtResource("5_qelnm")
+starting_items = Array[ExtResource("6_uiur7")]([ExtResource("7_n6ajo")])
+starting_quantities = Array[int]([1])
+starter_grant_key = &"session:vector_shmup_1c92dde3a1ac"
+
+[node name="Equipment" type="Node" parent="." unique_id=462458913]
+script = ExtResource("8_htk0o")
+
+[node name="InputSource" type="Node" parent="." unique_id=1618880732]
+script = ExtResource("9_5v8h6")
+profile = ExtResource("10_x53jt")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PSXSaveProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/save_profile.gd" id="1_okowu"]
+
+[resource]
+script = ExtResource("1_okowu")
+game_id = "roam_a638d5d576b1"
+currency_id = &"sun_seed"
+currency_title = "Sun seeds"
+menu_title = "TRAIL LANTERN"

@@ -18,13 +18,13 @@ func _run() -> void:
 		if game.is_side() or genre == "platformer_3d":
 			var world: PSXStageWorld = load(game.content_folder + "/world.tres")
 			_check(world.nodes.size() == (1 if world.exploration else 2) and world.validate().is_empty(), genre + " cleared game excludes demo stages from its world")
-		if game.is_rpg() or game.is_session() or genre in ["survival_horror", "action_3d", "fps", "shmup", "brawler", "dungeon"]:
+		if game.is_rpg() or game.is_session() or genre in ["survival_horror", "action_rpg", "roam_platformer", "stealth_shooter", "action_3d", "fps", "shmup", "brawler", "dungeon"]:
 			var profile: Resource = load(game.content_folder + "/rpg_profile.tres" if game.is_rpg() and genre != "tactics" else game.combat_profile_path())
 			_check(profile.entry_scene == game.entry_scene, genre + " restart profile uses the new game's entry room")
 		_check(game.player_settings.validate().is_empty(), genre + " defaults have valid starting items and movement")
 		game.player_settings.maximum_health = 30; game.player_settings.starting_health = 13
 		if game.is_rpg(): game.player_settings.party_starting_health.assign([5])
-		if genre not in ["survival_horror", "shmup"] and not game.is_rpg() and not game.is_session(): game.player_settings.jump_height = 2 if game.is_3d() else 45
+		if genre not in ["survival_horror", "action_rpg", "shmup"] and not game.is_rpg() and not game.is_session(): game.player_settings.jump_height = 2 if game.is_3d() else 45
 		ResourceSaver.save(game.player_settings, game.player_settings.resource_path)
 		change_scene_to_file(game.entry_scene); await scene_changed
 		for frame in 12: await physics_frame
@@ -38,7 +38,7 @@ func _run() -> void:
 		var names: Array[String] = []
 		for property in manager.get_property_list():
 			if property.usage & PROPERTY_USAGE_EDITOR: names.append(property.name)
-		_check(("jump_height" in names) == (genre not in ["survival_horror", "shmup"] and not game.is_rpg() and not game.is_session()), genre + " Inspector exposes only relevant jump settings")
+		_check(("jump_height" in names) == (genre not in ["survival_horror", "action_rpg", "shmup"] and not game.is_rpg() and not game.is_session()), genre + " Inspector exposes only relevant jump settings")
 		_check("starting_items" in names and "starting_quantities" in names, genre + " Inspector exposes starting inventory")
 		if genre == "survival_horror": _check(hero.combat_view == 1, "Wizard shoulder-camera choice drives horror combat")
 		if genre == "fps":

@@ -1,0 +1,153 @@
+[gd_resource type="Resource" script_class="PSXSideControls" format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_gs8tq"]
+[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_4b315"]
+
+[sub_resource type="Resource" id="Resource_sjkaa"]
+script = ExtResource("1_gs8tq")
+action = &"sh_left"
+title = "Left"
+key = 65
+alternate_key = 4194319
+button = 13
+axis = 0
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_0ssr8"]
+script = ExtResource("1_gs8tq")
+action = &"sh_right"
+title = "Right"
+key = 68
+alternate_key = 4194321
+button = 14
+axis = 0
+
+[sub_resource type="Resource" id="Resource_1cteq"]
+script = ExtResource("1_gs8tq")
+action = &"sh_up"
+title = "Up"
+key = 87
+alternate_key = 4194320
+button = 11
+axis = 1
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_g4t5e"]
+script = ExtResource("1_gs8tq")
+action = &"sh_down"
+title = "Down"
+key = 83
+alternate_key = 4194322
+button = 12
+axis = 1
+
+[sub_resource type="Resource" id="Resource_vssyn"]
+script = ExtResource("1_gs8tq")
+action = &"sh_aim"
+title = "Aim"
+key = 81
+button = -1
+mouse_button = 2
+axis = 4
+
+[sub_resource type="Resource" id="Resource_x3xar"]
+script = ExtResource("1_gs8tq")
+action = &"sh_fire"
+title = "Fire"
+button = -1
+mouse_button = 1
+axis = 5
+
+[sub_resource type="Resource" id="Resource_8aucq"]
+script = ExtResource("1_gs8tq")
+action = &"sh_look_left"
+title = "Look Left"
+key = 0
+button = -1
+axis = 2
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_ml74g"]
+script = ExtResource("1_gs8tq")
+action = &"sh_look_right"
+title = "Look Right"
+key = 0
+button = -1
+axis = 2
+
+[sub_resource type="Resource" id="Resource_qk2fg"]
+script = ExtResource("1_gs8tq")
+action = &"sh_look_up"
+title = "Look Up"
+key = 0
+button = -1
+axis = 3
+axis_direction = -1.0
+
+[sub_resource type="Resource" id="Resource_2txa1"]
+script = ExtResource("1_gs8tq")
+action = &"sh_look_down"
+title = "Look Down"
+key = 0
+button = -1
+axis = 3
+
+[sub_resource type="Resource" id="Resource_33x15"]
+script = ExtResource("1_gs8tq")
+action = &"sh_run"
+title = "Run"
+key = 4194325
+button = 7
+
+[sub_resource type="Resource" id="Resource_peflv"]
+script = ExtResource("1_gs8tq")
+action = &"sh_interact"
+title = "Interact"
+key = 69
+alternate_key = 4194309
+
+[sub_resource type="Resource" id="Resource_21h8a"]
+script = ExtResource("1_gs8tq")
+action = &"sh_item"
+title = "Item"
+key = 76
+button = 9
+
+[sub_resource type="Resource" id="Resource_brt6i"]
+script = ExtResource("1_gs8tq")
+action = &"sh_inventory"
+title = "Inventory"
+key = 4194306
+button = 4
+
+[sub_resource type="Resource" id="Resource_sq7b7"]
+script = ExtResource("1_gs8tq")
+action = &"sh_view"
+title = "Recenter camera"
+key = 86
+button = 3
+
+[sub_resource type="Resource" id="Resource_xpg3p"]
+script = ExtResource("1_gs8tq")
+action = &"sh_jump"
+title = "Vault / jump"
+key = 32
+button = 0
+
+[sub_resource type="Resource" id="Resource_lam7h"]
+script = ExtResource("1_gs8tq")
+action = &"ns_crouch"
+title = "Toggle crouch"
+key = 67
+button = 1
+
+[sub_resource type="Resource" id="Resource_0ifik"]
+script = ExtResource("1_gs8tq")
+action = &"sh_pause"
+title = "Pause"
+key = 4194305
+button = 6
+
+[resource]
+script = ExtResource("2_4b315")
+bindings = Array[ExtResource("1_gs8tq")]([SubResource("Resource_sjkaa"), SubResource("Resource_0ssr8"), SubResource("Resource_1cteq"), SubResource("Resource_g4t5e"), SubResource("Resource_vssyn"), SubResource("Resource_x3xar"), SubResource("Resource_8aucq"), SubResource("Resource_ml74g"), SubResource("Resource_qk2fg"), SubResource("Resource_2txa1"), SubResource("Resource_33x15"), SubResource("Resource_peflv"), SubResource("Resource_21h8a"), SubResource("Resource_brt6i"), SubResource("Resource_sq7b7"), SubResource("Resource_xpg3p"), SubResource("Resource_lam7h"), SubResource("Resource_0ifik")])

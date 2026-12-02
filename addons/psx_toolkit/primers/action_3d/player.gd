@@ -21,7 +21,7 @@ func _physics_process(delta: float) -> void:
 	var forward := Vector3(sin(cameras.yaw), 0, cos(cameras.yaw))
 	var right := Vector3(-cos(cameras.yaw), 0, sin(cameras.yaw))
 	var direction := (right * input.x - forward * input.y).limit_length()
-	var speed := profile.walk_speed * (profile.run_multiplier if Input.is_action_pressed("sh_run") else 1.0) * (config.focused_speed_multiplier if aiming else 1.0)
+	var speed := movement_speed() * (config.focused_speed_multiplier if aiming else 1.0)
 	velocity.x = direction.x * speed; velocity.z = direction.z * speed
 	if is_on_floor() and Input.is_action_just_pressed("sh_jump"): velocity.y = config.jump_speed
 	else: velocity.y = maxf(-30, velocity.y - config.gravity * delta)
@@ -34,6 +34,8 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("sh_fire") or (gun != null and gun.automatic and Input.is_action_pressed("sh_fire")): combat.fire()
 	if Input.is_action_just_pressed("sh_item"): equipment.use()
 	if global_position.y < -15: receive_hit(health.maximum)
+func movement_speed() -> float:
+	return profile.walk_speed * (profile.run_multiplier if Input.is_action_pressed("sh_run") else 1.0)
 func set_aiming(value: bool) -> void: aiming = value
 func switch_view() -> void:
 	cameras.yaw = atan2(facing.x, facing.z); cameras.pitch = -0.14

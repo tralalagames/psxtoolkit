@@ -54,13 +54,13 @@ static func _model(enemy: bool) -> Node3D:
 		ART.box(model, "Arm", Vector3(-0.32, 1.05, 0.35), Vector3(0.18, 0.18, 0.7), Color("527b7e"))
 		ART.box(model, "Pistol", Vector3(-0.32, 1.18, 0.7), Vector3(0.15, 0.18, 0.45), Color("30383b"))
 	return model
-static func _player(profile: PSXHorrorProfile, folder: String) -> PSXHorrorPlayer:
-	var player := PSXHorrorPlayer.new(); player.name = "Player"; player.profile = profile; player.set_meta("psx_id", "hero")
+static func _player(profile: PSXHorrorProfile, folder: String, player := PSXHorrorPlayer.new(), combat := PSXHorrorCombat.new()) -> PSXHorrorPlayer:
+	player.name = "Player"; player.profile = profile; player.set_meta("psx_id", "hero")
 	player.collision_layer = 2; player.collision_mask = 1 | 4; player.floor_snap_length = 0.2; player.safe_margin = 0.02
 	BOX._shape(player, Vector3(0.55, 1.7, 0.55), Vector3.UP * 0.85)
 	player.health = PSXAdventureHealth.new(); player.inventory = PSXHorrorInventory.new(); player.inventory.profile = profile
 	player.inventory.layout = profile.inventory_layout; player.inventory.starting_items = profile.starting_items; player.inventory.starting_quantities = profile.starting_quantities; player.inventory.starter_grant_key = StringName("horror:starter:" + profile.save_profile.game_id)
-	player.equipment = PSXAdventureEquipment.new(); player.input_source = PSXSideInput.new(); player.input_source.profile = profile.controls; player.combat = PSXHorrorCombat.new()
+	player.equipment = PSXAdventureEquipment.new(); player.input_source = PSXSideInput.new(); player.input_source.profile = profile.controls; player.combat = combat
 	for row in [["Health", player.health], ["Inventory", player.inventory], ["Equipment", player.equipment], ["InputSource", player.input_source], ["Combat", player.combat]]: row[1].name = row[0]; player.add_child(row[1])
 	player.visual = load(folder + "/survivor.tscn").instantiate(); player.visual.name = "Visual"; player.add_child(player.visual)
 	return player

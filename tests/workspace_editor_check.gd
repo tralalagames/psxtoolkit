@@ -20,6 +20,9 @@ func _run() -> void:
 	plugin._show_setup(); await capture("wizard")
 	var wizard: Node = plugin._wizard
 	await _check_wizard_sizes(wizard)
+	var roam_index := PSXGameDefinition.GENRES.find("roam_platformer")
+	wizard.genre.select(roam_index); wizard._defaults(roam_index)
+	_check(wizard._is_3d(roam_index) and wizard.capture.visible and wizard.capture.button_pressed, "Free-roaming platformer has a 3D card and optional capture control")
 	wizard.genre.select(3); wizard._defaults(3)
 	_check(wizard.combat_row.visible and not wizard.formation.visible, "Metroidvania wizard shows relevant attacks and camera options")
 	wizard.title_input.text = "Editor Castle"; wizard.folder_input.text = "res://games/editor_castle_" + str(Time.get_ticks_usec())
@@ -142,7 +145,7 @@ func _check_wizard_sizes(wizard: Window) -> void:
 
 func _check_visual_workspace(workspace: Node, game: PSXGameDefinition) -> void:
 	_check(not workspace.tabs.tabs_visible and workspace.nav_buttons.size() == 11, "Grouped navigation replaces the tab row without removing editor pages")
-	_check(plugin._wizard.card_buttons.size() == 17 and plugin._wizard.card_buttons[13].get_child_count() > 0, "Every genre has a visual setup card")
+	_check(plugin._wizard.card_buttons.size() == PSXGameDefinition.GENRES.size() and plugin._wizard.card_buttons[13].get_child_count() > 0, "Every genre has a visual setup card")
 	var player: Node = workspace.player_page
 	var original: int = game.player_settings.maximum_health
 	player.change({"maximum_health": original + 2})
