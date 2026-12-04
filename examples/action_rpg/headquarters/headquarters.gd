@@ -57,7 +57,7 @@ func _ready() -> void:
 		Room.SERVICE:
 			$WheelUse.completed.connect(func(_actor): turn_wheel())
 			door($LobbyReturn, BASE + "street_lobby.tscn")
-			door($StreetExit, "res://examples/action_rpg/relay.tscn", RELEASED, "Get the shutter open for the people in the lobby first.")
+			door($StreetExit, BASE + "forecourt.tscn", RELEASED, "Get the shutter open for the people in the lobby first.")
 			if director.get_flag(RELEASED): $WheelUse.caption = "Inspect released winch"
 
 func door(marker: PSXHorrorInteraction, path: String, flag: StringName = &"", locked_message := "") -> void:
@@ -168,7 +168,7 @@ func objective_text() -> String:
 	match chapter_room:
 		Room.VESTIBULE: return "Reach the public exit   ·   WASD / stick to move"
 		Room.LOBBY: return "Find the east service door" if director.get_flag(LOCKDOWN) else "Meet your partner by the street doors"
-		_: return "Take the street stairs to Glass Ward" if director.get_flag(RELEASED) else "Find the manual shutter control"
+		_: return "Take the stairs to the forecourt" if director.get_flag(RELEASED) else "Find the manual shutter control"
 
 func _exit_tree() -> void:
 	if is_instance_valid(rain):

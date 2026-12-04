@@ -1,5 +1,8 @@
 extends PSXActionRPGPlayer
 
+func open_commands() -> void:
+	pass # The sidearm is unavailable inside headquarters.
+
 # Keiko has turned in her badge and sidearm for the headquarters opening.
 func _physics_process(delta: float) -> void:
 	if get_node("/root/PSX").player_locked:

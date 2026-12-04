@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="PSXItem" format=3]
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://bp2vgegx2gmhc"]
 
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/horror_weapon.gd" id="1_oelf0"]
-[ext_resource type="Texture2D" path="res://addons/psx_toolkit/editor/art/icons/target.svg" id="2_3rqrx"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_rke6v"]
+[ext_resource type="Script" uid="uid://c1m87tydgfvdh" path="res://addons/psx_toolkit/resources/horror_weapon.gd" id="1_oelf0"]
+[ext_resource type="Texture2D" uid="uid://fa4epqjncpha" path="res://examples/action_rpg/masamune-icon.png" id="2_3rqrx"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_rke6v"]
 
 [sub_resource type="Resource" id="Resource_7urh2"]
 script = ExtResource("1_oelf0")
@@ -15,8 +15,8 @@ damage = 9
 [resource]
 script = ExtResource("3_rke6v")
 id = &"arc_sidearm"
-display_name = "Arc sidearm"
-description = "A self-charging field pistol. Hits build command energy."
+display_name = "Masamune"
+description = "Keiko’s eight-round SIU service pistol. Hits build command energy. Spend a full charge to reload."
 icon = ExtResource("2_3rqrx")
 category = 3
 equipment_kind = 1

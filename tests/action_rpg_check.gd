@@ -122,10 +122,23 @@ func _run() -> void:
 	# Strafe a circuit through both waves using only the starter pistol.
 	Input.action_press("sh_fire")
 	Input.action_press("sh_run")
-	for lap in 6:
+	for lap in 12:
 		for direction in ["sh_right", "sh_up", "sh_left", "sh_down"]:
 			Input.action_press(direction)
-			await frames(68)
+			# Turn at the edge of the circuit even when a reload slows the stride.
+			for step in 240:
+				await frames(1)
+				if current_scene.secured or hero.dead: break
+				if hero.combat.rounds == 0 and hero.combat.reload_left <= 0 and hero.charge >= 100:
+					Input.action_release("sh_fire")
+					press(&"ar_command")
+					press(&"sh_interact")
+					await frames(2)
+					Input.action_press("sh_fire")
+				if direction == "sh_right" and hero.position.x >= 6: break
+				if direction == "sh_up" and hero.position.z <= -3.5: break
+				if direction == "sh_left" and hero.position.x <= -6: break
+				if direction == "sh_down" and hero.position.z >= 3.5: break
 			Input.action_release(direction)
 			if current_scene.secured or hero.dead: break
 		if current_scene.secured or hero.dead: break

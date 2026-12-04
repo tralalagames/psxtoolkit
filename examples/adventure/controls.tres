@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="PSXAdventureControls" format=3]
+[gd_resource type="Resource" script_class="PSXAdventureControls" format=3 uid="uid://db0n7b8enc52"]
 
-[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_r8jgy"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/controls.gd" id="2_073yh"]
+[ext_resource type="Script" uid="uid://di18odhitrf2u" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_r8jgy"]
+[ext_resource type="Script" uid="uid://ptfnopimy732" path="res://addons/psx_toolkit/primers/action_adventure/controls.gd" id="2_073yh"]
 
 [sub_resource type="Resource" id="Resource_lyeru"]
 resource_name = "Walk left"

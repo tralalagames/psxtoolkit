@@ -70,3 +70,19 @@ A facade-on rainy Tokyo side street across from the municipal lobby at overcast 
 ### Visitors
 
 Front and back orthographic views of a municipal office worker in a slate jacket and an older visitor in a plum cardigan and dark skirt. Paint ordinary street clothes, shoes and faces at consistent scale on white for the low-poly models.
+
+## Headquarters character turnarounds
+
+Create a wide, landscape production character turnaround for a low-poly PS1 Japanese near-future game, Final Broadcast. Precisely match the provided character art, face, proportions, outfit, colors, texture treatment and faceted silhouette. Show exactly FOUR equally sized, evenly spaced full-body orthographic projections of ONE identical healthy human, in four columns ordered front, side profile with nose pointing image LEFT, rear, opposite side profile with nose pointing image RIGHT. Each figure centered in its own quarter, aligned at the soles and crown with white margins. Both side views must be exact 90-degree profiles. Character standing naturally in the same relaxed neutral symmetrical pose in all four projections, feet slightly apart, empty hands slightly clear of hips. Plain pure white background with no shadow, no text, no dividers, no props or frame, no fifth figure. Crisp edges, diffuse neutral lighting, identical costume and material details across rotations.
+
+### Keiko’s former partner
+
+Reference `partner-front.png`. Depict the single former partner from the reference. Match his tousled dark hair, angular stubbled face, scar, long open charcoal detective coat, light shirt, burgundy tie, ID badge, charcoal trousers and dark shoes. Preserve the visible layering, lengths, posture and proportions.
+
+### Commuter
+
+Reference `lobby-visitors.png`. Select ONLY the dark-haired male commuter at the left of the reference. Match his side-parted hair, dark slate-blue zip jacket, ivory shirt collar, dark slacks and brown shoes. Match the supplied front and back, including jacket seams and length.
+
+### Night clerk
+
+Reference `lobby-visitors.png`. Select ONLY the older female night clerk at the right of the reference. Match her short gray waved bob, muted plum button cardigan, cream collar, dark below-knee skirt, bare lower legs and dark brown slip-ons. Match the supplied front and back, including hem lengths and profile.

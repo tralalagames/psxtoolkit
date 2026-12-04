@@ -68,7 +68,7 @@ func run() -> void:
 	check(current_scene.curtain.position.y > 2.5 and not current_scene.get_node("Passenger").visible, "Civilians leave through the open street doors")
 	await travel("ServiceDoor")
 	await travel("StreetExit")
-	check(current_scene.scene_file_path.ends_with("/relay.tscn"), "Street route continues into Glass Ward")
+	check(current_scene.scene_file_path.ends_with("/forecourt.tscn"), "Street stairs open onto the station crossing")
 	director.set_flag(&"final_broadcast:hq_order",false)
 	change_scene_to_file(BASE + "street_lobby.tscn")
 	await scene_changed
@@ -76,5 +76,7 @@ func run() -> void:
 	await frames(30)
 	press(&"ui_accept")
 	check(director.get_flag(current_scene.LOCKDOWN) and not director.player_locked, "Skipping the cinematic restores the same lockdown state")
+	unload_current_scene()
+	await create_timer(.25).timeout
 	print("Headquarters failures: ", failures)
 	quit(1 if failures else 0)

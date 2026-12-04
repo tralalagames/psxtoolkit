@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_rpg/hit_spark.gd" id="script"]
+
+[sub_resource type="StandardMaterial3D" id="light"]
+shading_mode = 0
+transparency = 1
+no_depth_test = true
+render_priority = 2
+albedo_color = Color(1, 0.86, 0.54, 1)
+
+[sub_resource type="CylinderMesh" id="fleck"]
+material = SubResource("light")
+top_radius = 0
+bottom_radius = 0.032
+height = 0.16
+radial_segments = 4
+rings = 0
+
+[node name="HitSpark" type="Node3D"]
+script = ExtResource("script")
+
+[node name="ChipA" type="MeshInstance3D" parent="."]
+mesh = SubResource("fleck")
+cast_shadow = 0
+rotation = Vector3(0.57, 0, 0.84)
+
+[node name="ChipB" type="MeshInstance3D" parent="."]
+mesh = SubResource("fleck")
+cast_shadow = 0
+rotation = Vector3(0.52, 0, -1.43)
+
+[node name="ChipC" type="MeshInstance3D" parent="."]
+mesh = SubResource("fleck")
+cast_shadow = 0
+rotation = Vector3(0.86, 0, 2.94)

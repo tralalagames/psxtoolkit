@@ -12,7 +12,7 @@ Updated December 2, 2026. Start here when continuing on the laptop.
 
 **Copper Meridian** is playable from [the sortie](examples/vector_shmup/sortie.tscn). Its chase reticle acquires nearby targets, leads moving enemies, and signals when the flagship is shielded.
 
-**Final Broadcast** opens at the [public lift](examples/action_rpg/headquarters/vestibule.tscn) from F5. Explore the three [headquarters rooms](design/glass-ward/headquarters/README.md), meet Keiko’s former partner, and use the shutter winch. The stairs continue to the [Glass Ward combat example](examples/action_rpg/relay.tscn), which the Cinematic Action RPG wizard can still generate independently.
+**Final Broadcast** opens at the [public lift](examples/action_rpg/headquarters/vestibule.tscn) from F5. Explore the three [headquarters rooms](design/glass-ward/headquarters/README.md), meet Keiko’s former partner, and use the shutter winch. The stairs open onto a [two-hostile forecourt fight](examples/action_rpg/headquarters/forecourt.tscn). The marked relay passage continues to the [Glass Ward combat example](examples/action_rpg/relay.tscn), which the Cinematic Action RPG wizard can still generate independently.
 
 Keiko uses the supplied [Tripo mesh, rig and animation source](<design/glass-ward/keiko-tripo/Keiko Tripo.blend>) in both chapters. Preview the [current walk](design/glass-ward/keiko-tripo/walk.gif), [run](design/glass-ward/keiko-tripo/run.gif) and [lobby close-up](design/glass-ward/headquarters/keiko-lobby.png). The previous [Rigify character](<design/glass-ward/Keiko Matsura.blend>) remains available as an earlier study. See the [game brief](design/glass-ward/game-brief.md) for the setting.
 

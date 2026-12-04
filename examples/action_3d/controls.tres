@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="PSXSideControls" format=3]
+[gd_resource type="Resource" script_class="PSXSideControls" format=3 uid="uid://dlfb4py0dhcf"]
 
-[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_bx8w3"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_ejns5"]
+[ext_resource type="Script" uid="uid://di18odhitrf2u" path="res://addons/psx_toolkit/primers/action_adventure/binding.gd" id="1_bx8w3"]
+[ext_resource type="Script" uid="uid://gicncstuei42" path="res://addons/psx_toolkit/resources/side_controls.gd" id="2_ejns5"]
 
 [sub_resource type="Resource" id="Resource_126rk"]
 script = ExtResource("1_bx8w3")

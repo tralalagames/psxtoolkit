@@ -4,9 +4,9 @@ Keiko is three rooms from the street when her old unit locks down. The false ord
 
 ## Playtest
 
-Choose **Final Broadcast** on the F5 demo disc, or run the [public lift](../../../examples/action_rpg/headquarters/vestibule.tscn) with F6. E or A interacts and Enter or A skips the lobby sequence. After releasing the winch, return to the lobby to see the evacuation, or take the stairs to Glass Ward. The cinematic uses subtitles, rain, a relay click and shutter audio.
+Choose **Final Broadcast** on the F5 demo disc, or run the [public lift](../../../examples/action_rpg/headquarters/vestibule.tscn) with F6. E or A interacts and Enter or A skips the lobby sequence. After releasing the winch, return to the lobby to see the evacuation, or take the stairs to the [station forecourt](../../../examples/action_rpg/headquarters/forecourt.tscn). Run the forecourt with F6 for a fresh combat playtest. Two turned are lying by the crossing. Move with WASD, hold Shift to run and J to fire. Q opens field commands at full charge. Choose Reload with the arrow keys and confirm with E. It refills the eight-round magazine. The marked relay passage opens when both enemies fall. The cinematic uses subtitles, rain, a relay click and shutter audio.
 
-[In-game views](playtest.png) · [Editable Blender set](<SIU Headquarters.blend>) · [Keiko’s lobby close-up](keiko-lobby.png)
+[Forecourt combat](forecourt-playtest.png) · [Headquarters views](playtest.png) · [Editable Blender set](<SIU Headquarters.blend>) · [Keiko’s lobby close-up](keiko-lobby.png)
 
 ## The route
 
@@ -45,3 +45,13 @@ Each sheet shows front and left on the top row, back and right below. Each uploa
 | [Street shutter](turnarounds/street-shutter.png) | 4.2 × 3.0 × 0.45 | Keep the tracks and headbox fixed. Animate the curtain behind the headbox and keep the bottom safety edge with it. | [Shutter views](tripo/street-shutter/) |
 | [Manual shutter winch](turnarounds/shutter-winch.png) | 0.78 × 1.35 × 0.55 | Separate the red wheel at its axle for the hand interaction. Align its rotation with the lobby shutter’s vertical travel. | [Winch views](tripo/shutter-winch/) |
 | [Service wall cassette](turnarounds/wall-cassette.png) | 1.0 × 1.0 × 0.14 | Snap the rear face to the wall. Repeat at service points to carry the ivory stripe around the building. | [Cassette views](tripo/wall-cassette/) |
+
+## Headquarters character turnarounds
+
+Each sheet reads from left to right as front, left-facing profile, back and right-facing profile. Each folder contains the four views as individual 1024 × 1024 PNGs.
+
+| Character | Turnaround | Individual PNGs |
+|---|---|---|
+| Keiko’s former partner | [Full sheet](turnarounds/former-partner.png) | [Four views](tripo/former-partner/) |
+| Commuter | [Full sheet](turnarounds/commuter.png) | [Four views](tripo/commuter/) |
+| Night clerk | [Full sheet](turnarounds/night-clerk.png) | [Four views](tripo/night-clerk/) |

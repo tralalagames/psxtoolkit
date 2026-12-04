@@ -1,0 +1,616 @@
+[gd_scene format=3 uid="uid://dt702b4nfuym3"]
+
+[ext_resource type="Script" uid="uid://bqx03a4uetsgr" path="res://examples/action_rpg/headquarters/forecourt_camera.gd" id="camera"]
+[ext_resource type="Script" uid="uid://dt7gh0mo45fdm" path="res://addons/psx_toolkit/primers/survival_horror/interaction.gd" id="door"]
+[ext_resource type="Texture2D" uid="uid://da0fiyyktjflp" path="res://examples/action_rpg/headquarters/models/service-shell_enamel.png" id="enamel"]
+[ext_resource type="PackedScene" path="res://examples/action_rpg/headquarters/turned.tscn" id="enemy"]
+[ext_resource type="Texture2D" uid="uid://yaae6thn0iu" path="res://examples/action_rpg/headquarters/models/lobby-shell_glass.png" id="glass"]
+[ext_resource type="PackedScene" path="res://examples/action_rpg/player.tscn" id="hero"]
+[ext_resource type="Resource" path="res://examples/action_rpg/ward_profile.tres" id="profile"]
+[ext_resource type="AudioStream" uid="uid://b8klvjdgbu8et" path="res://examples/action_rpg/headquarters/audio/rain.wav" id="rain"]
+[ext_resource type="Script" uid="uid://bu6c5k0mp533c" path="res://examples/action_rpg/headquarters/forecourt.gd" id="room"]
+[ext_resource type="Texture2D" uid="uid://dj7me67md0x15" path="res://examples/action_rpg/headquarters/models/lobby-shell_street.png" id="shops"]
+[ext_resource type="PackedScene" uid="uid://bbx700f0co28q" path="res://examples/action_rpg/headquarters/models/street-shutter.glb" id="shutter"]
+[ext_resource type="PackedScene" uid="uid://jw1ruk2fv8nh" path="res://examples/action_rpg/headquarters/models/pa-speaker.glb" id="speaker"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.23, 0.32, 0.39, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.77, 0.85, 0.95, 1)
+ambient_light_energy = 0.83
+
+[sub_resource type="Gradient" id="RoadColour"]
+colors = PackedColorArray(0.23, 0.26, 0.29, 1, 0.39, 0.42, 0.44, 1)
+
+[sub_resource type="FastNoiseLite" id="RoadNoise"]
+frequency = 0.45
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="Asphalt"]
+width = 256
+height = 256
+noise = SubResource("RoadNoise")
+color_ramp = SubResource("RoadColour")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="Pavement"]
+albedo_color = Color(0.72, 0.79, 0.84, 1)
+albedo_texture = SubResource("Asphalt")
+roughness = 0.34
+uv1_scale = Vector3(9, 5, 1)
+
+[sub_resource type="BoxMesh" id="WetRoadMesh"]
+material = SubResource("Pavement")
+size = Vector3(28, 0.32, 21)
+
+[sub_resource type="BoxShape3D" id="WetRoadCollision"]
+size = Vector3(28, 0.32, 21)
+
+[sub_resource type="StandardMaterial3D" id="Station"]
+albedo_color = Color(0.42, 0.55, 0.57, 1)
+albedo_texture = ExtResource("enamel")
+uv1_scale = Vector3(5, 2, 1)
+
+[sub_resource type="BoxMesh" id="HeadquartersMesh"]
+material = SubResource("Station")
+size = Vector3(10.8, 5.3, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Curb"]
+albedo_color = Color(0.29, 0.33, 0.33, 1)
+
+[sub_resource type="BoxMesh" id="FrontWalkMesh"]
+material = SubResource("Curb")
+size = Vector3(24, 0.075, 1.23)
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.11, 0.17, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="CanopyMesh"]
+material = SubResource("Steel")
+size = Vector3(6, 0.18, 1.18)
+
+[sub_resource type="StandardMaterial3D" id="Glow"]
+albedo_color = Color(0.85, 0.69, 0.42, 1)
+emission_enabled = true
+emission = Color(1, 0.67, 0.28, 1)
+
+[sub_resource type="BoxMesh" id="StripLightMesh"]
+material = SubResource("Glow")
+size = Vector3(5.7, 0.045, 0.05)
+
+[sub_resource type="BoxMesh" id="SignboardMesh"]
+material = SubResource("Steel")
+size = Vector3(5, 0.61, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Window"]
+albedo_color = Color(0.76, 0.87, 0.89, 1)
+albedo_texture = ExtResource("glass")
+
+[sub_resource type="BoxMesh" id="Clerestory0Mesh"]
+material = SubResource("Window")
+size = Vector3(1.22, 0.8, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="Shopfront"]
+albedo_color = Color(0.86, 0.88, 0.92, 1)
+albedo_texture = ExtResource("shops")
+
+[sub_resource type="BoxMesh" id="ShopsMesh"]
+material = SubResource("Shopfront")
+size = Vector3(10.4, 5.95, 0.4)
+
+[sub_resource type="BoxMesh" id="AlleySignMesh"]
+material = SubResource("Steel")
+size = Vector3(2.55, 0.42, 0.12)
+
+[sub_resource type="BoxMesh" id="AlleyPostMesh"]
+material = SubResource("Steel")
+size = Vector3(0.09, 2.15, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Paint"]
+albedo_color = Color(0.43, 0.45, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="Crosswalk0Mesh"]
+material = SubResource("Paint")
+size = Vector3(0.32, 0.012, 2.65)
+
+[sub_resource type="StandardMaterial3D" id="Ochre"]
+albedo_color = Color(0.69, 0.44, 0.17, 1)
+
+[sub_resource type="BoxMesh" id="LaneMark0Mesh"]
+material = SubResource("Ochre")
+size = Vector3(1.13, 0.015, 0.065)
+
+[sub_resource type="BoxMesh" id="Bollard0Mesh"]
+material = SubResource("Steel")
+size = Vector3(0.14, 0.64, 0.14)
+
+[sub_resource type="BoxMesh" id="Reflector0Mesh"]
+material = SubResource("Glow")
+size = Vector3(0.145, 0.06, 0.145)
+
+[sub_resource type="BoxShape3D" id="North"]
+size = Vector3(13, 2, 0.22)
+
+[sub_resource type="BoxShape3D" id="South"]
+size = Vector3(13, 2, 0.2)
+
+[sub_resource type="BoxShape3D" id="West"]
+size = Vector3(0.2, 2, 8)
+
+[sub_resource type="BoxShape3D" id="East"]
+size = Vector3(0.2, 2, 8)
+
+[sub_resource type="BoxMesh" id="DrainTray"]
+material = SubResource("Steel")
+size = Vector3(1.18, 0.025, 0.36)
+
+[sub_resource type="BoxMesh" id="DrainBar"]
+material = SubResource("Curb")
+size = Vector3(0.033, 0.012, 0.32)
+
+[sub_resource type="BoxMesh" id="Joint"]
+material = SubResource("Steel")
+size = Vector3(0.037, 4.5, 0.04)
+
+[sub_resource type="BoxMesh" id="Tread"]
+material = SubResource("Curb")
+size = Vector3(1.65, 0.13, 0.3)
+
+[sub_resource type="BoxMesh" id="GutterMesh"]
+material = SubResource("Steel")
+size = Vector3(10.6, 0.023, 0.052)
+
+[sub_resource type="BoxMesh" id="SignalBack"]
+material = SubResource("Steel")
+size = Vector3(0.27, 0.62, 0.22)
+
+[sub_resource type="BoxMesh" id="Lens"]
+material = SubResource("Glow")
+size = Vector3(0.17, 0.13, 0.035)
+
+[sub_resource type="StandardMaterial3D" id="Teal"]
+albedo_color = Color(0.41, 0.82, 0.78, 1)
+emission_enabled = true
+emission = Color(0.31, 0.79, 0.75, 1)
+
+[sub_resource type="BoxMesh" id="Lamp"]
+material = SubResource("Teal")
+size = Vector3(0.14, 0.47, 0.065)
+
+[sub_resource type="BoxMesh" id="Frame"]
+material = SubResource("Steel")
+size = Vector3(1.96, 2.78, 0.16)
+
+[sub_resource type="BoxMesh" id="Pane"]
+material = SubResource("Window")
+size = Vector3(1.65, 2.52, 0.1)
+
+[sub_resource type="BoxMesh" id="PushBar"]
+material = SubResource("Steel")
+size = Vector3(1.46, 0.07, 0.12)
+
+[sub_resource type="BoxMesh" id="Parapet"]
+material = SubResource("Station")
+size = Vector3(0.18, 0.82, 1.22)
+
+[node name="StationForecourt" type="Node3D" unique_id=260856107]
+script = ExtResource("room")
+profile = ExtResource("profile")
+title = "Station forecourt"
+clear_flag = &"final_broadcast:forecourt_clear"
+
+[node name="World" type="WorldEnvironment" parent="." unique_id=1173848851]
+environment = SubResource("Env")
+
+[node name="Evening" type="DirectionalLight3D" parent="." unique_id=1095665082]
+transform = Transform3D(0.8480481, 0.39993513, -0.3476583, 0, 0.656059, 0.75470954, 0.52991927, -0.64002997, 0.5563696, 0, 0, 0)
+light_color = Color(0.91, 0.89, 0.85, 1)
+light_energy = 0.85
+shadow_enabled = true
+directional_shadow_max_distance = 28.0
+
+[node name="Apron" type="StaticBody3D" parent="." unique_id=1648852962]
+
+[node name="WetRoad" type="MeshInstance3D" parent="Apron" unique_id=1459554635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+mesh = SubResource("WetRoadMesh")
+
+[node name="WetRoadCollision" type="CollisionShape3D" parent="Apron" unique_id=1493514743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+shape = SubResource("WetRoadCollision")
+
+[node name="Headquarters" type="MeshInstance3D" parent="Apron" unique_id=1465576520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.65, -5)
+mesh = SubResource("HeadquartersMesh")
+
+[node name="FrontWalk" type="MeshInstance3D" parent="Apron" unique_id=1506965252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.038, -4.1)
+mesh = SubResource("FrontWalkMesh")
+
+[node name="Canopy" type="MeshInstance3D" parent="Apron" unique_id=875474225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.92, -3.99)
+mesh = SubResource("CanopyMesh")
+
+[node name="StripLight" type="MeshInstance3D" parent="Apron" unique_id=1071822068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.81, -3.45)
+mesh = SubResource("StripLightMesh")
+
+[node name="Signboard" type="MeshInstance3D" parent="Apron" unique_id=794284025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 3.35, -4.22)
+mesh = SubResource("SignboardMesh")
+
+[node name="StationSign" type="Label3D" parent="Apron" unique_id=547319907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 3.35, -4.142)
+pixel_size = 0.0056
+modulate = Color(0.87, 0.88, 0.74, 1)
+text = "S.I.U.   /   PUBLIC ENTRANCE"
+font_size = 40
+outline_size = 0
+
+[node name="Clerestory0" type="MeshInstance3D" parent="Apron" unique_id=1361841093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.36, -4.26)
+mesh = SubResource("Clerestory0Mesh")
+
+[node name="Clerestory1" type="MeshInstance3D" parent="Apron" unique_id=521596754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.64, 4.36, -4.26)
+mesh = SubResource("Clerestory0Mesh")
+
+[node name="Clerestory2" type="MeshInstance3D" parent="Apron" unique_id=487897012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.28, 4.36, -4.26)
+mesh = SubResource("Clerestory0Mesh")
+
+[node name="Clerestory3" type="MeshInstance3D" parent="Apron" unique_id=2016142343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.92, 4.36, -4.26)
+mesh = SubResource("Clerestory0Mesh")
+
+[node name="Clerestory4" type="MeshInstance3D" parent="Apron" unique_id=377126958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.56, 4.36, -4.26)
+mesh = SubResource("Clerestory0Mesh")
+
+[node name="Clerestory5" type="MeshInstance3D" parent="Apron" unique_id=1352561683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 4.36, -4.26)
+mesh = SubResource("Clerestory0Mesh")
+
+[node name="Clerestory6" type="MeshInstance3D" parent="Apron" unique_id=36165520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 4.36, -4.26)
+mesh = SubResource("Clerestory0Mesh")
+
+[node name="Shops" type="MeshInstance3D" parent="Apron" unique_id=1101645277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 2.8, -6.65)
+mesh = SubResource("ShopsMesh")
+
+[node name="AlleySign" type="MeshInstance3D" parent="Apron" unique_id=1043711789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.93, 2.87, -4.85)
+mesh = SubResource("AlleySignMesh")
+
+[node name="RelaySign" type="Label3D" parent="Apron" unique_id=142951980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.93, 2.87, -4.77)
+modulate = Color(0.49, 0.92, 0.84, 1)
+text = "RELAY ACCESS   →"
+font_size = 40
+outline_size = 0
+
+[node name="AlleyPost" type="MeshInstance3D" parent="Apron" unique_id=512354237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.93, 1.1, -4.28)
+mesh = SubResource("AlleyPostMesh")
+
+[node name="Crosswalk0" type="MeshInstance3D" parent="Apron" unique_id=633433226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.006, 0.48)
+mesh = SubResource("Crosswalk0Mesh")
+
+[node name="Crosswalk1" type="MeshInstance3D" parent="Apron" unique_id=2025302533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.13, 0.006, 0.48)
+mesh = SubResource("Crosswalk0Mesh")
+
+[node name="Crosswalk2" type="MeshInstance3D" parent="Apron" unique_id=668032079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.71, 0.006, 0.48)
+mesh = SubResource("Crosswalk0Mesh")
+
+[node name="Crosswalk3" type="MeshInstance3D" parent="Apron" unique_id=191122504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.29, 0.006, 0.48)
+mesh = SubResource("Crosswalk0Mesh")
+
+[node name="Crosswalk4" type="MeshInstance3D" parent="Apron" unique_id=1558741407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.87, 0.006, 0.48)
+mesh = SubResource("Crosswalk0Mesh")
+
+[node name="Crosswalk5" type="MeshInstance3D" parent="Apron" unique_id=1933144526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.006, 0.48)
+mesh = SubResource("Crosswalk0Mesh")
+
+[node name="Crosswalk6" type="MeshInstance3D" parent="Apron" unique_id=1175577268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.03, 0.006, 0.48)
+mesh = SubResource("Crosswalk0Mesh")
+
+[node name="LaneMark0" type="MeshInstance3D" parent="Apron" unique_id=2143109520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.008, 2.59)
+mesh = SubResource("LaneMark0Mesh")
+
+[node name="LaneMark1" type="MeshInstance3D" parent="Apron" unique_id=519300075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 0.008, 2.59)
+mesh = SubResource("LaneMark0Mesh")
+
+[node name="LaneMark2" type="MeshInstance3D" parent="Apron" unique_id=2047013257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.008, 2.59)
+mesh = SubResource("LaneMark0Mesh")
+
+[node name="LaneMark3" type="MeshInstance3D" parent="Apron" unique_id=1682811089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0.008, 2.59)
+mesh = SubResource("LaneMark0Mesh")
+
+[node name="LaneMark4" type="MeshInstance3D" parent="Apron" unique_id=1281623570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 2.59)
+mesh = SubResource("LaneMark0Mesh")
+
+[node name="LaneMark5" type="MeshInstance3D" parent="Apron" unique_id=824803528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0.008, 2.59)
+mesh = SubResource("LaneMark0Mesh")
+
+[node name="Bollard0" type="MeshInstance3D" parent="Apron" unique_id=1871539346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.32, -3.66)
+mesh = SubResource("Bollard0Mesh")
+
+[node name="Reflector0" type="MeshInstance3D" parent="Apron" unique_id=619093818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.55, -3.66)
+mesh = SubResource("Reflector0Mesh")
+
+[node name="Bollard1" type="MeshInstance3D" parent="Apron" unique_id=2122490279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.58, 0.32, -3.66)
+mesh = SubResource("Bollard0Mesh")
+
+[node name="Reflector1" type="MeshInstance3D" parent="Apron" unique_id=2133874756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.58, 0.55, -3.66)
+mesh = SubResource("Reflector0Mesh")
+
+[node name="Bollard2" type="MeshInstance3D" parent="Apron" unique_id=370775241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.32, -3.66)
+mesh = SubResource("Bollard0Mesh")
+
+[node name="Reflector2" type="MeshInstance3D" parent="Apron" unique_id=1887567087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.55, -3.66)
+mesh = SubResource("Reflector0Mesh")
+
+[node name="Bollard3" type="MeshInstance3D" parent="Apron" unique_id=796253454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.76, 0.32, -3.66)
+mesh = SubResource("Bollard0Mesh")
+
+[node name="Reflector3" type="MeshInstance3D" parent="Apron" unique_id=260633972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.76, 0.55, -3.66)
+mesh = SubResource("Reflector0Mesh")
+
+[node name="Bollard4" type="MeshInstance3D" parent="Apron" unique_id=2020622466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.43, 0.32, -3.66)
+mesh = SubResource("Bollard0Mesh")
+
+[node name="Reflector4" type="MeshInstance3D" parent="Apron" unique_id=906933367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.43, 0.55, -3.66)
+mesh = SubResource("Reflector0Mesh")
+
+[node name="North" type="CollisionShape3D" parent="Apron" unique_id=974206350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -3.93)
+shape = SubResource("North")
+
+[node name="South" type="CollisionShape3D" parent="Apron" unique_id=1096000868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3.68)
+shape = SubResource("South")
+
+[node name="West" type="CollisionShape3D" parent="Apron" unique_id=2135587022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 1, 0)
+shape = SubResource("West")
+
+[node name="East" type="CollisionShape3D" parent="Apron" unique_id=869815147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 1, 0)
+shape = SubResource("East")
+
+[node name="Drain0" type="MeshInstance3D" parent="Apron" unique_id=2075147833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0.018, -3.26)
+mesh = SubResource("DrainTray")
+
+[node name="Grating0_0" type="MeshInstance3D" parent="Apron" unique_id=2010468726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.82, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_1" type="MeshInstance3D" parent="Apron" unique_id=1479580518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.725, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_2" type="MeshInstance3D" parent="Apron" unique_id=687401094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.63, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_3" type="MeshInstance3D" parent="Apron" unique_id=458316454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.535, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_4" type="MeshInstance3D" parent="Apron" unique_id=757244933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.44, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_5" type="MeshInstance3D" parent="Apron" unique_id=2116113984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.345, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_6" type="MeshInstance3D" parent="Apron" unique_id=1628844383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_7" type="MeshInstance3D" parent="Apron" unique_id=37625966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.155, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_8" type="MeshInstance3D" parent="Apron" unique_id=1428072701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.06, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_9" type="MeshInstance3D" parent="Apron" unique_id=1048677448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.965, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_10" type="MeshInstance3D" parent="Apron" unique_id=1728937706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating0_11" type="MeshInstance3D" parent="Apron" unique_id=2086540279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.775, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Drain1" type="MeshInstance3D" parent="Apron" unique_id=205347607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 0.018, -3.26)
+mesh = SubResource("DrainTray")
+
+[node name="Grating1_0" type="MeshInstance3D" parent="Apron" unique_id=960648988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.33, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_1" type="MeshInstance3D" parent="Apron" unique_id=593200498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.425, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_2" type="MeshInstance3D" parent="Apron" unique_id=1079041274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.52, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_3" type="MeshInstance3D" parent="Apron" unique_id=948535385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.615, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_4" type="MeshInstance3D" parent="Apron" unique_id=885317012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.71, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_5" type="MeshInstance3D" parent="Apron" unique_id=1034739534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.805, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_6" type="MeshInstance3D" parent="Apron" unique_id=932431484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_7" type="MeshInstance3D" parent="Apron" unique_id=728476312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.995, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_8" type="MeshInstance3D" parent="Apron" unique_id=286702336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.09, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_9" type="MeshInstance3D" parent="Apron" unique_id=297551492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.185, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_10" type="MeshInstance3D" parent="Apron" unique_id=1079553273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.28, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Grating1_11" type="MeshInstance3D" parent="Apron" unique_id=1068389749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.375, 0.036, -3.26)
+mesh = SubResource("DrainBar")
+
+[node name="Joint0" type="MeshInstance3D" parent="Apron" unique_id=1914260863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 2.25, -4.28)
+mesh = SubResource("Joint")
+
+[node name="Joint1" type="MeshInstance3D" parent="Apron" unique_id=1806233455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 2.25, -4.28)
+mesh = SubResource("Joint")
+
+[node name="Joint2" type="MeshInstance3D" parent="Apron" unique_id=2142106258]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 2.25, -4.28)
+mesh = SubResource("Joint")
+
+[node name="Joint3" type="MeshInstance3D" parent="Apron" unique_id=588627307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.25, -4.28)
+mesh = SubResource("Joint")
+
+[node name="ExteriorStair0" type="MeshInstance3D" parent="Apron" unique_id=1979075049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.93, 0.095, -3.93)
+mesh = SubResource("Tread")
+
+[node name="ExteriorStair1" type="MeshInstance3D" parent="Apron" unique_id=103658061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.93, 0.195, -4.18)
+mesh = SubResource("Tread")
+
+[node name="ExteriorStair2" type="MeshInstance3D" parent="Apron" unique_id=1084058654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.93, 0.295, -4.43)
+mesh = SubResource("Tread")
+
+[node name="Gutter" type="MeshInstance3D" parent="Apron" unique_id=1594037665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.014, -3.43)
+mesh = SubResource("GutterMesh")
+
+[node name="TrafficSignal" type="MeshInstance3D" parent="Apron" unique_id=1637818473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.65, -4.18)
+mesh = SubResource("SignalBack")
+
+[node name="AmberLight" type="MeshInstance3D" parent="Apron" unique_id=617276250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.78, -4.055)
+mesh = SubResource("Lens")
+
+[node name="DoorBeacon" type="MeshInstance3D" parent="Apron" unique_id=941103531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.34, 1.56, -4.2)
+mesh = SubResource("Lamp")
+
+[node name="RelayFrame" type="MeshInstance3D" parent="Apron" unique_id=978002230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.93, 1.49, -5.02)
+mesh = SubResource("Frame")
+
+[node name="RelayDoor" type="MeshInstance3D" parent="Apron" unique_id=403871407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.93, 1.51, -4.91)
+mesh = SubResource("Pane")
+
+[node name="CrashBar" type="MeshInstance3D" parent="Apron" unique_id=636614081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.93, 1.25, -4.83)
+mesh = SubResource("PushBar")
+
+[node name="StairRailL" type="MeshInstance3D" parent="Apron" unique_id=633983085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.01, 0.45, -4.43)
+mesh = SubResource("Parapet")
+
+[node name="StairRailR" type="MeshInstance3D" parent="Apron" unique_id=1127838825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 0.45, -4.43)
+mesh = SubResource("Parapet")
+
+[node name="PublicDoors" parent="." unique_id=2054563646 instance=ExtResource("shutter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0.07, -4.17)
+
+[node name="OutsidePA" parent="." unique_id=872222652 instance=ExtResource("speaker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.81, 2.1, -4.12)
+
+[node name="Rain" type="AudioStreamPlayer" parent="." unique_id=592280828]
+stream = ExtResource("rain")
+volume_db = -10.0
+autoplay = true
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1810170929]
+current = true
+fov = 42.0
+
+[node name="Cameras" type="Node" parent="." unique_id=1978775119 node_paths=PackedStringArray("fallback")]
+script = ExtResource("camera")
+fallback = NodePath("../Camera")
+
+[node name="Prone" parent="." unique_id=1281906243 instance=ExtResource("enemy")]
+transform = Transform3D(0.37460664, 0, -0.92718387, 0, 1, 0, 0.92718387, 0, 0.37460664, 0.05, 0.016, -0.2)
+metadata/psx_id = "crossing_prone"
+
+[node name="Supine" parent="." unique_id=28429362 instance=ExtResource("enemy")]
+transform = Transform3D(0.66913056, 0, -0.74314487, 0, 1, 0, 0.74314487, 0, 0.66913056, 2.18, 0.016, -1.38)
+on_back = true
+metadata/psx_id = "crossing_supine"
+
+[node name="Entry" type="Marker3D" parent="." unique_id=2096037820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.04, 0.92)
+metadata/psx_id = "entry"
+
+[node name="Player" parent="." unique_id=126118934 instance=ExtResource("hero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.04, 0.92)
+
+[node name="RelayPassage" type="Node3D" parent="." unique_id=1747336626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 0.03, -3.02)
+script = ExtResource("door")
+kind = 2
+caption = "Enter relay passage"
+text = "The crossing is still blocked."
+required_flags = Array[StringName]([&"final_broadcast:forecourt_clear"])
+destination = "res://examples/action_rpg/relay.tscn"

@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="PSXItem" format=3]
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://cv12l8i4uw5wi"]
 
-[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/weapon.gd" id="1_rob6i"]
-[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/sword.svg" id="2_ths6j"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_l4pa2"]
+[ext_resource type="Script" uid="uid://d357cipgfxhbp" path="res://addons/psx_toolkit/primers/action_adventure/weapon.gd" id="1_rob6i"]
+[ext_resource type="Texture2D" uid="uid://xhsu54wao2rl" path="res://addons/psx_toolkit/primers/action_adventure/art/sword.svg" id="2_ths6j"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_l4pa2"]
 
 [sub_resource type="Resource" id="Resource_fphn1"]
 script = ExtResource("1_rob6i")

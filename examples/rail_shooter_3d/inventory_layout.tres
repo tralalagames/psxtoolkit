@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="PSXInventoryLayout" format=3]
+[gd_resource type="Resource" script_class="PSXInventoryLayout" format=3 uid="uid://cft04p7m4bqey"]
 
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/inventory_layout.gd" id="1_fxyfj"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/inventory_section.gd" id="2_l85d7"]
+[ext_resource type="Script" uid="uid://b3mim0fe7r2m5" path="res://addons/psx_toolkit/resources/inventory_layout.gd" id="1_fxyfj"]
+[ext_resource type="Script" uid="uid://d1g47e2wnvcb4" path="res://addons/psx_toolkit/resources/inventory_section.gd" id="2_l85d7"]
 
 [sub_resource type="Resource" id="Resource_q8lfq"]
 script = ExtResource("2_l85d7")

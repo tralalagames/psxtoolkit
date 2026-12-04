@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="PSXItem" format=3]
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://bcbshiaavsemy"]
 
-[ext_resource type="Script" path="res://addons/psx_toolkit/primers/action_adventure/projectile_action.gd" id="1_p6iyh"]
-[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/spark.svg" id="2_isrsp"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_lmffo"]
+[ext_resource type="Script" uid="uid://dex8iccb86cbd" path="res://addons/psx_toolkit/primers/action_adventure/projectile_action.gd" id="1_p6iyh"]
+[ext_resource type="Texture2D" uid="uid://d2syi2mqeui3x" path="res://addons/psx_toolkit/primers/action_adventure/art/spark.svg" id="2_isrsp"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_lmffo"]
 
 [sub_resource type="Resource" id="Resource_x6buq"]
 script = ExtResource("1_p6iyh")

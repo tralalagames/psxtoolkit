@@ -8,7 +8,7 @@ A PS1-style third-person horror action RPG set in a future Tokyo of stacked rail
 
 ## The opening
 
-Play Keiko's last five minutes on duty. Empty her locker. Leave a note for the night shift. Take the public lift downstairs because her badge has already been deactivated. At the street doors the false order comes through, the shutters fall, and something starts answering routine radio checks from a floor that was evacuated years ago. Her first objective is simple: get the civilians in the lobby outside. The sidearm is still upstairs in the property cage.
+Play Keiko's last five minutes on duty. Empty her locker. Leave a note for the night shift. Take the public lift downstairs because her badge has already been deactivated. At the street doors the false order comes through, the shutters fall, and something starts answering routine radio checks from a floor that was evacuated years ago. Her first objective is simple: get the civilians in the lobby outside. Keiko’s SIU service pistol, the Masamune, is still upstairs in the property cage.
 
 Outside, a crowded night train rolls past without stopping. Every passenger turns toward the same emergency speaker. Keiko reaches a neighborhood clinic where an overseas dispatcher is calling for help. Headquarters was the first place she saw the outbreak. It is already happening across the world.
 

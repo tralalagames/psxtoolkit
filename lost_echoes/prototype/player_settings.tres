@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="PSXPlayerSettings" format=3]
+[gd_resource type="Resource" script_class="PSXPlayerSettings" format=3 uid="uid://w7dqrllmhcwc"]
 
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_tqlf8"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/player_settings.gd" id="2_h17f5"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_opimm"]
-[ext_resource type="Resource" path="res://lost_echoes/prototype/items/wayfarer_sword.tres" id="4_hp5y3"]
-[ext_resource type="Resource" path="res://lost_echoes/prototype/items/moonleaf.tres" id="5_a8crd"]
+[ext_resource type="Script" uid="uid://didmjgupf54fv" path="res://addons/psx_toolkit/resources/rpg_character.gd" id="1_tqlf8"]
+[ext_resource type="Script" uid="uid://c0au0s1pswxle" path="res://addons/psx_toolkit/resources/player_settings.gd" id="2_h17f5"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_opimm"]
+[ext_resource type="Resource" uid="uid://bsiyhjbuca1mt" path="res://lost_echoes/prototype/items/wayfarer_sword.tres" id="4_hp5y3"]
+[ext_resource type="Resource" uid="uid://bfmnibv7tkopy" path="res://lost_echoes/prototype/items/moonleaf.tres" id="5_a8crd"]
 
 [resource]
 script = ExtResource("2_h17f5")

@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="PSXItem" format=3]
+[gd_resource type="Resource" script_class="PSXItem" format=3 uid="uid://b410k0uvii1m"]
 
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/horror_weapon.gd" id="1_1hted"]
-[ext_resource type="Texture2D" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_gchob"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="3_eddou"]
+[ext_resource type="Script" uid="uid://c1m87tydgfvdh" path="res://addons/psx_toolkit/resources/horror_weapon.gd" id="1_1hted"]
+[ext_resource type="Texture2D" uid="uid://cs6wp6p2amosv" path="res://addons/psx_toolkit/primers/action_adventure/art/bow.svg" id="2_gchob"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="3_eddou"]
 
 [sub_resource type="Resource" id="Resource_kx26n"]
 script = ExtResource("1_1hted")

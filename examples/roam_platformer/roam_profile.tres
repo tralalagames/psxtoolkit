@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="PSXRoamProfile" format=4]
+[gd_resource type="Resource" script_class="PSXRoamProfile" format=4 uid="uid://cjxyi85437yno"]
 
-[ext_resource type="Resource" path="res://examples/roam_platformer/controls.tres" id="1_xubgl"]
-[ext_resource type="Resource" path="res://examples/roam_platformer/inventory_layout.tres" id="2_iv3tj"]
+[ext_resource type="Resource" uid="uid://ceu4sq3ow2c6x" path="res://examples/roam_platformer/controls.tres" id="1_xubgl"]
+[ext_resource type="Resource" uid="uid://cbhepbrkqqrs6" path="res://examples/roam_platformer/inventory_layout.tres" id="2_iv3tj"]
 [ext_resource type="Resource" path="res://examples/roam_platformer/save_profile.tres" id="3_03jv6"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/primers/roam_platformer/profile.gd" id="4_h4iwg"]
-[ext_resource type="Script" path="res://addons/psx_toolkit/resources/item.gd" id="5_gryfk"]
+[ext_resource type="Script" uid="uid://dwxqkmm5os06k" path="res://addons/psx_toolkit/primers/roam_platformer/profile.gd" id="4_h4iwg"]
+[ext_resource type="Script" uid="uid://cochegte5xakf" path="res://addons/psx_toolkit/resources/item.gd" id="5_gryfk"]
 [ext_resource type="Resource" path="res://examples/roam_platformer/trail_guide.tres" id="6_auqxm"]
 [ext_resource type="Resource" path="res://examples/roam_platformer/transition.tres" id="7_83o0g"]
 

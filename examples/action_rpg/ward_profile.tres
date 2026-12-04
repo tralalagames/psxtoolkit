@@ -12,6 +12,7 @@
 script = ExtResource("4_2tfcw")
 allow_view_switch = false
 double_resolution = true
+magazine_capacity = 8
 walk_speed = 2.2
 run_multiplier = 2.0
 starting_items = Array[ExtResource("5_cni7t")]([ExtResource("6_qor1x")])

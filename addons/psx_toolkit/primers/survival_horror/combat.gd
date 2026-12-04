@@ -41,7 +41,7 @@ func fire() -> bool:
 	var hit := _ray(start, start + (target - start).normalized() * minf(gun.range_metres, start.distance_to(target) + 0.05))
 	var end: Vector3 = hit.position if not hit.is_empty() else target
 	if not hit.is_empty() and hit.collider.has_method("receive_hit"): hit.collider.receive_hit(gun.damage, actor)
-	_tracer(start, end, gun.tracer_color)
+	_shot_effect(start, end, gun.tracer_color, hit)
 	fired.emit(hit)
 	return true
 func muzzle_position() -> Vector3:
@@ -50,6 +50,8 @@ func can_fire() -> bool:
 	return enabled and actor.aiming and not actor.dead and not get_node("/root/PSX").player_locked and cooldown <= 0
 func _ray(start: Vector3, end: Vector3) -> Dictionary:
 	return actor.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(start, end, 1 | 4, [actor.get_rid()]))
+func _shot_effect(start: Vector3, end: Vector3, color: Color, _hit: Dictionary) -> void:
+	_tracer(start, end, color)
 func _tracer(start: Vector3, end: Vector3, color: Color) -> void:
 	if start.distance_to(end) < 0.01: return
 	beam.mesh.size = Vector3(0.025, 0.025, start.distance_to(end))
